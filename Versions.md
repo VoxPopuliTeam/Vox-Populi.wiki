@@ -29,24 +29,26 @@ Balance Patch v5: [Balance](https://www.dropbox.com/s/ukhylfwb6f3aqsz/balance-5.
 # 7/8/2014 (Lua Luau) 
 ## Core 55/Balance 4
 ### Changelog
-```
-> Lua Changes:
-> Modified happiness text for all pages for brevity and clarity.
-> Added full happiness tooltips to...
-> -City View (hover over city name at top),
-> -City List (hover over each city name),
-> -Economic Overview (hover over each city name)
-> Added condensed tooltip to City Banner on map (hover over city name - includes total unhappiness, as well as general 'status' for the three yield-based unhappiness sources). If you are not experiencing unhappiness from Poverty, you'll see 'Prosperous' on the City Banner. 'Secure' will appear if not experiencing vulnerability problems, and 'Cultured' if not experiencing illiteracy problems.
-> If running a surplus of yield v. threshold (i.e. your yield is higher than your threshold), the tooltip now tells you by how much, so you can see how close (or far) you are from unhappiness for each yield-source of unhappiness.
-> Note: lua in the LUA/Active folder designed to be used with CSD. If not using CSD, move the two lua files from the 'inactive' folder into the 'active' folder.
 
-> Happiness Changes:
-> Fixed errors and excessive unhappiness related to calculations for pillaged and famine tests.
-> Redesigned threshold/yield mechanics to express in decimal, to allow for more granular tooltips
-> Yields no longer divide by population, so scaling is less severe at high populations
-> Thresholds now scale by a fraction of population combined with a base amount, so that small cities produce unhappiness faster, whereas big cities do not.
-> Thresholds also include a % of yield in their calculations, to scale better in the late game
-> Values modified to reflect changes - values are fairly balanced, though some tweaks will still be needed.
+Lua Changes:
+
+* Modified happiness text for all pages for brevity and clarity.
+* Added full happiness tooltips to...
+*  - City View (hover over city name at top),
+*  - City List (hover over each city name),
+*  - Economic Overview (hover over each city name)
+* Added condensed tooltip to City Banner on map (hover over city name - includes total unhappiness, as well as general 'status' for the three yield-based unhappiness sources). If you are not experiencing unhappiness from Poverty, you'll see 'Prosperous' on the City Banner. 'Secure' will appear if not experiencing vulnerability problems, and 'Cultured' if not experiencing illiteracy problems.
+* If running a surplus of yield v. threshold (i.e. your yield is higher than your threshold), the tooltip now tells you by how much, so you can see how close (or far) you are from unhappiness for each yield-source of unhappiness.
+
+Note: lua in the LUA/Active folder designed to be used with CSD. If not using CSD, move the two lua files from the 'inactive' folder into the 'active' folder.
+
+Happiness Changes:
+* Fixed errors and excessive unhappiness related to calculations for pillaged and famine tests.
+* Redesigned threshold/yield mechanics to express in decimal, to allow for more granular tooltips
+* Yields no longer divide by population, so scaling is less severe at high populations
+* Thresholds now scale by a fraction of population combined with a base amount, so that small cities produce unhappiness faster, whereas big cities do not.
+* Thresholds also include a % of yield in their calculations, to scale better in the late game
+* Values modified to reflect changes - values are fairly balanced, though some tweaks will still be needed.
 
 > Gameplay Changes:
 > Changes to Aurora and Desert pantheons return! Requires improved resource to gain faith from these tile types.

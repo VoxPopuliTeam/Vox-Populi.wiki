@@ -20,7 +20,10 @@
 > Tooltips for trade routes show new sources of gold due to influence.
 
 ### Downloads
-N/A
+
+Core Patch v55.1: [Dropbox](https://www.dropbox.com/s/vidm3q1k7bg1czc/core-55.1.rar), [Google Drive`](https://docs.google.com/uc?export=download&id=0B8kDViLrHiUnVmtxWjhFYTVmTXM)
+
+Balance Patch v5: [Balance](https://www.dropbox.com/s/ukhylfwb6f3aqsz/balance-5.rar), [Google Drive](https://docs.google.com/uc?export=download&id=0B8kDViLrHiUnbzFYOTYwNURVdGM)
 
 
 # 7/8/2014 (Lua Luau) 

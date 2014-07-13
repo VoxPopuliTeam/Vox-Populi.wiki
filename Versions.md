@@ -29,6 +29,7 @@ Balance Patch v5: [Balance](https://www.dropbox.com/s/ukhylfwb6f3aqsz/balance-5.
 # 7/8/2014 (Lua Luau) 
 ## Core 55/Balance 4
 ### Changelog
+```
 > Lua Changes:
 > Modified happiness text for all pages for brevity and clarity.
 > Added full happiness tooltips to...
@@ -50,7 +51,7 @@ Balance Patch v5: [Balance](https://www.dropbox.com/s/ukhylfwb6f3aqsz/balance-5.
 > Gameplay Changes:
 > Changes to Aurora and Desert pantheons return! Requires improved resource to gain faith from these tile types.
 > Barbarians now gain promotions based on where they spawn (most of the time).'=
-
+```
 ### Downloads
 Core Patch v55: [Google Drive](https://doc-00-20-docs.googleusercontent.com/docs/securesc/n0tu4l4fg2dicj61eu9tp2a44h4uqjrd/ju9lv2iebo3ub2tl8vkuhkekji1cc1qa/1405216800000/13774604465181771744/13774604465181771744/0B8kDViLrHiUnUXV6OFRaQUwtaHc?e=download&h=16653014193614665626&nonce=24or3aehm56rk&user=13774604465181771744&hash=3agi5nn46fvord3gp3g8tgn3gffkld80), [Dropbox](https://www.dropbox.com/s/ahqx5c6l8tv9mpg/core-55.rar)
 

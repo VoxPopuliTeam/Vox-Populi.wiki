@@ -1,7 +1,7 @@
 # Table of Contents
 * [7/12/2014 (Classical Jeans)](#7122014-classical-jeans)
 * [7/8/2014 (Lua Luau)](#782014-lua-luau)
-* [7/7/2014](#772014)
+* [7/7/2014 (Unnamed)](#772014)
 
 # 7/12/2014 (Classical Jeans)
 ## Core 55.1/Balance 5

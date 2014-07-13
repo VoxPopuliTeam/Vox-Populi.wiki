@@ -61,18 +61,18 @@ Balance Patch v4: [Dropbox](https://www.dropbox.com/s/txfhq2gu7srutvq/balance-4.
 # 7/7/2014 
 ## Core 54.1/Balance 3.1
 ### Changelog
-> Added proper test to encourage garrisons for AI when experiencing unhappiness from vulnerability
-> Fixed calculation errors for yield tests
-> Tweaked calculation for pillage, famine, minority and connection tests
-> Modified values for happiness scaling to better scale for late-game (with new changes under consideration)
-> Fixed tooltips and errors in test policies and buildings
-> Fixed CSD compatibility for CSD's national wonders (see CSD's Options.sql file for more on this).
-> CSD: added new artwork for embassy (SV icon, improvement icon, etc.) from Lord Tirian. Complements 3d model by Ekmek and Lord Tirian.
-> Tweaked Embassy - no longer able to be planted on resources in CS land (fixes incompatibility issue with More Luxuries Mod)
-> Small AI tweaks in CP and CBP to encourage aggression and balance army composition
-> Tweaked starting happiness and AI values for difficulty levels in CBP
-> Modified flavors for happiness tests to reduce AI building spam.
-> Modified Civ IV Diplomacy Mod - pushed back tech trade to Replaceable Parts, pushed Map trading to Steam Power (more historical, and limits AI/player abuse of map trading with regards to CSD's CS quests.
+> * Added proper test to encourage garrisons for AI when experiencing unhappiness from vulnerability
+> * Fixed calculation errors for yield tests
+> * Tweaked calculation for pillage, famine, minority and connection tests
+> * Modified values for happiness scaling to better scale for late-game (with new changes under consideration)
+> * Fixed tooltips and errors in test policies and buildings
+> * Fixed CSD compatibility for CSD's national wonders (see CSD's Options.sql file for more on this).
+> * CSD: added new artwork for embassy (SV icon, improvement icon, etc.) from Lord Tirian. Complements 3d model by Ekmek and Lord Tirian.
+> * Tweaked Embassy - no longer able to be planted on resources in CS land (fixes incompatibility issue with More Luxuries Mod)
+> * Small AI tweaks in CP and CBP to encourage aggression and balance army composition
+> * Tweaked starting happiness and AI values for difficulty levels in CBP
+> * Modified flavors for happiness tests to reduce AI building spam.
+> * Modified Civ IV Diplomacy Mod - pushed back tech trade to Replaceable Parts, pushed Map trading to Steam Power (more historical, and limits AI/player abuse of map trading with regards to CSD's CS quests).
 
 ### Downloads
 

@@ -31,7 +31,6 @@ Balance Patch v5: [Balance](https://www.dropbox.com/s/ukhylfwb6f3aqsz/balance-5.
 ### Changelog
 
 Lua Changes:
-
 * Modified happiness text for all pages for brevity and clarity.
 * Added full happiness tooltips to...
 *  - City View (hover over city name at top),
@@ -40,7 +39,7 @@ Lua Changes:
 * Added condensed tooltip to City Banner on map (hover over city name - includes total unhappiness, as well as general 'status' for the three yield-based unhappiness sources). If you are not experiencing unhappiness from Poverty, you'll see 'Prosperous' on the City Banner. 'Secure' will appear if not experiencing vulnerability problems, and 'Cultured' if not experiencing illiteracy problems.
 * If running a surplus of yield v. threshold (i.e. your yield is higher than your threshold), the tooltip now tells you by how much, so you can see how close (or far) you are from unhappiness for each yield-source of unhappiness.
 
-Note: lua in the LUA/Active folder designed to be used with CSD. If not using CSD, move the two lua files from the 'inactive' folder into the 'active' folder.
+**Note:** lua in the LUA/Active folder designed to be used with CSD. If not using CSD, move the two lua files from the 'inactive' folder into the 'active' folder.
 
 Happiness Changes:
 * Fixed errors and excessive unhappiness related to calculations for pillaged and famine tests.
@@ -50,10 +49,10 @@ Happiness Changes:
 * Thresholds also include a % of yield in their calculations, to scale better in the late game
 * Values modified to reflect changes - values are fairly balanced, though some tweaks will still be needed.
 
-> Gameplay Changes:
-> Changes to Aurora and Desert pantheons return! Requires improved resource to gain faith from these tile types.
-> Barbarians now gain promotions based on where they spawn (most of the time).'=
-```
+Gameplay Changes:
+* Changes to Aurora and Desert pantheons return! Requires improved resource to gain faith from these tile types.
+* Barbarians now gain promotions based on where they spawn (most of the time).
+
 ### Downloads
 Core Patch v55: [Google Drive](https://doc-00-20-docs.googleusercontent.com/docs/securesc/n0tu4l4fg2dicj61eu9tp2a44h4uqjrd/ju9lv2iebo3ub2tl8vkuhkekji1cc1qa/1405216800000/13774604465181771744/13774604465181771744/0B8kDViLrHiUnUXV6OFRaQUwtaHc?e=download&h=16653014193614665626&nonce=24or3aehm56rk&user=13774604465181771744&hash=3agi5nn46fvord3gp3g8tgn3gffkld80), [Dropbox](https://www.dropbox.com/s/ahqx5c6l8tv9mpg/core-55.rar)
 

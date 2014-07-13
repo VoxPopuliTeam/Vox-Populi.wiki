@@ -30,6 +30,10 @@ Core Patch v55.1: [Dropbox](https://www.dropbox.com/s/vidm3q1k7bg1czc/core-55.1.
 
 Balance Patch v5: [Balance](https://www.dropbox.com/s/ukhylfwb6f3aqsz/balance-5.rar), [Google Drive](https://docs.google.com/uc?export=download&id=0B8kDViLrHiUnbzFYOTYwNURVdGM)
 
+### Notes
+
+None
+
 
 # 7/8/2014 (Lua Luau) 
 ## Core 55/Balance 4
@@ -63,6 +67,10 @@ Core Patch v55: [Google Drive](https://doc-00-20-docs.googleusercontent.com/docs
 
 Balance Patch v4: [Dropbox](https://www.dropbox.com/s/txfhq2gu7srutvq/balance-4.rar)
 
+### Notes
+
+None
+
 # 7/7/2014 
 ## Core 54.1/Balance 3.1
 ### Changelog
@@ -84,6 +92,10 @@ Balance Patch v4: [Dropbox](https://www.dropbox.com/s/txfhq2gu7srutvq/balance-4.
 Core Patch v54.1: [Dropbox](https://www.dropbox.com/s/t6u2o9iw83h12gz/core-54.1.rar)
 
 Balance Patch v3.1: [Balance](https://www.dropbox.com/s/sqcs5ji70tum5o1/balance-3.1.rar)
+
+### Notes
+
+None
 
 # Older Versions
 Older versions are not available at this time.

@@ -7,7 +7,7 @@
 ## Core 55.1/Balance 5
 ### Changelog
 
-> * Added era-contextual messages for cultural influence over a civ (or a civ's cultural influence over you). No more blue jeans and pop music in 80AD. (I'm excessively excited about this)
+> * Added [era-contextual messages](http://forums.civfanatics.com/showpost.php?p=13326866&postcount=8) for cultural influence over a civ (or a civ's cultural influence over you). No more blue jeans and pop music in 80AD. (I'm excessively excited about this)
 > * Added modifiers to all elements of the cultural influence reward system, including adding gold to trade routes and modifying the bonuses of each tier of reward (siege % reduction, spy est. rate, science from trade, etc.).
 > * Happiness system now based on a system of global yield averages of all major civ cities. Only mod-controlled variable is the % increase rate for yields based on the number of techs you have researched.
 > * Additional work done on naval escort model, including greater attempts by the AI to find escorts, and better understanding by the AI to maintain escorts.

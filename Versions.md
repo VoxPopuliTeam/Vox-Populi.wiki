@@ -41,8 +41,8 @@ Balance Patch v5: [Balance](https://www.dropbox.com/s/ukhylfwb6f3aqsz/balance-5.
 None
 
 
-# 8/7/2014 (Lua Luau) 
-## Core 55/Balance 4
+## 8/7/2014 (Lua Luau) 
+### Core 55/Balance 4
 ### Changelog
 
 > **Lua Changes:**
@@ -77,8 +77,8 @@ Balance Patch v4: [Dropbox](https://www.dropbox.com/s/txfhq2gu7srutvq/balance-4.
 
 None
 
-# 7/7/2014 
-## Core 54.1/Balance 3.1
+## 7/7/2014 
+### Core 54.1/Balance 3.1
 ### Changelog
 > * Added proper test to encourage garrisons for AI when experiencing unhappiness from vulnerability
 > * Fixed calculation errors for yield tests

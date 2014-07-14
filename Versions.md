@@ -1,9 +1,10 @@
 # Table of Contents
+* [12/7/2014 (Classical Jeans 2)](#1372014-classical-jeans)
 * [12/7/2014 (Classical Jeans)](#7122014-classical-jeans)
 * [8/7/2014 (Lua Luau)](#782014-lua-luau)
 * [7/7/2014 (Unnamed)](#772014)
 
-## 13/7/2014 (Classical Jeans+)
+## 13/7/2014 (Classical Jeans 2)
 ### Core 55.2/Balance 5.1
 ### Changelog
 > Adds specialist policy function (see ideology policies like Capitalism for more), fixes some city specialization oddities, and ups tech rate % for global yields

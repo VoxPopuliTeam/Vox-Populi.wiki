@@ -11,9 +11,9 @@
 
 ### Downloads
 
-Core Patch v55.2: [Dropbox](https://www.dropbox.com/s/oq1kawbxmtvlhcz/core-55.2.rar)
+Core Patch v55.2: [Dropbox](https://www.dropbox.com/s/oq1kawbxmtvlhcz/core-55.2.rar), [Google Drive](https://docs.google.com/uc?export=download&id=0B8kDViLrHiUnWXNCMmJxXzk3LWc)
 
-Balance Patch v5.1: [Balance](https://www.dropbox.com/s/oe7lsnaeyh37ats/balance-5.1.rar)
+Balance Patch v5.1: [Balance](https://www.dropbox.com/s/oe7lsnaeyh37ats/balance-5.1.rar), [Google Drive](https://docs.google.com/uc?export=download&id=0B8kDViLrHiUnalp4OE5iZWpuZ3M)
 
 
 ## 12/7/2014 (Classical Jeans)

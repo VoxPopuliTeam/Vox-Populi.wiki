@@ -1,5 +1,5 @@
 # Table of Contents
-* [12/7/2014 (Classical Jeans 2)](#1372014-classical-jeans)
+* [12/7/2014 (Classical Jeans 2)](#1372014-classical-jeans-2)
 * [12/7/2014 (Classical Jeans)](#7122014-classical-jeans)
 * [8/7/2014 (Lua Luau)](#782014-lua-luau)
 * [7/7/2014 (Unnamed)](#772014)

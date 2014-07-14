@@ -3,14 +3,14 @@
 * [8/7/2014 (Lua Luau)](#782014-lua-luau)
 * [7/7/2014 (Unnamed)](#772014)
 
-# 14/7/2014 (Classical Jeans+)
-## Core 55.2/Balance 5.1
+## 14/7/2014 (Classical Jeans+)
+### Core 55.2/Balance 5.1
 ### Changelog
 > Adds specialist policy function (see ideology policies like Capitalism for more), fixes some city specialization oddities, and ups tech rate % for global yields
 
 
-# 12/7/2014 (Classical Jeans)
-## Core 55.1/Balance 5
+## 12/7/2014 (Classical Jeans)
+### Core 55.1/Balance 5
 ### Changelog
 
 > * Added [era-contextual messages](http://forums.civfanatics.com/showpost.php?p=13326866&postcount=8) for cultural influence over a civ (or a civ's cultural influence over you). No more blue jeans and pop music in 80AD. (I'm excessively excited about this)

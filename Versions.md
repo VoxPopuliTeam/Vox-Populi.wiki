@@ -8,6 +8,12 @@
 ### Changelog
 > Adds specialist policy function (see ideology policies like Capitalism for more), fixes some city specialization oddities, and ups tech rate % for global yields
 
+### Downloads
+
+Core Patch v55.2: [Dropbox](https://www.dropbox.com/s/oq1kawbxmtvlhcz/core-55.2.rar)
+
+Balance Patch v5.1: [Balance](https://www.dropbox.com/s/oe7lsnaeyh37ats/balance-5.1.rar)
+
 
 ## 12/7/2014 (Classical Jeans)
 ### Core 55.1/Balance 5

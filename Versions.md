@@ -104,7 +104,7 @@ None
 
 Core Patch v54.1: [Dropbox](https://www.dropbox.com/s/t6u2o9iw83h12gz/core-54.1.rar)
 
-Balance Patch v3.1: [Balance](https://www.dropbox.com/s/sqcs5ji70tum5o1/balance-3.1.rar)
+Balance Patch v3.1: [Dropbox](https://www.dropbox.com/s/sqcs5ji70tum5o1/balance-3.1.rar)
 
 ### Notes
 

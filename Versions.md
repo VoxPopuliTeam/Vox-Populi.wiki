@@ -86,7 +86,7 @@ Balance Patch v4: [Dropbox](https://www.dropbox.com/s/txfhq2gu7srutvq/balance-4.
 
 ### Notes
 
-None
+* Production trade routes are broken and give massive bonuses
 
 ## 7/7/2014 
 ### Core 54.1/Balance 3.1

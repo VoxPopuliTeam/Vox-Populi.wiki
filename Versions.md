@@ -26,7 +26,7 @@ Core Patch v56: [Dropbox](https://www.dropbox.com/s/f5lnq1rljnzxgy3/core-56.rar)
 
 Balance Patch v6.1: **PLEASE ADD**
 
-## 17/7/2014 (Operation Dullness)
+## 16/7/2014 (Operation Dullness)
 ### Core 56/Balance 6
 ### Changelog
 > This update is largely centered around balance, light tweaks, AI behavior, and game speed optimization. I think you'll notice a significant reduction in turn times from the previous version, and the AI seems to have regained some of its proclivity for war. We shall see.

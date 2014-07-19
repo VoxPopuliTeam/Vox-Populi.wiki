@@ -4,7 +4,7 @@
 * [8/7/2014 (Lua Luau)](#782014-lua-luau)
 * [7/7/2014 (Unnamed)](#772014)
 
-## 18/7/2014 (Operation Dullness v3)
+## 18/7/2014 (Operation Dullness 3)
 ### Core 56.1/Balance 6.2
 ### Changelog
 > Quick release inbound, mainly bugfixes. A few small tweaks to happiness, particularly happiness buildings. Also fixes crashes related to disabling happiness system in CBP and fixes religious yields bug with aurora/desert folklore in CP (as well as CBP).
@@ -13,7 +13,7 @@
 Core Patch v56.1: [Dropbox](https://www.dropbox.com/s/gv70exbqqgdk04w/core-56.1.rar)
 
 Balance Patch v6.2: [Balance](https://www.dropbox.com/s/vk1btszccufruw5/balance-6.2.rar)
-## 17/7/2014 (Operation Dullness v2)
+## 17/7/2014 (Operation Dullness 2)
 
 ### _Core 56_/Balance 6.1
 ### Changelog
@@ -22,6 +22,8 @@ Balance Patch v6.2: [Balance](https://www.dropbox.com/s/vk1btszccufruw5/balance-
 
 ### Downloads
 Core Patch v56: [Dropbox](https://www.dropbox.com/s/f5lnq1rljnzxgy3/core-56.rar)
+
+Balance Patch v6.1: **PLEASE ADD**
 
 ## 13/7/2014 (Classical Jeans 2)
 ### Core 55.2/Balance 5.1

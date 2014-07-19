@@ -41,6 +41,11 @@ Balance Patch v6.1: **PLEASE ADD**
 > * All yield happiness tests are currently sitting at 100 (1:1 tech % and yield increase %). Values may need to be adjusted later and/or may be adjusted upon release.
 > * Small error corrections in the DLL, and some tweaks to the Deal AI to make values more in-line with expectations.
 
+### Downloads
+Core Patch v56: [Dropbox](https://www.dropbox.com/s/f5lnq1rljnzxgy3/core-56.rar)
+
+Balance Patch v6.1: **PLEASE ADD**
+
 ## 13/7/2014 (Classical Jeans 2)
 ### Core 55.2/Balance 5.1
 ### Changelog

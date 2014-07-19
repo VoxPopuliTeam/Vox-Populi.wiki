@@ -1,4 +1,7 @@
 # Table of Contents
+* [18/7/2014 Operation Dullness 3](#1872014-operation-dullness-3)
+* [17/7/2014 Operation Dullness 3](#1772014-operation-dullness-2)
+* [16/7/2014 Operation Dullness 3](#1672014-operation-dullness)
 * [13/7/2014 (Classical Jeans 2)](#1372014-classical-jeans-2)
 * [12/7/2014 (Classical Jeans)](#7122014-classical-jeans)
 * [8/7/2014 (Lua Luau)](#782014-lua-luau)

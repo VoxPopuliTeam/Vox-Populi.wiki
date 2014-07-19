@@ -4,7 +4,7 @@
 * [8/7/2014 (Lua Luau)](#782014-lua-luau)
 * [7/7/2014 (Unnamed)](#772014)
 
-## 18/7/2014 (Operation Dullness 3)
+## 18/7/2014 (Operation Dullness v3)
 ### Core 56.1/Balance 6.2
 ### Changelog
 > Quick release inbound, mainly bugfixes. A few small tweaks to happiness, particularly happiness buildings. Also fixes crashes related to disabling happiness system in CBP and fixes religious yields bug with aurora/desert folklore in CP (as well as CBP).
@@ -12,13 +12,13 @@
 ### Downloads
 SOON
 
-## 17/7/2014
+## 17/7/2014 (Operation Dullness v2)
 ### Core 56 (unchanged)/Balance 6.1
 ### Changelog
 
 > Added a few bonus happiness back to buildings, fixed a lua error with city banner, and fixed text for names. Have fun!
 
-##Downloads
+### Downloads
 SOON
 
 ## 13/7/2014 (Classical Jeans 2)

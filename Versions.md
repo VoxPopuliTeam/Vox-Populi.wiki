@@ -27,7 +27,7 @@ Balance Patch v6.2: [Balance](https://www.dropbox.com/s/vk1btszccufruw5/balance-
 ### Downloads
 Core Patch v56: [Dropbox](https://www.dropbox.com/s/f5lnq1rljnzxgy3/core-56.rar)
 
-Balance Patch v6.1: **PLEASE ADD**
+Balance Patch v6.1: [Dropbox](https://www.dropbox.com/s/b2z60190x6teuyn/balance-6.1.rar)
 
 ## 16/7/2014 (Operation Dullness)
 ### Core 56/Balance 6

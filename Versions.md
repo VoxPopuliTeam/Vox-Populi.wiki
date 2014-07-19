@@ -13,7 +13,7 @@
 SOON
 
 ## 17/7/2014 (Operation Dullness v2)
-### Core 56 (unchanged)/Balance 6.1
+### Core 56 _unchanged_/Balance 6.1
 ### Changelog
 
 > Added a few bonus happiness back to buildings, fixed a lua error with city banner, and fixed text for names. Have fun!

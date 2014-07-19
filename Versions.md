@@ -13,8 +13,9 @@
 Core Patch v56.1: [Dropbox](https://www.dropbox.com/s/gv70exbqqgdk04w/core-56.1.rar)
 
 Balance Patch v6.2: [Balance](https://www.dropbox.com/s/vk1btszccufruw5/balance-6.2.rar)
-## 17/7/2014 (Operation Dullness 2)
 
+
+## 17/7/2014 (Operation Dullness 2)
 ### _Core 56_/Balance 6.1
 ### Changelog
 
@@ -24,6 +25,21 @@ Balance Patch v6.2: [Balance](https://www.dropbox.com/s/vk1btszccufruw5/balance-
 Core Patch v56: [Dropbox](https://www.dropbox.com/s/f5lnq1rljnzxgy3/core-56.rar)
 
 Balance Patch v6.1: **PLEASE ADD**
+
+## 17/7/2014 (Operation Dullness)
+### Core 56/Balance 6
+### Changelog
+> This update is largely centered around balance, light tweaks, AI behavior, and game speed optimization. I think you'll notice a significant reduction in turn times from the previous version, and the AI seems to have regained some of its proclivity for war. We shall see.
+
+> **Changes:**
+> * getGlobalAverage() function is now a Game-called event (instead of a player-called event). This means it is called once per turn, instead of once per player, greatly reducing turn times.
+> * Fix regarding plot yields with improvements/resources and beliefs. Players using just the CP should now have the standard game function, whereas players using the CBP will have the new function. I also optimized this function for much better performance.
+> * AI proclivity for war tweaked by reducing AI's necessary 'reserve' size in order to allow it to engage in earlier wars.
+> * Happiness system now has an independent function for each yield - culture and science are separated, and food is no longer considered for poverty calculations (as itis part of the famine function). New functions are fully integrated into the LUA and game, and their functions are greatly optimized for performance. Note: I need a better, succinct set of names for uncultured/uncultured-ness than 'dull' and 'dullness.' Creative types, assemble!
+> * Tweaks and changes to happiness system to accommodate new yield changes, and cities no longer increase the base unhappiness value of each city
+> * The number of cities owned by a player is now factored into a player's tech % boost instead of per city and per era. The more cities you have the higher this value is inflated. Current value is (# of techs * # of cities,, all divided by 15). This value can be adjusted in the SQL. This means the # of cities is now only considered once (rather than twice, as it was before).
+> * All yield happiness tests are currently sitting at 100 (1:1 tech % and yield increase %). Values may need to be adjusted later and/or may be adjusted upon release.
+> * Small error corrections in the DLL, and some tweaks to the Deal AI to make values more in-line with expectations.
 
 ## 13/7/2014 (Classical Jeans 2)
 ### Core 55.2/Balance 5.1

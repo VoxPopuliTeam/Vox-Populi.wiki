@@ -411,7 +411,7 @@ Follower Beliefs:
 
 -- Religious Community is Now Diliegence
 
--- Divine Inspiration (Now Inspiration): +1 Culture for each follower (max 5 [ICON_CULTURE] Culture)
+-- Divine Inspiration (Now Inspiration): +1 Culture for each follower (max 5 Culture)
 
 Enhancer Beliefs:
 -- Religious Texts: Religion spreads 25% faster (50% with Printing Press), +1 Science and +1 Culture for every 6 followers of this Religion in Foreign Cities.'
@@ -563,7 +563,7 @@ Aesthetics: improves your ability to generate Culture and Tourism. Adopting Aest
 	Cultural Exchange: Increases the Tourism modifier for shared religion, trade routes, and open borders by 20% each.
 
 
-Industry: provides bonuses to empires focused on Gold and Production. Adopting Industry will grant 30 [ICON_GOLD] Gold every time you construct a building. Purchasing items in Cities requires 5% less Gold when you adopt Industry, and an additional 5% less for each Industry policy you adopt. Unlocks building Big Ben. Adopting all Policies in the Industry tree will grant +1 Gold and +1 Production from every Trading Post. It also allows the purchase of Great Merchants with Faith starting in the Industrial Era.
+Industry: provides bonuses to empires focused on Gold and Production. Adopting Industry will grant 30 Gold every time you construct a building. Purchasing items in Cities requires 5% less Gold when you adopt Industry, and an additional 5% less for each Industry policy you adopt. Unlocks building Big Ben. Adopting all Policies in the Industry tree will grant +1 Gold and +1 Production from every Trading Post. It also allows the purchase of Great Merchants with Faith starting in the Industrial Era.
 
 	Mercenary Army: Allows the purchasing of Landsknechts, Foreign Legions, and Mercenaries as their prerequisite technologies are researched. Gold maintenance for all military units reduced by 15%.
 
@@ -575,7 +575,7 @@ Industry: provides bonuses to empires focused on Gold and Production. Adopting I
 
 	Protectionism: Receive an additional Trade Route, and receive +2 Gold from naval Trade Routes.
 
-Imperialism: enhances your ability to spread your empire through military power, particularly naval (and later air) supremacy. Adopting Imperialism gives +1 [ICON_MOVES] Movement for Naval units and +1 Sight for Naval combat units. Receive a +5% production speed boost for all naval and air military units, and +4% for each additional policy unlocked in Imperialism. Unlocks building the Louvre. Adopting all policies grants you 1 additional Happiness for every owned Luxury, and 1 Happiness for every city with a Garrison. It also grants +2 [ICON_SCIENCE] Science from Ocean tiles, and allows the purchase of Great Admirals with Faith starting in the Industrial Era.
+Imperialism: enhances your ability to spread your empire through military power, particularly naval (and later air) supremacy. Adopting Imperialism gives +1 Movement for Naval units and +1 Sight for Naval combat units. Receive a +5% production speed boost for all naval and air military units, and +4% for each additional policy unlocked in Imperialism. Unlocks building the Louvre. Adopting all policies grants you 1 additional Happiness for every owned Luxury, and 1 Happiness for every city with a Garrison. It also grants +2 Science from Ocean tiles, and allows the purchase of Great Admirals with Faith starting in the Industrial Era.
 
 	Organization: +2 Production and +1 Gold from Seaports, Workshops, and Factories.
 
@@ -653,7 +653,7 @@ Capitalism: 5 Specialists in each of your cities no longer cause Unhappiness.
 
 Covert Action: Chance of rigging election in City-States doubled. Receive an additional Spy.
 
-Creative Expression: +1 [ICON_CULTURE] Culture from Great Works. Culture buildings that can hold Great Works provide +1 Culture.
+Creative Expression: +1 Culture from Great Works. Culture buildings that can hold Great Works provide +1 Culture.
 
 Economic Union: Receive an additional Trade Route. +3 Gold from trade routes with civilizations following Freedom.
 

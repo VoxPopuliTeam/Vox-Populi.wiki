@@ -488,7 +488,7 @@ Other:
 
 Policies
 	
-	Tradition;
+	Tradition:
 		Opener: +2 Culture in Capital, +5% growth in all cities, and +3% additional growth per unlocked Tradition policy. Unlocks Hanging Gardens.
 		
 		Aristocracy: +1 Gold per 5 citizens in Capital, +1 in every city.

@@ -5,11 +5,11 @@ Alexander - Greece
   
 UA/UU/UB/UI as of last version (03/19/15):
   
-*UA: 
+*UA: Hellenic League: City-state influence degrades half as fast and is recovered twice as fast. Each city has +1 culture.
 
-*UU: Hoplite
+*UU: Hoplite: Mov 2, CS 13, +50% vs mounted, faster great generals, 65 Hammers
 
-*UB: Odeon
+*UB: Odeon: Amphitheater replacement, +2 tourism when you reach Philosophy
 
 *UI: -
   

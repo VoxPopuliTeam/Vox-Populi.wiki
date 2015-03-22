@@ -39,9 +39,13 @@ UA/UU/UB/UI as of last version (03/19/15):
   
 Unique E&D choices:
 
-1
+1  Appoint the Shogun:  1 Time  Needs: 50% of Cities w/ Castles, 500 Gold, 2 Magist
 
-2
+Get:  1 GG, 2 Samurai, +2 Culture from Castles
+
+2  Patronise the Theatres:  1 Time  Needs:  1 Ampitheatre, 1 Opera House, 500 Gold, 2 Magist
+
+Get:  1 GMusician, Ampitheatres and Opera Houses +1 Culture and +1 Happiness
 
 -------
 Suggested Ideas
@@ -90,10 +94,12 @@ UA/UU/UB/UI as of last version (03/19/15):
 Unique E&D choices:
 
 1 Establish the Black Guard:  1 time Needs:  Renaissance, 5 Kasbahs, 1 Magist
-Melee and Gun Units get +25% in Friendly Territroy
+
+Get: Melee and Gun Units get +25% in Friendly Territroy
 
 2  Plunder Campaign:  1 Time Needs:  Gunpowder, 200 Culture, 2 Magist
- Units Gain Gold from Kills
+
+Get: Units Gain Gold from Kills
 -------
 Suggested Ideas
 
@@ -139,10 +145,12 @@ UA/UU/UB/UI as of last version (03/19/15):
 Unique E&D choices:
 
 1  Introduce Hangul:  1 Time  Needs:  Medi OR Renai, 136 Sci, 2 Magist
-+1 Science from Farms
+
+Get: +1 Science from Farms
 
 2  Subsidise  Gunpowder Weaponry:  Needs:  Physics, 500 Gold, 2 Magist 
- 2Hwach'a +15% when training Gunpowder and Siege Units
+
+Get:  2Hwach'a +15% when training Gunpowder and Siege Units
 -------
 Suggested Ideas
 
@@ -164,10 +172,12 @@ UA/UU/UB/UI as of last version (03/19/15):
 Unique E&D choices:
 
 1  Become Gunpowder Empire:  1 Time  Needs:  Gunpowder, 500 Gold, 2 Magist
-Gunpowder and Siege get + 50% vs. Cities
+
+Get:  Gunpowder and Siege get + 50% vs. Cities
 
 2  Law Cose of Suleiman:  1 Time Needs: Renaissance, 300 Culture, 2 Magist
-+1 Happy per City 
+
+Get:  +1 Happy per City 
 
 -------
 Suggested Ideas

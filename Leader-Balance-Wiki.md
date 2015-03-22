@@ -101,11 +101,11 @@ UA/UU/UB/UI as of last version (03/19/15):
 
 Unique E&D choices:
 
-1 Establish the Black Guard:  1 time Needs:  Renaissance, 5 Kasbahs, 1 Magist
+1 Establish the Black Guard:  1 time Needs:  Renaissance, 5 Kasbahs, 1 Magistates
 
 Get: Melee and Gun Units get +25% in Friendly Territroy
 
-2  Plunder Campaign:  1 Time Needs:  Gunpowder, 200 Culture, 2 Magist
+2  Plunder Campaign:  1 Time Needs:  Gunpowder, 200 Culture, 2 Magistates
 
 Get: Units Gain Gold from Kills
 -------
@@ -146,22 +146,23 @@ Sejong - Korea
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Scholars of Jade Hall:  +2 Science from Specialists and GP Improvements.  Receive a tech boost when a Science Building or Wonder is built in the Capital.
-*UU: Hwach'a  Costs 150Hammers  11CS 26RS  Mov 2 No city bonus (Trebuchet)
+
+*UU: Hwach'a  Costs 150Hammers  11CS 26RS  Mov 2 No city attack bonus (Trebuchet)
 
 *UB: Seowon Costs 225Hammers  +2 Faith  +20% GP Rate  (University)
 
 Unique E&D choices:
 
-1  Introduce Hangul:  1 Time  Needs:  Medi OR Renai, 136 Sci, 2 Magist
+1  Introduce Hangul:  1 Time  Needs:  Medival OR Renaissance, 136 Sci, 2 Magistrates
 
 Get: +1 Science from Farms
 
-2  Subsidise  Gunpowder Weaponry:  Needs:  Physics, 500 Gold, 2 Magist 
+2  Subsidise  Gunpowder Weaponry:  Needs:  Physics, 500 Gold, 2 Magistrates 
 
 Get:  2Hwach'a +15% when training Gunpowder and Siege Units
 -------
 Suggested Ideas
-
+Give the Hwach'a more movement points.  It was of a lighter weight than other cannons.  Civ 5 Wiki
 
 
 
@@ -179,11 +180,11 @@ UA/UU/UB/UI as of last version (03/19/15):
 
 Unique E&D choices:
 
-1  Become Gunpowder Empire:  1 Time  Needs:  Gunpowder, 500 Gold, 2 Magist
+1  Become Gunpowder Empire:  1 Time  Needs:  Gunpowder, 500 Gold, 2 Magistates
 
 Get:  Gunpowder and Siege get + 50% vs. Cities
 
-2  Law Cose of Suleiman:  1 Time Needs: Renaissance, 300 Culture, 2 Magist
+2  Law Code of Suleiman:  1 Time Needs: Renaissance, 300 Culture, 2 Magistates
 
 Get:  +1 Happy per City 
 
@@ -196,7 +197,7 @@ Suggested Ideas
 
 
 -------
-(Template)
+[Template]
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: 

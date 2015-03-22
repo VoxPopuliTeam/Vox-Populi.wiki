@@ -14,9 +14,13 @@ UA/UU/UB/UI as of last version (03/19/15):
   
 Unique E&D choices:
 
-1
+1 Develop the Phalanx formation: Need at least 5 hoplites, Iron Working, 400 Gold, 1 magistrate.
 
-2
+Get: All hoplites are instantly upgraded to pikemen and gain the "phalanx" promotion. (+25% CS when adjacent to a friendly unit)
+
+2 Rally the Philhellenes: Needs Industrial Era +, at least 2 complete policy trees, at least 3 city ctate allies, 600 gold, 2 magistrates.
+
+Get: Allied city states will gift military units whenever Greece enters into war against a major civilization.
 
 -------
 Suggested Ideas

@@ -72,9 +72,13 @@ UA/UU/UB/UI as of last version (03/19/15):
   
 Unique E&D choices:
 
-1
+1 Introduce Concrete: Need Engineering, 110 science, 1 magistrate.
 
-2
+Get: +10% production on buildings / wonders in the capital.
+
+2 Panem et Circenses: Needs post-ancient era, 100 gold, 1 magistrate.  Enactable once per era.
+
+Get: "We Love the King Day" in all cities.
 
 -------
 Suggested Ideas

@@ -127,11 +127,13 @@ UA/UU/UB/UI as of last version (03/19/15):
 
 Unique E&D choices:
 
-1
+1 Call for Ilku-Services: Need Mathematics, 2 magistrates.  Enactable once per era.
 
+Get: Recieve a Military Unit for every City.
 
+2 Issue Resettlement Orders: Need Bronze Working, 400 gold, 1 magistrate.  Must be at war.
 
-2
+Get: All pillaged improvements within 3 tiles are repaired whenever a city is captured.
 
 -------
 Suggested Ideas

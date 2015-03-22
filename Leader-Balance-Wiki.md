@@ -2,14 +2,17 @@ Leader Balance Wiki - Used by the community to hash out ideas on the future of C
 
 
 Alexander - Greece
+  
 UA/UU/UB/UI as of last version (03/19/15):
-UA: 
-UU: Hoplite
-UB: Odeon
-UI: -
+  
+*UA: 
+*UU: Hoplite
+*UB: Odeon
+*UI: -
+  
 Unique E&D choices:
-1)
-2)
+1
+2
 
 -------
 Suggested Ideas
@@ -21,14 +24,17 @@ Suggested Ideas
 
 -------
  - Japan
+  
 UA/UU/UB/UI as of last version (03/19/15):
-UA: 
-UU: Samurai
-UB: Dojo
-UI: -
+  
+*UA: 
+*UU: Samurai
+*UB: Dojo
+*UI: -
+  
 Unique E&D choices:
-1)
-2)
+1
+2
 
 -------
 Suggested Ideas
@@ -40,14 +46,17 @@ Suggested Ideas
 
 -------
 Julius Ceasar - Rome
+  
 UA/UU/UB/UI as of last version (03/19/15):
-UA: 
-UU: Legion
-UB: Triumph Arch
-UI: -
+  
+*UA: 
+*UU: Legion
+*UB: Triumph Arch
+*UI: -
+  
 Unique E&D choices:
-1)
-2)
+1
+2
 
 -------
 Suggested Ideas

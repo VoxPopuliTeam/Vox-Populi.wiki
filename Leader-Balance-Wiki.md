@@ -11,7 +11,6 @@ UA/UU/UB/UI as of last version (03/19/15):
 
 *UB: Odeon: Amphitheater replacement, +2 tourism when you reach Philosophy
 
-*UI: -
   
 Unique E&D choices:
 
@@ -36,9 +35,7 @@ UA/UU/UB/UI as of last version (03/19/15):
 
 *UU: Samurai/ Mov 2, CS 25,much, quick study, can create fishing boats, faster great generals, 140 Hammers + 1 iron, replaces longswordman
 
-*UB: Dojo: replaces armory, +1 culture to horses and iron.
-
-*UI: -
+*UB: Dojo: 200Hammers replaces Armory, +5 XP +1 culture to horses and iron.  Needs Chivalry instead of Steel
   
 Unique E&D choices:
 
@@ -55,7 +52,7 @@ Suggested Ideas
 
 
 -------
-Julius Ceasar - Rome
+Julius Caesar - Rome
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -63,9 +60,7 @@ UA/UU/UB/UI as of last version (03/19/15):
 
 *UU: Legion: Mov 2, CS 17, can build roads and forts, 95 Hammers + 1 iron, replaces swordsman
 
-*UB: Triumphal Arch: replaces monument, +1 production/turn and +3 Golden age points and +3 great general points when destroying an enemy unit.
-
-*UI: -
+*UB: Triumphal Arch:  55Hammers replaces Monument, +1 production/turn and +3 Golden age points and +3 great general points when destroying an enemy unit.
   
 Unique E&D choices:
 
@@ -83,3 +78,130 @@ Suggested Ideas
 
 -------
 
+Ahmed - Morocco
+UA/UU/UB/UI as of last version (03/19/15):
+
+*UA: Gateway to Africa:  Receive +3 Gold, +1 Culture, and +2 Golden Age Points (per turn) for each Trade Route with a different Civ or CS.  Others receive +2 Gold for their Trade Routes to Morocco.
+
+*UU: Berber Cavalry:  Costs 300Hammers  40CS Mov 4  (Cavalry) with faster movement in Desert.  Combat Bonus in Friendly  Lands + 25% and Dersert +50%.
+
+*UI: Kasbah:  Fort that is available at Masonry.  +2 Gold (1 more w/ Chemistry), +1 Food, +1 Production (1 more w/ Industrialization) ,(1 Culture w/ Radio)
+
+Unique E&D choices:
+
+1 Establish the Black Guard:  1 time Needs:  Renaissance, 5 Kasbahs, 1 Magist
+Melee and Gun Units get +25% in Friendly Territroy
+
+2  Plunder Campaign:  1 Time Needs:  Gunpowder, 200 Culture, 2 Magist
+ Units Gain Gold from Kills
+-------
+Suggested Ideas
+
+
+
+
+
+
+-------
+Ashur - Assyria
+UA/UU/UB/UI as of last version (03/19/15):
+
+*UA: Gain a Free Tech when CONQUERORING a City.  Also only once per city.
+*UU: Siege Tower:  Costs 65Hammers 12CS Mov 2  Available at Military Training.  Melee Siege Unit w/ Cover 1 and Sapper (Catapult)
+
+*UB: Royal (Library):  Costs 125Hammers  +1 Sci per 4 Pop (+5%)  Has 2 Slots of Writing that give XP to new units
+
+Unique E&D choices:
+
+1
+
+
+
+2
+
+-------
+Suggested Ideas
+
+
+
+
+
+
+-------
+Sejong - Korea 
+UA/UU/UB/UI as of last version (03/19/15):
+
+*UA: Scholars of Jade Hall:  +2 Science from Specialists and GP Improvements.  Receive a tech boost when a Science Building or Wonder is built in the Capital.
+*UU: Hwach'a  Costs 150Hammers  11CS 26RS  Mov 2 No city bonus (Trebuchet)
+
+*UB: Seowon Costs 225Hammers  +2 Faith  +20% GP Rate  (University)
+
+Unique E&D choices:
+
+1  Introduce Hangul:  1 Time  Needs:  Medi OR Renai, 136 Sci, 2 Magist
++1 Science from Farms
+
+2  Subsidise  Gunpowder Weaponry:  Needs:  Physics, 500 Gold, 2 Magist 
+ 2Hwach'a +15% when training Gunpowder and Siege Units
+-------
+Suggested Ideas
+
+
+
+
+
+
+-------
+Suleiman - Ottoman
+UA/UU/UB/UI as of last version (03/19/15):
+
+*UA: Tanzimat:  Completing an Internation (Civ/CS) Trade Route grants 50 Science, Production, and Food to the Origin City.  Free Caravansaries in every City.
+
+*UU: Janissary:  200Hammers 24Cs Mov 2  (Musketman), +25% When Attacking, +50 Hp when killing unit
+
+*UB: Siege Foundry:  350Hammers(-100), (Arsenal), +2 Engineers, +50% when training Siege units, Gives SiegeUnits Volley, Available at Gunpowder(Metalllurgy)
+
+Unique E&D choices:
+
+1  Become Gunpowder Empire:  1 Time  Needs:  Gunpowder, 500 Gold, 2 Magist
+Gunpowder and Siege get + 50% vs. Cities
+
+2  Law Cose of Suleiman:  1 Time Needs: Renaissance, 300 Culture, 2 Magist
++1 Happy per City 
+
+-------
+Suggested Ideas
+
+
+
+
+
+
+-------
+(Template)
+UA/UU/UB/UI as of last version (03/19/15):
+
+*UA: 
+*UU: 
+
+*UB: 
+
+*UI: 
+
+Unique E&D choices:
+
+1
+
+
+
+2
+
+-------
+Suggested Ideas
+
+
+
+
+
+
+-------

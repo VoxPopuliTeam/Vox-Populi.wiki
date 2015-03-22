@@ -230,6 +230,7 @@ Stonehenge - make +3 faith, and +25 Faith (lump), move to wheel, tie to Piety
 Halicarnassus - +2 Gold
 Statue of Zeus - +1 Faith 
 
+
 Classical:
 Great Library - fine
 Hanging Gardens - fine
@@ -250,6 +251,7 @@ Maccu Piccu - move to Physics
 Notre Dame - move to Machinery
 Cichen Itza - move to Astronomy
 Angkor Wat - move to Currency, +2 Faith
+
 Renaissance:
 Forbidden Palace - move to Civil Service
 Pisa - move to Chemistry
@@ -260,10 +262,11 @@ Porcelain Tower - move to Scientific Theory
 Taj Mahal - +2 Culture
 Sistine Chapel - +20% culture 
 Red Fort - free Castle, big defense boost, no global defense, free GE
+
 Industrial:
 Kremlin - rename St. Basil’s, remove Order requirement, grants Reformation, move to Theology, holy city required
 Louvre - fine
-Brandenburg Gate - fine
+Branaenburg Gate - fine
 Big Ben - fine
 Eiffel Tower - moved to Dynamite
 Neuschwanstein - fine
@@ -289,32 +292,58 @@ Great Firewall - fine
 NEW: CERN - big science boost, boost to CS relations unlocked at particle physics
 
 Leaders (changes added to original bonus unless otherwise noted)
+
 Ahmad Al-Mansur - Kasbah buffed (additional gold and culture), golden age points added to trade route UA.
+
 Alexander - +2 Culture per each city.
+
 Ashurbanipal - Royal Library buffed
 Askia - Mosque buffed
+
 Attila - (replacement) Scourge of God: Raze Cities at double speed. +1 Production from Pastures. Upon defeating a Barbarian unit inside an encampment, there is a 75% chance you earn 50 Gold and they join your side.
+
 Augustus - Ballista removed, replaced with Triumphal Arch
+
 Bismarck- (replacement) Receive +5 Gold in all owned cities for every City-State you are allied with. For every 3 City-State alliances, receive 1 additional vote in the World Congress.
+
 Boudicca - Ceilidh Hall moved to Classical Age, buffed
+
 Carthage - (replacement) Cities produce a large sum of Gold when founded, and coastal Cities also gain a free Harbor. Units may cross mountains after a Great General is earned, taking 20 HP damage if they end a turn on one.
+
 Enrico - Galleass removed, replaced with Doge's Palace
+
 Gajah - (replacement) A unique luxury appears near your first three cities, with an additional luxury appearing if the city is your Capital, or if it is founded on a different landmass than your Capital. -- Candi buffed
+
 Gandhi - replaced ability: 'Cannot build Missionaries. Pressure for your majority Religion increases in all Cities based on the number of Followers in them. Does not produce Unhappiness from Religious Strife.' replaced Mughal Fort with Indus Canals
+
 Genghis - Automatically annexes city-states that are very afraid.
+
 Gustavus - Hakkepelitta replaced with Skola
+
 Haile - (replacement) Combat bonus (+20%) when fighting units from a Civilization with more Cities than Ethiopia. When you complete a favorable Peace Treaty, a Golden Age begins.
+
 Harald - Ski Infantry replaced with Jelling Stones
+
 Harun - Bazaar changed, religion spread via trade boosted.
+
 Hiawatha - all land military units receive Woodsman promotion, Longhouse buffed
+
 Isabella - Tercio replaced with Mission
+
 Kameameha - Moai buffed (additional production) and combat bonus increased to range 4.
+
 Napoleon- (replacement) Theming bonuses doubled in Capital. Plunder Great Works of Art based on the number of empty slots in your empire. If none can be plundered, receive a temporary Culture boost based on the population of the conquered city.
+
 Oda- Zero replaced with Dojo
+
 Ramesses - Burial Tomb changed
-Suleiman - replaced ability: 'Innovation Through Commerce: Recieve 40 science and golden age points every time you complete a trade route, and a free Caravansary in your first four cities.'
+
+Suleiman - replaced ability: 'Innovation Through Commerce: Recieve 40 science and golden age points every time you complete a trade route, and a free Caravansary in your first four cities.
+
 Theodora - replaced Dromon with Basilica.
+
 Washington - B17 Replaced with Frontiersman
+
 William - Polder boosted (+1 Production from start) (replacement) +3 Gold per turn for every Resource you Export to other Civilizations, and +2 Culture for every resource you import from other Civilizations and City-States.
 
 New Units:

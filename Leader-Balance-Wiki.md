@@ -9,7 +9,7 @@ UA/UU/UB/UI as of last version (03/19/15):
 
 *UU: Hoplite: Mov 2, CS 13, +50% vs mounted, faster great generals, 65 Hammers, replaces spearman
 
-*UB: Odeon: Amphitheater replacement, +2 tourism when you reach Philosophy
+*UB: Odeon: 125Hammer Amphitheater replacement, +2 tourism when you reach Philosophy,  No Great Work Slot
 
   
 Unique E&D choices:

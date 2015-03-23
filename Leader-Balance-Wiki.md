@@ -54,8 +54,8 @@ Get:  1 GMusician, Ampitheatres and Opera Houses +1 Culture and +1 Happiness
 -------
 Suggested Ideas
 
-
-
+Give Samurai the March Promotion (heal even after taking action)
+Have the Dojo either give another 5XP, or have the Dojo give land units a special promotion (maybe a unique promotion like Martial Arts: +15% when defending (or something similar).
 
 
 

@@ -162,8 +162,10 @@ Get: +1 Science from Farms
 2  Subsidise  Gunpowder Weaponry:  Needs:  Physics, 500 Gold, 2 Magistrates 
 
 Get:  2Hwach'a +15% when training Gunpowder and Siege Units
+
 -------
 Suggested Ideas
+
 1. Give the Hwach'a more movement points.  It was of a lighter weight than other cannons.  Civ 5 Wiki
 
 

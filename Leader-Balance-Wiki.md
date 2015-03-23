@@ -5,7 +5,7 @@ Leader Balance Wiki - Used by the community to hash out ideas on the future of C
   
 UA/UU/UB/UI as of last version (03/19/15):
   
-*UA: Hellenic League: City-state influence degrades half as fast and is recovered twice as fast. Each city has +1 culture.
+*UA: Hellenic League: City-state influence degrades half as fast and is recovered twice as fast. Each city has +1 culture. 
 
 *UU: Hoplite: Mov 2, CS 13, +50% vs mounted, faster great generals, 65 Hammers, replaces spearman
 
@@ -27,7 +27,7 @@ Get: Allied city states will gift military units whenever Greece enters into war
 
 Suggested Ideas
 
-1. Make Hoplite more expensive but also gain more buff, such as an 50% increase in defense when fortified. (Wiley)
+1. Make Hoplite more expensive but also gain more buff, such as an 50% increase in defense when fortified. Ancient Greek sees being a soldier as a profession and requires extensive training. (Wiley)
 
 2. Give Hoplite exta bonus CS when near a great general.
 

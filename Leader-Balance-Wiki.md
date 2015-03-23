@@ -1,7 +1,7 @@
 Leader Balance Wiki - Used by the community to hash out ideas on the future of Civ 5's leaders.
 
 
-- Alexander - Greece
+-Alexander - Greece
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -14,15 +14,17 @@ UA/UU/UB/UI as of last version (03/19/15):
   
 Unique E&D choices:
 
-1 Develop the Phalanx formation: Need at least 5 hoplites, Iron Working, 400 Gold, 1 magistrate.
+1 Develop the Phalanx formation: Need at least 5 hoplites, Iron Working, 400 Gold, 1 magistrate. 
 
 Get: All hoplites are instantly upgraded to pikemen and gain the "phalanx" promotion. (+25% CS when adjacent to a friendly unit)
 
-2 Rally the Philhellenes: Needs Industrial Era +, at least 2 complete policy trees, at least 3 city ctate allies, 600 gold, 2 magistrates.
+2 Rally the Philhellenes: Needs Industrial Era +, at least 2 complete policy trees, at least 3 city ctate allies, 600 gold, 2 magistrates. 
 
 Get: Allied city states will gift military units whenever Greece enters into war against a major civilization.
 
+
 -------
+
 Suggested Ideas
 
 1. Make Hoplite more expensive but also gain more buff, such as an 50% increase in defense when fortified. (Wiley)
@@ -32,7 +34,8 @@ Suggested Ideas
 3. Give Hoplites a promotion that gains great writer points when killing an enemy (Trojan war style)
 
 -------
- - Japan
+
+-Oda Nonunaga - Japan
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -53,6 +56,7 @@ Get:  1 GG, 2 Samurai, +2 Culture from Castles
 Get:  1 GMusician, Ampitheatres and Opera Houses +1 Culture and +1 Happiness
 
 -------
+
 Suggested Ideas
 
 1. Give Samurai the March Promotion (heal even after taking action)
@@ -66,7 +70,8 @@ Suggested Ideas
 5. Samurai have a promotion "renowned warrior", giving +50% against units of lower level.
 
 -------
-Julius Caesar - Rome
+
+-Julius Caesar - Rome
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -87,6 +92,7 @@ Get: +10% production on buildings / wonders in the capital.
 Get: "We Love the King Day" in all cities.
 
 -------
+
 Suggested Ideas
 
 1. Legion gains cover.
@@ -101,7 +107,7 @@ Suggested Ideas
 
 -------
 
-Ahmed - Morocco
+-Ahmed - Morocco
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Gateway to Africa:  Receive +3 Gold, +1 Culture, and +2 Golden Age Points (per turn) for each Trade Route with a different Civ or CS.  Others receive +2 Gold for their Trade Routes to Morocco.
@@ -119,7 +125,9 @@ Get: Melee and Gun Units get +25% in Friendly Territroy
 2  Plunder Campaign:  1 Time Needs:  Gunpowder, 200 Culture, 2 Magistates
 
 Get: Units Gain Gold from Kills
+
 -------
+
 Suggested Ideas
 
 
@@ -128,10 +136,12 @@ Suggested Ideas
 
 
 -------
-Ashur - Assyria
+
+-Ashur - Assyria
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Gain a Free Tech when CONQUERING a City.  Also only once per city.
+
 *UU: Siege Tower:  Costs 65Hammers 12CS Mov 2  Available at Military Training.  Melee Siege Unit w/ Cover 1 and Sapper (Catapult)
 
 *UB: Royal (Library):  Costs 125Hammers  +1 Sci per 4 Pop (+5%)  Has 2 Slots of Writing that give XP to new units
@@ -147,6 +157,7 @@ Get: Recieve a Military Unit for every City.
 Get: All pillaged improvements within 3 tiles are repaired whenever a city is captured.
 
 -------
+
 Suggested Ideas
 
 1. The E&D need to be strengthened: Call for ilku should cost 1 magistrate and gold.
@@ -155,7 +166,8 @@ Suggested Ideas
 
 
 -------
-Sejong - Korea 
+
+-Sejong - Korea 
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Scholars of Jade Hall:  +2 Science from Specialists and GP Improvements.  Receive a tech boost when a Science Building or Wonder is built in the Capital.
@@ -185,7 +197,9 @@ Suggested Ideas
 
 
 -------
-Suleiman - Ottoman
+
+-Suleiman - Ottoman
+
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Tanzimat:  Completing an Internation (Civ/CS) Trade Route grants 50 Science, Production, and Food to the Origin City.  Free Caravansaries in every City.
@@ -213,10 +227,13 @@ Suggested Ideas
 
 
 -------
+
 [Template]
+
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: 
+
 *UU: 
 
 *UB: 
@@ -230,6 +247,7 @@ Unique E&D choices:
 2
 
 -------
+
 Suggested Ideas
 
 

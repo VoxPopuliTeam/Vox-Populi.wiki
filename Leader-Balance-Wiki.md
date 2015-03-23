@@ -164,7 +164,7 @@ Get: +1 Science from Farms
 Get:  2Hwach'a +15% when training Gunpowder and Siege Units
 -------
 Suggested Ideas
-Give the Hwach'a more movement points.  It was of a lighter weight than other cannons.  Civ 5 Wiki
+1. Give the Hwach'a more movement points.  It was of a lighter weight than other cannons.  Civ 5 Wiki
 
 
 

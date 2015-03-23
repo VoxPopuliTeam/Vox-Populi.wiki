@@ -1,7 +1,7 @@
 Leader Balance Wiki - Used by the community to hash out ideas on the future of Civ 5's leaders.
 
 
-- Alexander - Greece
+# - Alexander - Greece
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -35,7 +35,7 @@ Suggested Ideas
 
 -------
 
-- Oda Nonunaga - Japan
+# - Oda Nonunaga - Japan
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -73,7 +73,7 @@ Suggested Ideas
 
 -------
 
-- Julius Caesar - Rome
+# - Julius Caesar - Rome
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -109,7 +109,7 @@ Suggested Ideas
 
 -------
 
-- Ahmed - Morocco
+# - Ahmed - Morocco
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Gateway to Africa:  Receive +3 Gold, +1 Culture, and +2 Golden Age Points (per turn) for each Trade Route with a different Civ or CS.  Others receive +2 Gold for their Trade Routes to Morocco.
@@ -139,7 +139,7 @@ Suggested Ideas
 
 -------
 
-- Ashur - Assyria
+# - Ashur - Assyria
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Gain a Free Tech when CONQUERING a City.  Also only once per city.
@@ -169,7 +169,7 @@ Suggested Ideas
 
 -------
 
-- Sejong - Korea 
+# - Sejong - Korea 
 UA/UU/UB/UI as of last version (03/19/15):
 
 *UA: Scholars of Jade Hall:  +2 Science from Specialists and GP Improvements.  Receive a tech boost when a Science Building or Wonder is built in the Capital.
@@ -200,7 +200,7 @@ Suggested Ideas
 
 -------
 
-- Suleiman - Ottoman
+# - Suleiman - Ottoman
 
 UA/UU/UB/UI as of last version (03/19/15):
 
@@ -232,7 +232,7 @@ Suggested Ideas
 
 [Template]
 
-- Name -Civilization
+# - Name -Civilization
 
 UA/UU/UB/UI as of last version (03/19/15):
 

@@ -1,5 +1,6 @@
 Leader Balance Wiki - Used by the community to hash out ideas on the future of Civ 5's leaders.
 
+# **IMPORTANT: PLEASE DO NOT REMOVE SUGGESTIONS! ADD YOURS AFTER THE EXISTING ONES.**
 
 # - Alexander - Greece
   

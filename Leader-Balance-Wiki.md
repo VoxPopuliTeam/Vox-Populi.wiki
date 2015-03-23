@@ -1,7 +1,7 @@
 Leader Balance Wiki - Used by the community to hash out ideas on the future of Civ 5's leaders.
 
 
-Alexander - Greece
+- Alexander - Greece
   
 UA/UU/UB/UI as of last version (03/19/15):
   
@@ -27,8 +27,9 @@ Suggested Ideas
 
 1. Make Hoplite more expensive but also gain more buff, such as an 50% increase in defense when fortified. (Wiley)
 
+2. Give Hoplite exta bonus CS when near a great general.
 
-
+3. Give Hoplites a promotion that gains great writer points when killing an enemy (Trojan war style)
 
 -------
  - Japan
@@ -54,10 +55,15 @@ Get:  1 GMusician, Ampitheatres and Opera Houses +1 Culture and +1 Happiness
 -------
 Suggested Ideas
 
-Give Samurai the March Promotion (heal even after taking action)
-Have the Dojo either give another 5XP, or have the Dojo give land units a special promotion (maybe a unique promotion like Martial Arts: +15% when defending (or something similar).
+1. Give Samurai the March Promotion (heal even after taking action)
 
+2. Have the Dojo either give another 5XP, or have the Dojo give land units a special promotion (maybe a unique promotion like Martial Arts: +15% when defending (or something similar).
 
+3. Dojo gives +1XP per turn to units garrison/adjacant to the city.
+
+4. Samurai have a promotion "renowned warrior", giving them extra CS for each level they have.
+
+5. Samurai have a promotion "renowned warrior", giving +50% against units of lower level.
 
 -------
 Julius Caesar - Rome
@@ -83,10 +89,15 @@ Get: "We Love the King Day" in all cities.
 -------
 Suggested Ideas
 
+1. Legion gains cover.
 
+2. Legion gains a formation bonus: +25% CS for each other Legion adjacent to them.
 
+3. Legion gains "chop forest" action, creating a lower CS catapult when it finishes instead of giving production to the closest city.
 
+4. The UA also gives a bonus to forts (since legions can build forts).
 
+5. The Legion gets +50% CS when fighting next to a fort.
 
 -------
 
@@ -120,7 +131,7 @@ Suggested Ideas
 Ashur - Assyria
 UA/UU/UB/UI as of last version (03/19/15):
 
-*UA: Gain a Free Tech when CONQUERORING a City.  Also only once per city.
+*UA: Gain a Free Tech when CONQUERING a City.  Also only once per city.
 *UU: Siege Tower:  Costs 65Hammers 12CS Mov 2  Available at Military Training.  Melee Siege Unit w/ Cover 1 and Sapper (Catapult)
 
 *UB: Royal (Library):  Costs 125Hammers  +1 Sci per 4 Pop (+5%)  Has 2 Slots of Writing that give XP to new units
@@ -138,7 +149,7 @@ Get: All pillaged improvements within 3 tiles are repaired whenever a city is ca
 -------
 Suggested Ideas
 
-
+1. The E&D need to be strengthened: Call for ilku should cost 1 magistrate and gold.
 
 
 
@@ -196,7 +207,7 @@ Get:  +1 Happy per City
 -------
 Suggested Ideas
 
-
+1. Tanzimat could be tweaked to give less food, production and science but give it to every city of the empire when an international trade route ends.
 
 
 
@@ -215,8 +226,6 @@ UA/UU/UB/UI as of last version (03/19/15):
 Unique E&D choices:
 
 1
-
-
 
 2
 

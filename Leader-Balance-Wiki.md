@@ -25,7 +25,7 @@ Get: Allied city states will gift military units whenever Greece enters into war
 -------
 Suggested Ideas
 
-1. Make Hoplite more expensive but also gain 2 more buff, such as an 50% increase in defense when fortified.
+1. Make Hoplite more expensive but also gain 2 more buff, such as an 50% increase in defense when fortified. (Wiley)
 
 
 

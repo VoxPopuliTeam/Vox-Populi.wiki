@@ -231,6 +231,37 @@ Suggested Ideas
 
 -------
 
+# - Monty -Aztecs
+
+UA/UU/UB/UI as of last version (03/19/15):
+
+*UA: Sacrifical Captives
+
+*UU: Jaguar:
+
+*UB: Floating Garden:
+
+Unique E&D choices:
+
+1 From the Imperial Jaguars:  1 time  Needs:  5 Units w/ the Jaguar's Combat Bonus in Forest/ Jungle
+
+Get:  30XP for all those units
+
+2  Instigate the Flower Wars:  1 Time Needs:  Civil Service, 300 Culture, 2 Magistrates
+
+Get:  3 Influence per turn from CS you can demand from.
+
+-------
+
+Suggested Ideas
+
+
+
+
+
+
+-------
+
 [Template]
 
 # - Name -Civilization

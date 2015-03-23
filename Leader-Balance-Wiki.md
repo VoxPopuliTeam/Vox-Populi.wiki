@@ -69,6 +69,8 @@ Suggested Ideas
 
 5. Samurai have a promotion "renowned warrior", giving +50% against units of lower level.
 
+6. Make Samurai stronger against melee(supreme fighting skills), but weaker against archers (inferior armour) (Wiley)
+
 -------
 
 - Julius Caesar - Rome

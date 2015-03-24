@@ -164,7 +164,7 @@ Get: All pillaged improvements within 3 tiles are repaired whenever a city is ca
 Suggested Ideas
 
 1. The E&D need to be strengthened: Call for ilku should cost 1 magistrate and gold.
-
+2. Siege tower is too strong. SAPPER_BONUS_RANGE should be reduced to 1. 
 
 
 

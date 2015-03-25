@@ -64,13 +64,13 @@ Suggested Ideas
 
 2. Have the Dojo either give another 5XP, or have the Dojo give land units a special promotion (maybe a unique promotion like Martial Arts: +15% when defending (or something similar).
 
-3. Dojo gives +1XP per turn to units garrison/adjacant to the city.
+3. Dojo gives +1XP per turn to units garrison/adjacant to the city. (would there be a cap?)
 
-4. Samurai have a promotion "renowned warrior", giving them extra CS for each level they have.
+4. Samurai have a promotion "renowned warrior", giving them extra CS for each level they have. (this could become OP rather quickly, especially if the promotion carries over after upgrading)
 
-5. Samurai have a promotion "renowned warrior", giving +50% against units of lower level.
+5. Samurai have a promotion "renowned warrior", giving +50% against units of lower level. (not so useful, more advanced units already pummel lower-tech units)
 
-6. Make Samurai stronger against melee(supreme fighting skills), but weaker against archers (inferior armour) (Wiley)
+6. Make Samurai stronger against melee(supreme fighting skills), but weaker against archers (inferior armour) (Wiley) <--- This sounds like an interesting idea!
 
 -------
 

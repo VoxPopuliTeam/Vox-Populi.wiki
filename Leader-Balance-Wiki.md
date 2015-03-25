@@ -4,11 +4,11 @@ Leader Balance Wiki - Used by the community to hash out ideas on the future of C
 
 # - Alexander - Greece
   
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
   
 *UA: Hellenic League: City-state influence degrades half as fast and is recovered twice as fast. Each city has +1 culture. 
 
-*UU: Hoplite: Mov 2, CS 13, +50% vs mounted, faster great generals, 65 Hammers, replaces spearman
+*UU: Hoplite: Mov 2, CS 13, +50% vs mounted, faster great generals 2, 65 Hammers, replaces spearman
 
 *UB: Odeon: 125Hammer Amphitheater replacement, +2 tourism when you reach Philosophy,  No Great Work Slot
 
@@ -38,11 +38,11 @@ Suggested Ideas
 
 # - Oda Nobunaga - Japan
   
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
   
 *UA: Bushido: Your units' Combat strength increases when they are wounded. +1 culture from fishing boats, +2 culture from atolls.
 
-*UU: Samurai/ Mov 2, CS 25,much, quick study, can create fishing boats, faster great generals, 140 Hammers + 1 iron, replaces longswordman
+*UU: Samurai/ Mov 2, CS 25, quick study, can create fishing boats, faster great generals II, 140 Hammers + 1 iron, replaces longswordman
 
 *UB: Dojo: 200Hammers replaces Armory, +5 XP +1 culture to horses and iron.  Needs Chivalry instead of Steel
   
@@ -80,11 +80,11 @@ Suggested Ideas
 
 # - Julius Caesar - Rome
   
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
   
 *UA: +25% production for buildings that exist in your capital
 
-*UU: Legion: Mov 2, CS 17, can build roads and forts, 95 Hammers + 1 iron, replaces swordsman
+*UU: Legion: Mov 2, CS 17, can build roads and forts, cover I, 95 Hammers + 1 iron, replaces swordsman
 
 *UB: Triumphal Arch:  55Hammers replaces Monument, +1 production/turn and +3 Golden age points and +3 great general points when destroying an enemy unit.
   
@@ -102,20 +102,18 @@ Get: "We Love the King Day" in all cities.
 
 Suggested Ideas
 
-1. Legion gains cover.
+1. Legion gains a formation bonus: +25% CS for each other Legion adjacent to them.
 
-2. Legion gains a formation bonus: +25% CS for each other Legion adjacent to them.
+2. Legion gains "chop forest" action, creating a lower CS catapult when it finishes instead of giving production to the closest city.
 
-3. Legion gains "chop forest" action, creating a lower CS catapult when it finishes instead of giving production to the closest city.
+3. The UA also gives a bonus to forts (since legions can build forts).
 
-4. The UA also gives a bonus to forts (since legions can build forts).
-
-5. The Legion gets +50% CS when fighting next to a fort.
+4. The Legion gets +50% CS when fighting next to a fort.
 
 -------
 
 # - Ahmed - Morocco
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
 
 *UA: Gateway to Africa:  Receive +3 Gold, +1 Culture, and +2 Golden Age Points (per turn) for each Trade Route with a different Civ or CS.  Others receive +2 Gold for their Trade Routes to Morocco.
 
@@ -145,7 +143,7 @@ Suggested Ideas
 -------
 
 # - Ashur - Assyria
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
 
 *UA: Gain a Free Tech when CONQUERING a City.  Also only once per city.
 
@@ -168,6 +166,7 @@ Get: All pillaged improvements within 3 tiles are repaired whenever a city is ca
 Suggested Ideas
 
 1. The E&D need to be strengthened: Call for ilku should cost 1 magistrate and gold.
+
 2. Siege tower is too strong. SAPPER_BONUS_RANGE should be reduced to 1. And it's logical too, only units next to siege tower should get the bonus.  
 
 
@@ -175,7 +174,7 @@ Suggested Ideas
 -------
 
 # - Sejong - Korea 
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
 
 *UA: Scholars of Jade Hall:  +2 Science from Specialists and GP Improvements.  Receive a tech boost when a Science Building or Wonder is built in the Capital.
 
@@ -207,7 +206,7 @@ Suggested Ideas
 
 # - Suleiman - Ottoman
 
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
 
 *UA: Tanzimat:  Completing an Internation (Civ/CS) Trade Route grants 50 Science, Production, and Food to the Origin City.  Free Caravansaries in every City.
 
@@ -237,7 +236,7 @@ Suggested Ideas
 
 # - Monty -Aztecs
 
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
 
 *UA: Sacrifical Captives
 
@@ -270,7 +269,7 @@ Suggested Ideas
 
 # - Name -Civilization
 
-UA/UU/UB/UI as of last version (03/19/15):
+UA/UU/UB/UI as of last version (03/24/15):
 
 *UA: 
 

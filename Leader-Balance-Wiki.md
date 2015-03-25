@@ -72,7 +72,7 @@ Suggested Ideas
 
 6. Make Samurai stronger against melee(supreme fighting skills), but weaker against archers (inferior armour) (Wiley) <--- This sounds like an interesting idea!
 
-7. A "Banzai" or "Kamikaze/Suppuku" promotion: When attacking with the Samurai, if the attack kills the Samurai, it inflicts double damage on that attack (suicide Samurai units for a bit of nasty damage output). This synergizes with Japan's Bushido ability, which is otherwise not that impressive. And it is interesting and fun.
+7. A "Banzai" or "Kamikaze/Suppuku" promotion: When attacking with the Samurai, if the attack kills the Samurai, it inflicts double damage on that attack (suicide Samurai units for a bit of nasty damage output). This effect would not be triggered if the Samurai dies while defending, only when attacking. This synergizes with Japan's Bushido ability, which is otherwise not that impressive. And it is interesting and fun.
 
 -------
 

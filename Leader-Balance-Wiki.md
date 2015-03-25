@@ -74,6 +74,8 @@ Suggested Ideas
 
 7. A "Banzai" or "Kamikaze/Suppuku" promotion: When attacking with the Samurai, if the attack kills the Samurai, it inflicts double damage on that attack (suicide Samurai units for a bit of nasty damage output). This effect would not be triggered if the Samurai dies while defending, only when attacking. This synergizes with Japan's Bushido ability, which is otherwise not that impressive. And it is interesting and fun.
 
+8. Add the Kamikaze promotion described above to the Dojo. Units built in the city gain the promotion. This replaces the Dojo's rather weak +5XP effect. And yes, the promotion would apply to air units too!
+
 -------
 
 # - Julius Caesar - Rome

@@ -36,7 +36,7 @@ Suggested Ideas
 
 -------
 
-# - Oda Nonunaga - Japan
+# - Oda Nobunaga - Japan
   
 UA/UU/UB/UI as of last version (03/19/15):
   

@@ -265,6 +265,38 @@ Suggested Ideas
 
 -------
 
+
+# - Rammy - Siam
+
+UA/UU/UB/UI as of last version (03/24/15):
+
+*UA: 
+
+*UU: 
+
+*UB: Wat: (University)
+
+
+Unique E&D choices:
+
+1  Create the Thai Alphabet:  1 Time  Needs:  Wats in ALL Cities; 250 Culture, 1 Magistrate 
+
+Get:  1 Free Tech
+
+2  Send Out Embassies:  1 Time  Needs:  To know 4 CS, Renaissance or Industrial; 1000 Gold, 2 Magistrates
+
+Get:  +10 to +40 Influence w/ all met CS, Resting point w/ CS +10
+
+-------
+
+Suggested Ideas
+
+
+
+
+
+
+-------
 [Template]
 
 # - Name -Civilization

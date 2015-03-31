@@ -313,6 +313,7 @@ UA/UU/UB/UI as of last version (03/24/15):
 Unique E&D choices:
 
 1 Establish the Spanish Enquisition: 1 Time.  Needs:  Majority religion, 5 gold , 1 magistrate. Get: all non-majority religions removed from spanish empire.
+
 2 Fund Columbus's Expedition: 1 Time.  Needs:  Astronomy, 500 gold. Get: 2 caravels, great admiral
 
 -------

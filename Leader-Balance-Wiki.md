@@ -246,7 +246,7 @@ UA/UU/UB/UI as of last version (03/24/15):
 
 Unique E&D choices:
 
-1 From the Imperial Jaguars:  1 time  Needs:  5 Units w/ the Jaguar's Combat Bonus in Forest/ Jungle
+1 Form the Imperial Jaguars:  1 time  Needs:  5 Units w/ the Jaguar's Combat Bonus in Forest/ Jungle
 
 Get:  30XP for all those units
 
@@ -294,6 +294,32 @@ Suggested Ideas
 
 
 
+
+
+-------
+
+# - Isabella - Spain
+
+UA/UU/UB/UI as of last version (03/24/15):
+
+*UA: Gold bonus for discovering a Natural Wonder (bonus enhanced if first to discover it). Culture, Happiness, and tile yields from Natural Wonders doubled.
+
+*UU: Conquistador. cost:160. moves:4. CS:25. Requires horse, replaces knight.
+
+*UB: Mission. cost:175. Defense +8. HP +75. Production +2. Grants a large amount of Faith when constructed. Boosts Pressure of Religious Majority emanating from this city by 25%, and increases the city's resistance to conversion by 25%. Does not require Walls in order to be built. Replaces castle.
+
+*UI: 
+
+Unique E&D choices:
+
+1 Establish the Spanish Enquisition: 1 Time.  Needs:  Majority religion, 5 gold , 1 magistrate. Get: all non-majority religions removed from spanish empire.
+2 Fund Columbus's Expedition: 1 Time.  Needs:  Astronomy, 500 gold. Get: 2 caravels, great admiral
+
+-------
+
+Suggested Ideas
+
+1. UA depends on map generator. Give them more gold, culture, etc. from goody huts.
 
 
 -------

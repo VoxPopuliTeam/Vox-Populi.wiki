@@ -321,7 +321,7 @@ Unique E&D choices:
 Suggested Ideas
 
 1. UA depends on map generator. Give them more gold, culture, etc. from goody huts.
-
+2. Fund Columbus's Expedition is too good. Change requirement to 1000 gold and get 3 caravels instead of 2.
 
 -------
 [Template]

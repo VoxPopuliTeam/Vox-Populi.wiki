@@ -266,7 +266,7 @@ Suggested Ideas
 -------
 
 
-# - Rammy - Siam
+# - Ramkhamhaeng - Siam
 
 UA/UU/UB/UI as of last version (03/24/15):
 

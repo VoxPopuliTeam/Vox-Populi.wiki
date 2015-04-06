@@ -358,130 +358,214 @@ Suggested Ideas
 UA List
 
 Ahmad al-Mansur - Morocco
+
 Gateway to Africa: Receives +3 Gold, +1 Culture, and +2 Golden Age Points for each Trade Route with a different civ or City-State. The Trade Route owners receive +2 Gold for each Trade Route sent to Morocco.
 
+
 Alexander - Greece
+
 Hellenic League: City-state influence degrades half as fast and is recovered twice as fast. +1 Culture in every City.
 
+
 Ashurbanipal - Assyria
+
 Treasures of Nineveh: When a city is conquered, gain a free Technology already discovered by its owner. Gaining a city through a trade deal does not count, and it can only happen once per enemy city.
 
+
 Askia - Songhai
+
 River Warlord: Triple Gold from pillaging Encampments and Cities. Land units gain the War Canoe and Amphibious promotions, move faster along Rivers. Upon researching The Wheel, Rivers can be used to create City Connections.
 
 Attila - The Huns
+
 Scourge of God: All Mounted Melee Units receive the Flank Attack promotion, and all Mounted Ranged Units the Withdraw Before Melee promotion. Barbarian units defeated inside Encampments join your side.
 
+
 Augustus Caesar - Rome
+
 The Glory of Rome: +25% Production towards any buildings that already exist in the Capital.
 
+
 Bismarck - Germany
+
 Realpolitik: Receive +1 Gold and +1 Culture in all owned cities for every City-State you are allied with. For every 3 City-State alliances, receive 1 additional Delegate in the World Congress.
 
+
 Boudicca - The Celts
+
 Duidic Lore: +2 Faith per city with an adjacent unimproved Forest. Bonus increased to +4 Faith in Cities with 3 or more adjacent unimproved Forest tiles.
 
+
 Casimir III - Poland
+
 Solidarity: Receive a free Social Policy when you advance fo the next era.
 
+
 Catherine - Russia
+
 Siberian Riches: Strategic Resources provide +1 Production and Horse, Iron and Uranium Resources provide double quantity.
 
+
 Darius I - Persia
+
 Achaemenid Legacy: Golden Ages last 50% longer. During a Golden Age, units receive +1 Movement and a +25% Combat Strength bonus.
 
+
 Dido - Carthage
+
 Phoenician Heritage: Cities produce a large sum of Gold when founded, and coastal Cities also gain a free Harbor. Units may cross mountains after a Great General is earned, taking 20 HP damage if they end a turn on one.
 
+
 Elizabeth - England
+
 Sun Never Sets: +2 Movement for all naval units. Receive one or more additional Spies based on the number of City-States.
 
+
 Enrico Dandolo - Venice
+
 Serenissima: Cannot gain settlers nor annex cities. Double the normal number of trade routes available. A Merchant of Venice appears after researching Optics. May purchase in puppeted cities.
 
+
 Gajah Mada - Indonesia
+
 Sumpah Palapa: Every time you found a city, one or three unique Luxuries will appear next to or under the City. No Unhappiness from Isolation.
 
+
 Gandhi - India
+
 Font of Dharma: Cannot build Missionaries or receive Unhappiness from Religious Strife. Pressure for your majority Religion increases in owned cities based on the number of Followers in them. Starts with enough Faith for a Pantheon.
 
+
 Genghis Khan - Mongolia
+
 Mongol Terror: Mounted units have +1 Movement. +30% Combat Strength when fighting City-States. Can annex City-States by exacting Tribute. Receive Golden Age Points when you conquer a City-State.
 
+
 Gustavus Adolphus - Sweden
+
 Nobel Prize: Gain 90 Influence with a Great Person gift to a City-State. When declaring friendship, Sweden and their friend gain a +10% boost to Great Person generation.
 
+
 Haile Selassie - Ethiopia
+
 Combat bonus (+20%) when fighting units from a Civilization with more Cities than Ethiopia. When you complete a favorable Peace Treaty, a Golden Age begins.
 
+
 Harald Bluetooth - Denmark
+
 Viking Fury: Embarked units have +1 Movement and pay just 1 movement point to move from sea to land. All Melee units pillage without movement cost and plunder Gold when they assault a City.
 
+
 Harun al-Rashid - Arabia
+
 Ships of the Desert: All land military units move twice as fast in the Desert. Caravans gain 50% extended range, and your trade routes spread religion much more effectively. Oil resources are doubled.
 
+
 Hiawatha - The Iroquois
+
 The Great Warpath: Units move through the Forest and Jungle in friendly territory as if it is Road. These tiles can be used to establish City Connections upon researching The Wheel. Land military units start with the Woodsman promotion.
 
+
 Isabella - Spain
+
 Seven Cities of Gold: Gold bonus for discovering a Natural Wonder (bonus enhanced if first to discover it). Culture, Happiness, and tile yields from Natural Wonders doubled.
 
+
 Kamehameha - Polynesia
+
 Wayfinding: Can embark and move over Oceans immediately. +1 Sight when embarked. +10% Combat Strength bonus if within 4 tiles of a Moai. Naval unit Gold maintenance reduced by 25%.
 
+
 Maria I - Portugal
+
 Mare Clausum: Resource diversity grants twice as much Gold for Portugal in Trade Routes. +3 Food in coastal Cities.
 
+
 Maria Theresa - Austria
+
 Diplomatic Marriage: Can spend Gold to annex or puppet a City-State that has been your ally for 5 turns.
 
+
 Montezuma - The Aztecs
+
 Sacrificial Captives: Gains culture for the empire from each enemy unit killed.
 
+
 Napoleon - France
+
 Riches of Conquest: Theming bonuses doubled in the Capital. Plunder Great Works of Art when you conquer a City. Receive a temporary Culture boost if you cannot plunder.
 
+
 Nebuchadnezzar II - Babylon
+
 Ingeniuty: Receive free Great Scientist when you discover Writing. Earn Great Scientists 50% faster. Gold investments in Buildings reduce their Production cost by an additional 15%.
 
+
 Oda Nobunaga - Japan
+
 Bushido: The Combat Strength of your units increases as they take damage. +1 Culture from each Fishing Boat and +2 Culture from each Atoll.
 
+
 Pacal - The Maya
+
 The Long Count: After researching the Calendar, receive a bonus Great Person at the end of every Maya Long Count cycle (every 394 years). Each bonus person can only be chosen once.
 
+
 Pachacuti - The Inca
+
 The Great Andean Road: Units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
 
+
 Pedro II - Brazil
+
 Carnival: Tourism output is +100% during their Golden ages. Earn all Great People 50% faster during their Golden Ages.
 
+
 Pocatello - The Shoshone
+
 Great Expanse: Founded cities start with additional territory. Units receive a combat bonus when fighting within their own territory.
 
+
 Ramesses II - Egypt
+
 Monument Builders: +20% Production towards Wonder construction. +1 Production in every City.
 
+
 Ramkhamhaeng - Siam
+
 Father Governs Children: Food, Culture and Faith from friendly City-States increased by 75%.
 
+
 Sejong - Korea
+
 +2 science for all specialists and for all Great Person tile improvements. Receive a tech boost each time a scientific building/Wonder is built in the Korean capital.
 
+
 Shaka - The Zulus
+
 Iklwa: Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion.
 
+
 Suleiman - The Ottomans
+
 Tanzimat: Completing an International Trade Route grants 50 Science, Production, and Food to the origin City. Receive a free Caravansary in every city.
 
+
 Theodora - Byzantium
+
 Patriarchate of Constantinople: Choose one more Belief than normal when you found a Religion. A free Great Prophet appears near your Capital when you research Theology.
 
+
 Washington - America
+
 Manifest Destiny: All land military units have +1 sight. 50% discount when purchasing tiles. Can acquire tiles already owned by other Civilizations, though at a much higher cost than normal.
 
+
 William - The Netherlands
+
 Duch East India Company: Receives +3 Culture for every Luxury Resource you import from other Civilizations and City-states, and +3 Gold for every Luxury Resource you export to other Civilizations.
 
+
 Wu Zetian - China
+
 Art of War: The Great General combat bonus is increased by 15%, and their spawn rate is increased by 50%.

@@ -15,11 +15,11 @@ UA/UU/UB/UI as of last version (03/24/15):
   
 Unique E&D choices:
 
-1 Develop the Phalanx formation: Need at least 5 hoplites, Iron Working, 400 Gold, 1 magistrate. 
+1 Develop the Phalanx formation: Need at least 5 hoplites, Iron Working; 400 Gold, 1 magistrate. 
 
 Get: All hoplites are instantly upgraded to pikemen and gain the "phalanx" promotion. (+25% CS when adjacent to a friendly unit)
 
-2 Rally the Philhellenes: Needs Industrial Era +, at least 2 complete policy trees, at least 3 city ctate allies, 600 gold, 2 magistrates. 
+2 Rally the Philhellenes: Needs Industrial Era +, at least 2 complete policy trees, at least 3 city ctate allies; 600 gold, 2 magistrates. 
 
 Get: Allied city states will gift military units whenever Greece enters into war against a major civilization.
 
@@ -48,11 +48,11 @@ UA/UU/UB/UI as of last version (03/24/15):
   
 Unique E&D choices:
 
-1  Appoint the Shogun:  1 Time  Needs: 50% of Cities w/ Castles, 500 Gold, 2 Magist
+1  Appoint the Shogun:  1 Time  Needs: 50% of Cities w/ Castles; 500 Gold, 2 Magist
 
 Get:  1 GG, 2 Samurai, +2 Culture from Castles
 
-2  Patronise the Theatres:  1 Time  Needs:  1 Ampitheatre, 1 Opera House, 500 Gold, 2 Magist
+2  Patronise the Theatres:  1 Time  Needs:  1 Ampitheatre, 1 Opera House; 500 Gold, 2 Magist
 
 Get:  1 GMusician, Ampitheatres and Opera Houses +1 Culture and +1 Happiness
 
@@ -123,11 +123,11 @@ UA/UU/UB/UI as of last version (03/24/15):
 
 Unique E&D choices:
 
-1 Establish the Black Guard:  1 time Needs:  Renaissance, 5 Kasbahs, 1 Magistates
+1 Establish the Black Guard:  1 time Needs:  Renaissance; 5 Kasbahs, 1 Magistates
 
 Get: Melee and Gun Units get +25% in Friendly Territroy
 
-2  Plunder Campaign:  1 Time Needs:  Gunpowder, 200 Culture, 2 Magistates
+2  Plunder Campaign:  1 Time Needs:  Gunpowder; 200 Culture, 2 Magistates
 
 Get: Units Gain Gold from Kills
 
@@ -184,11 +184,11 @@ UA/UU/UB/UI as of last version (03/24/15):
 
 Unique E&D choices:
 
-1  Introduce Hangul:  1 Time  Needs:  Medival OR Renaissance, 136 Sci, 2 Magistrates
+1  Introduce Hangul:  1 Time  Needs:  Medieval OR Renaissance; 136 Sci, 2 Magistrates
 
 Get: +1 Science from Farms
 
-2  Subsidise  Gunpowder Weaponry:  Needs:  Physics, 500 Gold, 2 Magistrates 
+2  Subsidise  Gunpowder Weaponry:  Needs:  Physics, 500 Gold; 2 Magistrates 
 
 Get:  2Hwach'a +15% when training Gunpowder and Siege Units
 
@@ -216,11 +216,11 @@ UA/UU/UB/UI as of last version (03/24/15):
 
 Unique E&D choices:
 
-1  Become Gunpowder Empire:  1 Time  Needs:  Gunpowder, 500 Gold, 2 Magistates
+1  Become Gunpowder Empire:  1 Time  Needs:  Gunpowder; 500 Gold, 2 Magistates
 
 Get:  Gunpowder and Siege get + 50% vs. Cities
 
-2  Law Code of Suleiman:  1 Time Needs: Renaissance, 300 Culture, 2 Magistates
+2  Law Code of Suleiman:  1 Time Needs: Renaissance; 300 Culture, 2 Magistates
 
 Get:  +1 Happy per City 
 
@@ -250,7 +250,7 @@ Unique E&D choices:
 
 Get:  30XP for all those units
 
-2  Instigate the Flower Wars:  1 Time Needs:  Civil Service, 300 Culture, 2 Magistrates
+2  Instigate the Flower Wars:  1 Time Needs:  Civil Service; 300 Culture, 2 Magistrates
 
 Get:  3 Influence per turn from CS you can demand from.
 
@@ -345,7 +345,39 @@ Get: Land Military units get +10 XP and full Health
 
 2 Implement Amabutho Conscription - 1 Time Needs: Civil Service, 3 Pop in all Cities; 1 Pop from all cites, 3 Magistrates
  
-Get: A Military Unit every 4th time the City grows 
+Get: A Military Unit every 4th time the City grows
+
+
+-------
+Suggested Ideas
+
+
+
+
+
+
+-------
+# -Catherine - Russia
+
+UA/UU/UB/UI as of last version (03/24/15):
+
+*UA: 
+
+*UU: Cossack (Cavalry) - 33% Damaged Enemy Bonus
+
+*UB: Krepost (Baracks)
+
+
+Unique E&D choices:
+
+1 Found the Streltsy  - 1 Time  Needs:  Gunpowder; 1 Magistrate, 500 Gold
+
+Get: 6 Musketman near that Capital
+
+
+2 Send the Oprichniki to Moscow [or other City] - Many Times  Needs:  Constabulary And:  Before Atomic Era;  1 Magistrates
+
+Get:  Increasing amount of Gold Culture  ("150" in Ancient )
 -------
 
 Suggested Ideas
@@ -356,6 +388,7 @@ Suggested Ideas
 
 
 -------
+
 
 [Template]
 

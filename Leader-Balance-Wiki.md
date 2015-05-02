@@ -331,9 +331,9 @@ UA/UU/UB/UI as of last version (03/24/15):
 
 *UA: 
 
-*UU: Impi
+*UU: Impi (Musketman)
 
-*UB: Ikanda
+*UB: Ikanda (Barracks)
 
 
 Unique E&D choices:

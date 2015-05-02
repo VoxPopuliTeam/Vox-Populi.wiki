@@ -324,6 +324,39 @@ Suggested Ideas
 2. Fund Columbus's Expedition is too good. Change requirement to 1000 gold and get 3 caravels instead of 2.
 
 -------
+
+# - Shaka - Zulu
+
+UA/UU/UB/UI as of last version (03/24/15):
+
+*UA: 
+
+*UU: Impi
+
+*UB: Ikanda
+
+
+Unique E&D choices:
+
+1 Recruit Udibi - 1 per Era Needs:  Ikandas in all your Founded Cities; 2 Magistrates
+
+Get: Land Military units get +10 XP and full Health
+
+
+2 Implement Amabutho Conscription - 1 Time Needs: Civil Service, 3 Pop in all Cities; 1 Pop from all cites, 3 Magistrates
+ 
+Get: A Military Unit every 4th time the City grows 
+-------
+
+Suggested Ideas
+
+
+
+
+
+
+-------
+
 [Template]
 
 # - Name -Civilization

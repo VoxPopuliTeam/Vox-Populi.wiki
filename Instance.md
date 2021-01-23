@@ -11,3 +11,4 @@ Where:
 - **arg** - Arguments.
 - **opt** - If you see this in front of an argument, that argument is optional.
 - **desc** - Short description on the method. Not present for every method, as most are self explanatory.
+

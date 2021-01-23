@@ -7,6 +7,9 @@
 | --- | --- | --- |
 | **void** |  ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
+## G
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **int** | GetBaseYieldRateFromGreatWorks(**YieldType** iYieldType) |
 | **int** | GetBaseYieldRateFromLeague(**YieldType** iYieldType) |
 | **int**, **bool** | GetBombardRange() | Returns both the range, and whether indirect fire is allowed. |
@@ -19,6 +22,9 @@
 | **int** | GetProcessProductionTurnsLeft() |
 | **int** | GetTourismRateModifier() |
 | **int** | GetWorkPlotDistance() | How far out this city may work plots. |
+## H
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **bool** | HasAnyDomesticTradeRoute() |
 | **bool** | HasAnyInternationalTradeRoute() |
 | **bool** | HasAnyNaturalWonder() |
@@ -49,6 +55,9 @@
 | **bool** | HasWorkedPlotType(**PlotType** iPlotType) |
 | **bool** | HasWorkedResource(**ResourceType** iResourceType) |
 | **bool** | HasWorkedTerrain(**TerrainType** iTerrainType) |
+## I
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **bool** | IsAddsFreshWater() | Does any of the local buildings in the city add fresh water to the addjacent plots? |
 | **bool** | IsAdjacentToFeature(**FeatureTypes** iFeatureType) |
 | **bool** | IsAdjacentToImprovement(**ImprovementType** iImprovementType) |
@@ -69,5 +78,11 @@
 | **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfResource(**ResourceType** iResourceType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfTerrain(**TerrainType** iTerrainType, **int** iDistance) |
+## P
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **void** | Purchase(**UnitType** iUnitType, **BuildingType** iBuildingType, **ProjectType** iProjectType, **YieldType** iYieldType) | City purchases the unit/building/project using gold/faith. Purchase must be valid. Yields will be deducted as normal. |
+## S
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **void** | SetNumFreeBuilding(**BuildingType** iBuildingType, **int** iCount) | The city will have a number of the specified free building. Free buildings cost no maintenance and resources. Note that this method will not change any real buildings if they already exist, you'll need to take care of that in your code. |

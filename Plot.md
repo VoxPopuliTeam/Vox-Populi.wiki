@@ -5,12 +5,14 @@
 | **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) |
 | **void** | AddPopupMessage(**string** sMessage, _opt_ **float** fDelay, _opt_ **PlayerID** iNotifyPlayer) | Popup messages are texts which appear directly on the map. |
 ## G
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **int** | GetIndex() |
 | **PlayerID** | GetPlayerResponsibleForImprovement() | Returns the player who pays the maintenance for the improvement. |
 | **PlayerID** | GetPlayerThatBuiltImprovement() |
 | **PlayerID** | GetPlayerResponsibleForRoute() | Returns the player who pays the maintenance for the route. |
 | **PlayerID** | GetPlayerThatClearedBarbCampHere() | Who is the last player who cleared a barbarian camp on this plot? Returns -1 if there is no player. |
-| **int** | GetTurnDamage(**bool** bIgnoreTerrainDamage, **bool** bIgnoreFeatureDamage, **bool** bExtraTerrainDamage, **bool** bExtraFeatureDamage) |
+| **int** | GetTurnDamage(**bool** bIgnoreTerrainDamage, **bool** bIgnoreFeatureDamage, **bool** bExtraTerrainDamage, **bool** bExtraFeatureDamage) | 
 | **int** | GetUnitLimit() | How many units can be stacked at this plot? |
 ## H
 | Return | Method (arguments) | Description |

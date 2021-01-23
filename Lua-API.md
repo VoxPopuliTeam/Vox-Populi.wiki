@@ -172,3 +172,76 @@ Where:
 - **bool** IsVassalageAcceptable(**PlayerID** iOtherPlayer) - `Does the current player want to become the other player's voluntary vassal? If the current player is human, this will always return false.`
 - **bool** MoveRequestTooSoon(**PlayerID** iOtherPlayer) - `Is it too soon for the current player to ask the other player to move its troops from the current player's borders?`
 - **void** SetPersonality(**int** iPersonality) - `Set the city state player's personality. 0 = friendly, 1 = neutral, 2 = hostile, 3 = irrational.`
+
+## Plot
+
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **void** | AddArchaeologicalRecord(**GreatWorkArtifactType** iArtifactClass, **EraType** iEra, **PlayerID** iPlayer1, _opt_ **PlayerID** iPlayer2) | For iArtifactClass, check the database table GreatWorkArtifactClasses. |
+| **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) |
+| **void** | AddPopupMessage(**string** sMessage, _opt_ **float** fDelay, _opt_ **PlayerID** iNotifyPlayer) | Popup messages are texts which appear directly on the map. |
+| **int** | GetIndex() |
+| **PlayerID** | GetPlayerResponsibleForImprovement() | Returns the player who pays the maintenance for the improvement. |
+| **PlayerID** | GetPlayerThatBuiltImprovement() |
+| **PlayerID** | GetPlayerResponsibleForRoute() | Returns the player who pays the maintenance for the route. |
+| **PlayerID** | GetPlayerThatClearedBarbCampHere() | Who is the last player who cleared a barbarian camp on this plot? Returns -1 if there is no player. |
+| **int** | GetTurnDamage(**bool** bIgnoreTerrainDamage, **bool** bIgnoreFeatureDamage, **bool** bExtraTerrainDamage, **bool** bExtraFeatureDamage) |
+| **int** | GetUnitLimit() | How many units can be stacked at this plot? |
+| **bool** | HasImprovement(**ImprovementType** iImprovementType) |
+| **bool** | HasPlotType(**PlotType** iPlotType) |
+| **bool** | HasResource(**ResourceType** iResourceType) |
+| **bool** | HasRoute(**RouteType** iRouteType) |
+| **bool** | HasTerrain(**TerrainType** iTerrainType) |
+| **bool** | IsAdjacentToFeature(**FeatureType** iFeatureType) |
+| **bool** | IsAdjacentToIce() |
+| **bool** | IsAdjacentToImprovement(**ImprovementType** iImprovementType) |
+| **bool** | IsAdjacentToPlotType(**PlotType** iPlotType) |
+| **bool** | IsAdjacentToResource(**ResourceType** iResourceType) |
+| **bool** | IsAdjacentToTerrain(**TerrainType** iTerrainType) |
+| **bool** | IsBlockaded(**PlayerID** iPlayer) | Is the plot blockaded by the specified player? |
+| **bool** | IsCivilization(**CivilizationType** iCivilizationType) | Is the plot owner the specified civilization? |
+| **bool** | IsFeatureAtoll() |
+| **bool** | IsFeatureFallout() |
+| **bool** | IsFeatureFloodPlains() |
+| **bool** | IsFeatureForest() |
+| **bool** | IsFeatureJungle() |
+| **bool** | IsFeatureLake() |
+| **bool** | IsFeatureIce() |
+| **bool** | IsFeatureMarsh() |
+| **bool** | IsFeatureOasis() |
+| **bool** | IsFeatureRiver() |
+| **bool** | IsFriendlyCityOrPassableImprovement(**Unit** pUnit, **bool** bCheckImprovement) | Can the owner of the unit pass through the plot using naval units? bCheckImprovement does nothing, it is only for backwards compatibility. |
+| **bool** | IsImprovementEmbassy() | Used by the city state diplomacy mod. |
+| **bool** | IsNaturalWonder() |
+| **bool** | IsPlotHill() | Is the plot type PLOT_HILLS? |
+| **bool** | IsPlotHills() | Is the plot type PLOT_HILLS? |
+| **bool** | IsPlotLand() |
+| **bool** | IsPlotMountain() | Is the plot type PLOT_MOUNTAIN? |
+| **bool** | IsPlotMountains() | Is the plot type PLOT_MOUNTAIN? |
+| **bool** | IsPlotOcean() |
+| **bool** | IsRouteRailroad() |
+| **bool** | IsRouteRoad() |
+| **bool** | IsTerrainCoast() |
+| **bool** | IsTerrainDesert() |
+| **bool** | IsTerrainGrass() |
+| **bool** | IsTerrainHill() | Is the TerrainType TERRAIN_HILL? |
+| **bool** | IsTerrainHills() | Is the TerrainType TERRAIN_HILL? |
+| **bool** | IsTerrainMountain() | Is the TerrainType TERRAIN_MOUNTAIN? |
+| **bool** | IsTerrainMountains() | Is the TerrainType TERRAIN_MOUNTAIN? |
+| **bool** | IsTerrainOcean() |
+| **bool** | IsTerrainPlains() |
+| **bool** | IsTerrainSnow() |
+| **bool** | IsTerrainTundra() |
+| **bool** | IsWithinDistanceOfFeature(**FeatureType** iFeatureType, **int** iDistance) |
+| **bool** | IsWithinDistanceOfImprovement(**ImprovementType** iImprovementType, **int** iDistance) |
+| **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |
+| **bool** | IsWithinDistanceOfResource(**ResourceType** iResourceType, **int** iDistance) |
+| **bool** | IsWithinDistanceOfTerrain(**TerrainType** iTerrainType, **int** iDistance) |
+| **bool** | HasAnyNaturalWonder() |
+| **bool** | HasDig() | Does the plot have an artifact resource on it? |
+| **bool** | HasFeature(**FeatureType** iFeatureType)
+| **bool** | HasNaturalWonder(**FeatureType** iFeatureType)
+| **void** | SetPlayerThatBuiltImprovement(**PlayerID** iPlayer) |
+| **void** | SetPlayerResponsibleForImprovement(**PlayerID** iPlayer) | Set the specified player to pay for the maintenance for the improvement on the plot. |
+| **void** | SetPlayerResponsibleForRoute(**PlayerID** iPlayer) | Set the specified player to pay for the maintenance for the route on the plot. |
+| **void** | SetPlayerThatClearedBarbCampHere(**PlayerID** iPlayer) | The game will remember the specified player as the one who has cleared a barbarian camp on the plot, even if there was never a camp on the plot. This will remain until another player clears a camp on the plot. |

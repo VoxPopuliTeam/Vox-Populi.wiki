@@ -9,3 +9,5 @@
 - [Unit](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Unit)
 ### Static
 - Game
+### Events
+- GameEvents

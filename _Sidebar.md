@@ -7,3 +7,5 @@
 - [Plot](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Plot)
 - [Team](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Team)
 - [Unit](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Unit)
+### Static
+- Game

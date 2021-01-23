@@ -4,23 +4,6 @@ This wiki expects the user to have at least a basic understanding of the use of 
 
 Special thanks WHoward, who laid the foundation for the Community Patch DLL by [creating](https://forums.civfanatics.com/threads/dll-lua-api-requests.527958/) many of the new Lua APIs listed here.
 
-# Instance Methods
-Methods will be listed in alphabetical order using the following format:
-
-| Return | Method (arguments) | Description |
-| --- | --- | --- |
-| **type** | SomeMethod(**type** arg1, _opt_ **type** arg2, ...) | desc |
-
-Where:
-
-- **type** - Variable data type.
-- **SomeMethod** - Method name.
-- **arg** - Arguments.
-- **opt** - If you see this in front of an argument, that argument is optional.
-- **desc** - Short description on the method. Not present for every method, as most are self explanatory.
-
-
-
 ## Player
 
 | Return | Method (arguments) | Description |

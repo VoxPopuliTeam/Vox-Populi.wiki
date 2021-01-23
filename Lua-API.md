@@ -8,7 +8,9 @@ Special thanks WHoward, who laid the foundation for the Community Patch DLL by [
 # Instance Methods
 Methods will be listed in alphabetical order using the following format:
 
-**type** SomeMethod(**type** arg1, _opt_ **type** arg2, ...) - `desc`
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **type** | SomeMethod(**type** arg1, _opt_ **type** arg2, ...) | desc |
 
 Where:
 

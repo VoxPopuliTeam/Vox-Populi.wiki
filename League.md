@@ -1,4 +1,4 @@
-# G
+### G
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **int** | GetSpaceShipProductionMod() |

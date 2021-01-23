@@ -1,7 +1,7 @@
 Events will be listed in alphabetical order using the following format:
 | Return | Event (parameters) | Description |
 | --- | --- | --- |
-| **type** | SomeEvent(**type** par1, **type**par2, ...) | desc |
+| **type** | SomeEvent(**type** par1, **type** par2, ...) | desc |
 
 Where:
 

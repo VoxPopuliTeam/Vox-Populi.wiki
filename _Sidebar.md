@@ -1,7 +1,7 @@
 ## [Home](https://github.com/LoneGazebo/Community-Patch-DLL/wiki)
 - [Making meaningful reports](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Making-meaningful-reports)
 ## [Lua API](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Lua-API)
-### Instance methods
+### [Instance Methods](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Instance-Methods)
 - [City](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/City)
 - Player
 - Plot

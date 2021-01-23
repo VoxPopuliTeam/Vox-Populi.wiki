@@ -1,0 +1,22 @@
+## A
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Value | **TechType** | AiOverrideChooseNextTech(**PlayerID** iPlayer, **bool** bFreeTech) | Sent to allow Lua to override the AI's choice of tech. bFreeTech = true to override the choice of free tech. |
+| TestAll | **bool** | AreaCanHaveAnyResource(**PlayerID** iPlayer, **AreaID** iArea) | Sent to ascertain if an area can have civ specific resources. Return false to prevent the area from having civ specific resources. |
+## B
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| TestAll | **bool** | BarbariansCanFoundCamp(**int** iPlotX, **int** iPlotY) | Sent when checking if a plot is a valid location to create a barbarian camp. Return false to make the check invalid. |
+| Hook | | BarbariansCampFounded(**int** iPlotX, **int** iPlotY) | A barbarian camp has been founded. |
+| Hook | | BarbariansCampCleared(**int** iPlotX, **int** iPlotY) | A barbarian camp has been cleared. |
+| TestAll | **bool** | BarbariansCampCanSpawnUnit(**int** iPlotX, **int** iPlotY) | Sent when checking if a barbarian camp can spawn units. Return false to prevent the camp at the plot from spawning units. |
+| Value | **UnitType** | BarbariansCampGetSpawnUnit(**int** iPlotX, **int** iPlotY) | Called when determining what unit to spawn for a barbarian camp. Return a unit type ID to force a unit type to be spawned. |
+| Hook | | BarbariansSpawnedUnit(**int** iPlotX, **int** iPlotY, **UnitType** iUnitType) | A barbarian camp has spawned a unit. |
+| Value | **int** | BattleDamageDelta(**int** iRole, **int** iBaseDamage) | Sent when battle damage is being calculated. Allows the modder to increase or decrease the amount of damage dealt. For iRole, 0 = attacker, 1 = defender, 2 = interceptor. |
+| Hook | | BattleFinished() |
+| Hook | | BattleJoined(**PlayerID** iPlayer, **UnitID/CityID** iUnitOrCity, **int** iRole, **bool** bIsCity) | A unit or city has joined a battle. For iRole, 0 = attacker, 1 = defender, 2 = interceptor. |
+| Hook | | BattleStarted(**int** iType, **int** iPlotX, **int** iPlotY) | A battle has started. For iType, 0 = melee, 1 = ranged, 2 = air, 3 = sweep, 4 = paradrop, 5 = nuke. |
+## C
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| TestAny | | CanAirliftFrom(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Sent when checking if a unit can airlift from a certain plot. Return false to prevent the airlift. |

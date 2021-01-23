@@ -1,6 +1,10 @@
+### A
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) |
+### C
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **void** |  ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
 | **int** | GetBaseYieldRateFromGreatWorks(**YieldType** iYieldType) |

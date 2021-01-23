@@ -4,5 +4,4 @@
 ### [Instance Methods](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Instance-Methods)
 - [City](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/City)
 - [Player](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Player)
-- Plot
-## Test
+- [Plot](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Plot)

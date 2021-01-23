@@ -1,8 +1,10 @@
+## A
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **void** | AddArchaeologicalRecord(**GreatWorkArtifactType** iArtifactClass, **EraType** iEra, **PlayerID** iPlayer1, _opt_ **PlayerID** iPlayer2) | For iArtifactClass, check the database table GreatWorkArtifactClasses. |
 | **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) |
 | **void** | AddPopupMessage(**string** sMessage, _opt_ **float** fDelay, _opt_ **PlayerID** iNotifyPlayer) | Popup messages are texts which appear directly on the map. |
+## G
 | **int** | GetIndex() |
 | **PlayerID** | GetPlayerResponsibleForImprovement() | Returns the player who pays the maintenance for the improvement. |
 | **PlayerID** | GetPlayerThatBuiltImprovement() |
@@ -10,11 +12,21 @@
 | **PlayerID** | GetPlayerThatClearedBarbCampHere() | Who is the last player who cleared a barbarian camp on this plot? Returns -1 if there is no player. |
 | **int** | GetTurnDamage(**bool** bIgnoreTerrainDamage, **bool** bIgnoreFeatureDamage, **bool** bExtraTerrainDamage, **bool** bExtraFeatureDamage) |
 | **int** | GetUnitLimit() | How many units can be stacked at this plot? |
+## H
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **bool** | HasAnyNaturalWonder() |
+| **bool** | HasDig() | Does the plot have an artifact resource on it? |
+| **bool** | HasFeature(**FeatureType** iFeatureType) |
 | **bool** | HasImprovement(**ImprovementType** iImprovementType) |
+| **bool** | HasNaturalWonder(**FeatureType** iFeatureType) |
 | **bool** | HasPlotType(**PlotType** iPlotType) |
 | **bool** | HasResource(**ResourceType** iResourceType) |
 | **bool** | HasRoute(**RouteType** iRouteType) |
 | **bool** | HasTerrain(**TerrainType** iTerrainType) |
+## I
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **bool** | IsAdjacentToFeature(**FeatureType** iFeatureType) |
 | **bool** | IsAdjacentToIce() |
 | **bool** | IsAdjacentToImprovement(**ImprovementType** iImprovementType) |
@@ -60,10 +72,9 @@
 | **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfResource(**ResourceType** iResourceType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfTerrain(**TerrainType** iTerrainType, **int** iDistance) |
-| **bool** | HasAnyNaturalWonder() |
-| **bool** | HasDig() | Does the plot have an artifact resource on it? |
-| **bool** | HasFeature(**FeatureType** iFeatureType)
-| **bool** | HasNaturalWonder(**FeatureType** iFeatureType)
+## S
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **void** | SetPlayerThatBuiltImprovement(**PlayerID** iPlayer) |
 | **void** | SetPlayerResponsibleForImprovement(**PlayerID** iPlayer) | Set the specified player to pay for the maintenance for the improvement on the plot. |
 | **void** | SetPlayerResponsibleForRoute(**PlayerID** iPlayer) | Set the specified player to pay for the maintenance for the route on the plot. |

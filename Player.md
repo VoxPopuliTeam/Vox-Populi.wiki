@@ -1,16 +1,29 @@
+## A
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **void** | AddMessage(**string** sMessage) |
+## C
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **bool** | CanAdoptIdeology(**PolicyBranchType** iIdeologyBranch) |
 | **bool** | CanAdoptTenet(**PolicyType** iTenetPolicy, _opt_ **bool** bIgnoreCost) | Functionally the same as CanAdoptPolicy. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Change how much change to the city working range the player has. |
+## D
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **void** | DismissNotification(**int** iIndex, **bool** bUserInvoked) |
 | **void** | DoForceDefPact(**PlayerID** iOtherPlayer) |
 | **void** | DoSwapGreatWorks(**YieldType** iFocusYield) |
+## E
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **void** | EspionageCreateSpy() |
 | **void** | EspionagePromoteSpy(**int** iSpyIndex) |
 | **void** | EspionageSetOutcome(**int** iSpyIndex, **int** iSpyResult, **bool** bAffectsDiplomacy) | Forces an outcome of an external espionage activity. For iSpyResult, 0 = Undetected, 1 = Detected, 2 = Identified, 3 = Killed, 4 = Eliminated. |
 | **void** | EspionageSetPassive(**int** iSpyIndex, **bool** bPassive) | Passive spies will not attempt to rig elections or steal technology. |
+## G
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **table** | GetBeliefsInPantheon() | If the player has founded a religion, will return all beliefs from the religion instead. |
 | **int** | GetBuyPlotDistance() |
 | **int** | GetCityWorkingChange() | What is the player|level change to the city working range? |
@@ -34,7 +47,10 @@
 | **int** | GetSpecificBuildingType(**string** sBuildingClass) | Given a building class, get the player's specific building of that class. |
 | **int** | GetSpecificUnitType(**string** sUnitClass) | Given a unit class, get the player's specific unit of that class. |
 | **int** | GetVassalGoldMaintenance() |
-| **int** | GetWorkPlotDistance() | Returns the plot working range player's cities.v
+| **int** | GetWorkPlotDistance() | Returns the plot working range player's cities. |
+## H
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **bool** | HasAnyDomesticTradeRoute() |
 | **bool** | HasAnyHolyCity() |
 | **bool** | HasAnyInternationalTradeRoute() |
@@ -65,6 +81,9 @@
 | **bool** | HasUnit(**UnitType** iUnitType) |
 | **bool** | HasUnitClass(**UnitClassType** iUnitClassType) |
 | **bool** | HasWonder(**BuildingType** iBuildingType) | Functionally the same as HasBuilding. |
+## I
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **bool** | IsAtPeace() | Excludes Barbarians. |
 | **bool** | IsAtPeaceAllMajors() |
 | **bool** | IsAtPeaceAllMinors() | Excludes Barbarians. |
@@ -80,5 +99,11 @@
 | **bool** | IsPlotConnectedToPlot(**Plot** pFromPlot, **Plot** pToPlot) | Connected via road, rail, or sea. |
 | **bool** | IsTraitAnyBelief() | Does the player's civilization have a trait that allows it to pick beliefs, even if they are already in another religion? |
 | **bool** | IsVassalageAcceptable(**PlayerID** iOtherPlayer) | Does the current player want to become the other player's voluntary vassal? If the current player is human, this will always return false. |
+## M
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **bool** | MoveRequestTooSoon(**PlayerID** iOtherPlayer) | Is it too soon for the current player to ask the other player to move its troops from the current player's borders? |
+## S
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
 | **void** | SetPersonality(**int** iPersonality) | Set the city state player's personality. 0 = friendly, 1 = neutral, 2 = hostile, 3 = irrational. |

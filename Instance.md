@@ -12,3 +12,4 @@ Where:
 - **opt** - If you see this in front of an argument, that argument is optional.
 - **desc** - Short description on the method. Not present for every method, as most are self explanatory.
 
+Instance methods are invoked through a colon, as in caller:SomeMethod(<args>), where caller is the instance, such as City or Player.

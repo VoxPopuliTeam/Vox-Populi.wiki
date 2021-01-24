@@ -12,4 +12,6 @@ Where:
 
 Return indicates whether it is possible to push a value into the DLL, to change certain behaviours.
 
+Most of the events will require the modder to enable them using CustomModOptions. See [CustomModOptions.xml](https://github.com/LoneGazebo/Community-Patch-DLL/blob/master/Community%20Patch/Core%20Files/Core%20Tables/CustomModOptions.xml) for more information.
+
 Events can be subscribed by using `GameEvents.SomeEvent.Add(SomeFunction)`. Regular events can also be fired through a dot by using `GameEvents.SomeEvent(<args>)`. This will invoke all subscribers with the provided arguments.

@@ -19,4 +19,7 @@
 ## C
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
-| TestAny | | CanAirliftFrom(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Sent when checking if a unit can airlift from a certain plot. Return false to prevent the airlift. |
+| TestAny | **bool** | CanAirliftFrom(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Sent when checking if a unit can airlift from a certain plot. iPlayer is the unit owner. Return true to enable airlifting from the plot. |
+| TestAny | **bool** | CanAirliftTo(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Sent when checking if a unit can airlift to a certain plot. iPlayer is the unit owner. Return true to enable airlifting to the plot. |
+| TestAll | **bool** | CanDoCommand(**PlayerID** iPlayer, **UnitID** iUnit, **int** iCommand, **int** iData1, **int** iData2, **int** iPlotX, **int** iPlotY, **bool** bTestVisible) | Sent when checking if a unit can perform a command. For iCommand, 0 = promotion, 1 = upgrade, 2 = automate, 3 = wake, 4 = cancel, 5 = cancel all, 6 = stop automation, 7 = delete, 8 = gift, 9 = hotkey. iData1 and iData2 changes depending on the type of command. Return false to disable the command. |
+| 

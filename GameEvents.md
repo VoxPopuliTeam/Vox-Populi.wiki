@@ -70,3 +70,45 @@
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
 | Value | **int** | GetDiploModifier(**int** iEvent, **PlayerID** iFromPlayer, **PlayerID** iToPlayer) | Event when trying to fetch the diplomatic modifier of the AI. Returning a value will add this to the modifier. |
+| Value | **int** | GetBombardRange(**PlayerID** iCityOwner, **CityID** iCity) | Checking for the city bombard range. Return a number to alter the range. Cannot be greater than MAX_CITY_ATTACK_RANGE as defined in Defines. Put a minus sign before the value to indicate indirect fire not allowed. | Value | **int** | GetReligionToFound(**PlayerID** iPlayer, **ReligionType** iPreferredReligion, **bool** bAlreadyFounded) | Determining the religion that the AI player will found, based on the table Civilization_Religions. bAlreadyFounded will be true if the preferred religion has already been founded. Return a religion type to change the AI player's choice. |
+| Value | **int** | GetBeliefToFound(**PlayerID** iPlayer, **ReligionType** iReligion) | AI player has founded a religion. Return a religion type to pick a bonus belief for the AI (4th belief, normally only allowed for Byzantium). |
+| TestAny | **bool** | GoodyHutCanNotReceive(**PlayerID** iPlayer, **UnitID** iUnit, **GoodyType** iGoody, **bool** bPick) | Checking if a goody type is valid. bPick is true if the unit picking up the goody hut has a promotion that allows it to pick the bonus type. Return false to prevent the unit from receiving a type of bonus. |
+| Hook | | GoodyHutReceivedBonus(**PlayerID** iPlayer, **UnitID** iUnit, **GoodyType** iGoody, **int** iPlotX, **int** iPlotY) | Event when a player receives a bonus from a goody hut. Triggers for bad effects as well. |
+| TestAll | **bool** | GoodyHutCanResearch(**PlayerID** iPlayer, **TechType** iTech) | Checking if a technology is a valid bonus for a goody hut. Return false to make a tech invalid. |
+| Hook | | GoodyHutTechResearched(**PlayerID** iPlayer, **TechType** iTech) | Player has gained a technology from a goody hut. |
+| Hook | | GreatPersonExpended(**PlayerID** iPlayer, **UnitID** iUnit, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY) | A player has expended a great person. |
+## I
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| TestAll | **bool** | IsAbleToDeclareWar(**PlayerID** iOriginatingPlayer, **TeamID** iTeam) | Checking if a player can declare war on a team. Same as the event PlayerCanDeclareWar. Return false to disallow. |
+| TestAll | **bool** | IsAbleToMakePeace(**PlayerID** iPlayer, **TeamID** iTeam) | Checking if a player can make peace with a team. Same as the event PlayerCanMakePeace. Return false to disallow. |
+## M
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Hook | | MakePeace(**PlayerID** iOriginatingPlayer, **TeamID** iTeam, **bool** bPacifier) | Player has made peace with a team. bPacifier seems to always be true. |
+| Hook | | MinorAlliesChanged(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer **bool** bIsAlly, **int** iOldFriendship, **int** iNewFriendship) | The ally of a city state has changed. |
+| Hook | | MinorFriendsChanged(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer **bool** bIsAlly, **int** iOldFriendship, **int** iNewFriendship) | The friends of a city state have changed. |
+| Hook | | MinorGift(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer, **int** iGift, **int** iFriendshipBoost, 0, **bool** bFirstMajorCiv, false, **string** szTxtKeySuffix | A city state has gifted a player something due to first meeting. szTxtKeySuffix will indicate the type of gift. iGift can be 0. |
+| Hook | | MinorGiftUnit(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer, **UnitType** iUnitType) | A city state has gited a civilization a unit. |
+## N
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Hook | | NaturalWonderDiscovered(**TeamID** iTeam, **FeatureType** iFeatureType, **int** iPlotX, **int** iPlotY, **bool** bFirst, **PlayerID** iUnitOwner, **UnitID** iUnit) | A player has discovered a natural wonder. If not discovered by a unit, iUnitOwner and iUnit will both be -1. |
+| Hook | | NuclearDetonation(**PlayerID** iAttackingPlayer, **int** iPlotX, **int** iPlotY, **bool** bWar, **bool** bBystander) | A nuke has been detonated. If other players have been affected, bWar = true if the nuke is detonated at another player's plot, else bBystander = true. |
+## P
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Hook | | PantheonFounded(**PlayerID** iPlayer, **CityID** iCapitalCity, **ReligionType** iReligion, **BeliefType** iBelief) | A player has founded a pantheon. iReligion will always be RELIGION_PANTHEON. |
+| Hook | | ParadropAt(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iFromX, **int** iFromY, **int** iToX, **int** iToY) | A unit has performed a paradrop. |
+| Hook | | PlaceResource(**PlayerID** iPlayer, **ResourceType** iResource, **int** iCount, **int** iCityX, **int** iCityY) | A player's civilization's unique luxuries have been place. In the unmodded game, this will be triggered by Indonesia. |
+| Hook | | PlayerBoughtOut(**PlayerID** iMajor, **PlayerID** iMinor) | A player has bought the city state. In the unmodded game, this is triggered by Austria, not Venice. |
+| Hook | | PlayerBuilding(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild, **bool** bStarting) | Player is building an improvement, route, etc. Triggers every turn the build is happening. |
+| Hook | | PlayerBuilt(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild) | Player has finished a build. |
+| Hook | | PlayerBullied(**PlayerID** iMajor, **PlayerID** iMinor, **int** iYield, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY, **YieldType** iYield) | A player has bullied a city state. iUnitType, iPlotX, and iPlotY are related to demanding a unit from a city state. If a parameter is not applicable, its value will be -1. |
+| TestAll | **bool** | PlayerCanDisband(**PlayerID** iPlayer) | Checking if a player should be forced to disband a unit due to a gold deficit. Return false to prevent disbanding. |
+| TestAll | **bool** | PlayerCanDisbandUnit(**PlayerID** iUnitOwner, **UnitID** iUnit) | Checking if a player is allowed to disband a unit. Return false to forbid. |
+| TestAll | **bool** | PlayerCanAdoptIdeology(**PlayerID** iPlayer, **PolicyBranchType** iIdeology) | Checking if a player is allowed to adopt an ideology. Return false to forbid. |
+| TestAll | **bool**  | PlayerCanAdoptTenet(**PlayerID** iPlayer, **PolicyType** iTenet) | Checking if a player is allowed to adopt a tenet. Return false to forbid. |
+| TestAll | **bool** | PlayerCanBuild(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild) | Checking if a player can build an improvement, route, etc. |
+| TestAll | **bool** | PlayerCanBullyGold(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can demand gold from a city state. Return false to forbid. |
+| TestAll | **bool** | PlayerCanBullyUnit(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can demand a unit from a city state. Return false to forbid. |

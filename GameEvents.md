@@ -66,3 +66,7 @@
 | Hook | | ElectionResultFailure(**PlayerID** iPlayer, **int** iSpyIndex, **int** iInfluenceLost, **int** iCityX, **int** iCityY) | Event when another player rigged an election. iSpyIndex is -1 if the player does not have a spy in the city state. |
 | Hook | | EspionageNotificationData(**int** iCityX, **int** iCityY, **PlayerID** iAttackingPlayer, **int** iDefendingPlayer, **int** iSpyResult, **TechType** iStolenTech, **BuildingType** iSabotagedBuilding, **UnitType** iSabotagedUnit, **bool** bUnrest, **int** iStolenGold, **int** iStolenScience, **bool** bRebel, **int** iStolenGreatWork) | Event after another player's spy action. For spy result, 0 = undetected, 1 = detected, 2 = identified, 3 = killed, 4 = eliminated. |
 | Hook | | EspionageState(**PlayerID** iSpyOwner, **int** iSpyIndex, **int** iSpyResult, **int** iCityX, **int** iCityY) | Event when a spy's state is set. For spy state, 0 = unassigned, 1 = travelling, 2 = surveillance, 3 = gathering intel, 4 = preparing heist, 5 = rigging election, 6 = counter intelligience, 7 = making introductions, 8 = schmoozing, 9 = dead, 10 = terminated. |
+## G
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Value | **int** | GetDiploModifier(**int** iEvent, **PlayerID** iFromPlayer, **PlayerID** iToPlayer) | Event when trying to fetch the diplomatic modifier of the AI. Returning a value will add this to the modifier. |

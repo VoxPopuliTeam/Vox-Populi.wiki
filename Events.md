@@ -1,10 +1,11 @@
 Events will be listed in alphabetical order using the following format:
-| Return | Event (parameters) | Description |
-| --- | --- | --- |
-| **type** | SomeEvent(**type** par1, **type** par2, ...) | desc |
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| category | **type** | SomeEvent(**type** par1, **type** par2, ...) | desc |
 
 Where:
 
+- **category** - The event's category.
 - **type** - Variable data type.
 - **SomeEvent** - Event name.
 - **par** - Parameters.

@@ -11,7 +11,7 @@ Where:
 - **desc** - Short description on the event. Not present for every event, as many are self explanatory.
 
 For categories:
-- **Hook** - Event does not expect a value to be returned. Cannot be used to change or override game behaviour and calculations.
+- **Hook** - Event does not expect a value to be returned. Cannot be directly used to change or override game behaviour and calculations. A method is required to change something.
 - **TestAny** - Event expects a boolean to be returned. If any of the Lua subscribed to the event returns the expected value, the game will be triggered to change.
 - **TestAll** - Event expects a boolean to be returned. All Lua subscribed to the event needs to agree and return the expected value, before the game will change its behaviour.
 - **Value** - Event expects an integer to be returned. The returned integer from all Lua subscribed to the event are used to increment or override a calculation in the game.

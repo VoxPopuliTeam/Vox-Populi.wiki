@@ -29,6 +29,7 @@
 | TestAll | **bool** | CanMoveInto(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bAttack, **bool** bDeclareWar) | Sent to ascertain if a player's unit can move into a given plot. Return false to stop the unit from moving into the plot. VERY, VERY CPU INTENSIVE!!! |
 | TestAll | **bool** | CannotParadropFrom(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Return true to prevent a unit from paradropping from a plot which is normally allowed. |
 | TestAny | **bool** | CanParadropFrom(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Return true to allow a unit to paradrop from a plot which is normally not allowed. |
+| TestAll | **bool** | CanRazeOverride(**PlayerID** iPlayer, **CityID** iCity) | Checking if a player is allowed to raze a city. Return true to force allow. |
 | TestAny | **bool** | CanRebaseInCity(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Event when checking if a unit can rebase to a city. Return true to allow a unit to rebase to a city it normally cannot. |
 | TestAny | **bool** | CanRebaseTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bIsCity) | Event when checking if a unit can rebase to a plot. A more general version of CanRebaseInCity. Return true to allow a unit to rebase to a plot it normally cannot. |
 | Hook | | CapitalChanged(**PlayerID* iPlayer, **CityID** iNewCapital, **CityID** iOldCapital) |
@@ -80,8 +81,8 @@
 ## I
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
-| TestAll | **bool** | IsAbleToDeclareWar(**PlayerID** iOriginatingPlayer, **TeamID** iTeam) | Checking if a player can declare war on a team. Same as the event PlayerCanDeclareWar. Return false to disallow. |
-| TestAll | **bool** | IsAbleToMakePeace(**PlayerID** iPlayer, **TeamID** iTeam) | Checking if a player can make peace with a team. Same as the event PlayerCanMakePeace. Return false to disallow. |
+| TestAll | **bool** | IsAbleToDeclareWar(**PlayerID** iOriginatingPlayer, **TeamID** iTeam) | Checking if a player can declare war on a team. Deprecated, use PlayerCanDeclareWar. Return false to forbid. |
+| TestAll | **bool** | IsAbleToMakePeace(**PlayerID** iPlayer, **TeamID** iTeam) | Checking if a player can make peace with a team. Deprecated, use PlayerCanMakePeace. Return false to forbid. |
 ## M
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -101,7 +102,7 @@
 | Hook | | PantheonFounded(**PlayerID** iPlayer, **CityID** iCapitalCity, **ReligionType** iReligion, **BeliefType** iBelief) | A player has founded a pantheon. iReligion will always be RELIGION_PANTHEON. |
 | Hook | | ParadropAt(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iFromX, **int** iFromY, **int** iToX, **int** iToY) | A unit has performed a paradrop. |
 | Hook | | PlaceResource(**PlayerID** iPlayer, **ResourceType** iResource, **int** iCount, **int** iCityX, **int** iCityY) | A player's civilization's unique luxuries have been place. In the unmodded game, this will be triggered by Indonesia. |
-| Hook | | PlayerBoughtOut(**PlayerID** iMajor, **PlayerID** iMinor) | A player has bought the city state. In the unmodded game, this is triggered by Austria, not Venice. |
+| Hook | | PlayerBoughtOut(**PlayerID** iMajor, **PlayerID** iMinor) | A player has bought the city state. In the unmodded game, this is triggered by Austria's trait and Merchants of Venice. |
 | Hook | | PlayerBuilding(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild, **bool** bStarting) | Player is building an improvement, route, etc. Triggers every turn the build is happening. |
 | Hook | | PlayerBuilt(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild) | Player has finished a build. |
 | Hook | | PlayerBullied(**PlayerID** iMajor, **PlayerID** iMinor, **int** iYield, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY, **YieldType** iYield) | A player has bullied a city state. iUnitType, iPlotX, and iPlotY are related to demanding a unit from a city state. If a parameter is not applicable, its value will be -1. |
@@ -111,4 +112,56 @@
 | TestAll | **bool**  | PlayerCanAdoptTenet(**PlayerID** iPlayer, **PolicyType** iTenet) | Checking if a player is allowed to adopt a tenet. Return false to forbid. |
 | TestAll | **bool** | PlayerCanBuild(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild) | Checking if a player can build an improvement, route, etc. |
 | TestAll | **bool** | PlayerCanBullyGold(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can demand gold from a city state. Return false to forbid. |
-| TestAll | **bool** | PlayerCanBullyUnit(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can demand a unit from a city state. Return false to forbid. |
+| TestAll | **bool** | PlayerCanBullyUnit(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can demand a unit from a city state. Return false to forbid. 
+| TestAll | **bool** | PlayerCanBuyOut(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can buy a city state. Applicable for Austria and Venice in the unmodded game. Return false to forbid. |
+| TestAll | **bool** | PlayerCanCreateTradeRoute(**PlayerID**  iFromPlayer, **CityID** iFromCity, **PlayerID** iToPlayer, **CityID** iToCity, **DomainType** iDomain, **int** iConnectionType)  | Checking if a player can create a trade route between two cities. For iConnectionType, 0 = international, 1 = food, 2 = production, 3 = wonder bonus from resource, 4 = domestic gold.  Return false to forbid. |
+| Hook | | PlayerTradeRouteCompleted(**PlayerID**  iFromPlayer, **CityID** iFromCity, **PlayerID** iToPlayer, **CityID** iToCity, **DomainType** iDomain, **int** iConnectionType) | A trade route has completed. |
+| TestAll | **bool** | PlayerCanDeclareWar(**PlayerID** iOriginatingPlayer, **TeamID** iTeam) | Checking if a player can declare war on a team. Return false to forbid. |
+| TestAll | **bool** | PlayerCanFoundCity(**PlayerID** iPlayer, **int** iPlotX, **int** iPlotY) | Checking if a player can found a city at a plot. Return false to forbid. |
+| TestAny | **bool** | PlayerCanFoundCityRegardless(**PlayerID** iPlayer, **int** iPlotX, **int** iPlotY) | Checking if a player can found a city at a plot. Return true to force allow. |
+| TestAll | **bool** | PlayerCanFoundPantheon(**PlayerID** iPlayer) | Checking if a player can found a pantheon. Return false to forbid. |
+| TestAll | **bool** | PlayerCanFoundReligion(**PlayerID** iPlayer, **CityID** iCity) | Checking if a player can found a religion with iCity as the holy city. Return false to forbid. |
+| TestAll | **bool** | PlayerCanGiftGold(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a civilization can gift gold to a city state. Return false to forbid. |
+| TestAll | **bool** | PlayerCanGiftImprovement(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a civilization is allowed to gift an improvement to a city state. Gifting here refers to when done through the diplomacy window, rather than using a unit to build in the city state's territory directly. Return false to forbid. |
+| TestAll | **bool** | PlayerCanGiftUnit(**PlayerID** iMajor, **PlayerID** iMinor, **UnitID** iUnit) | Checking if a civilization is allowed to gift a unit to a city state. Return false to forbid. |
+| TestAll | **bool** | PlayerCanHaveBelief(**PlayerID** iPlayer, **BeliefType** iBelief) | Checking if a player is allowed to have a certain belief as a pantheon. Use event ReligionCanHaveBelief instead to for beliefs other than pantheons. Return false to forbid. |
+| TestAll | **bool** | PlayerCanLiberate(**PlayerID** iPlayer, **PlayerType** iOtherPlayer) | Checking if iPlayer can liberate iOtherPlayer. Return false to forbid. |
+| TestAll | **bool** | PlayerCanMakePeace(**PlayerID** iOriginatingPlayer, **TeamID** iTeam) | Checking if a player can make peace with a team. Return false to forbid. |
+| TestAll | **bool** | PlayerCanPropose(**PlayerID** iPlayer, **ResolutionType** iResolution, **int** iChoice, **bool** bEnact) | Checking if a player can propose to enact or repeal a resolution. iChoice is used to sphere of influence, open doors, sanction. Return false to forbid. |
+| TestAll | **bool** | PlayerCanProtect(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a major civilization is allowed to pledge to protect a city state. Return false to forbid. |
+| TestAny | **bool** | PlayerCanRaze(**PlayerID** iPlayer, **CityID** iCity) | Checking if a player is allowed to raze a city. Return true to force allow. |
+| TestAll | **bool** | PlayerCanRemoveHeresy(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Checking if a player is allowed to use an inquisitor. Return false to forbid. |
+| TestAll | **bool** | PlayerCanRevoke(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player is allowed to revoke its pledge of protection towards a city state. Return false to forbid. |
+| TestAll | **bool** | PlayerCanSpreadReligion(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Checking if a player is allowed to spread religion. Return false to forbid. |
+| TestAll | **bool** | PlayerCanTransitMinorCity(**PlayerID** iPlayer, **PlayerID** iMinor, **CityID** iCity, **int** iPlotX, **int** iPlotY) | Checking if a player is allowed to pass through a city state's city. This event is called rather than UnitCanTransitMinorCity when the game does not check for a specific unit (which is most of the time). Return false to forbid. |
+| Hook | | PlayerDoneTurn(**PlayerID** iPlayer) | A player has finished its turn. Unlike PlayerDoTurn, which is called at the start of a turn. |
+| Hook | | PlayerGifted(**PlayerID** iMajor, **PlayerID** iMinor, **int** iGold, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY) | A civilization has gifted something to a city state. Parameters which are not applicable will have a value of -1. Plot coordinates refer to gifted improvements only. |
+| Hook | | PlayerGoldenAge(**PlayerID** iPlayer,  **bool** bStart, **int** iTurns) | Golden age related hook. If a player has started a golden age, or has its golden age turns increased, bStart = true and iTurns = the increase in golden age turns. If a player has ende a golden age, bStart = false and iTurns = 0. |
+| Hook | | PlayerEndOfMayaLongCount(**PlayerID** iPlayer, **int** iBaktun, **int** iBaktunPreviousTurn) | End of a Maya Long Count. |
+| Hook | | PlayerLiberated(**PlayerID** iPlayer, **PlayerID** iOtherPlayer, **CityID** iCity) | iPlayer has liberated iOtherPlayer by liberating iCity.|
+| Hook | | PlayerPlunderedTradeRoute(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlunderedGold, **PlayerID** iFromPlayer, **CityID** iFromCity, **PlayerID** iToPlayer, **CityID** iToCity, **int** iRouteType, **DomainType** iRouteDomain) | iPlayer has plundered a trade route using iUnit. For iRouteType, 0 = international, 1 = food, 2 = production, 3 = wonder bonus from resource, 4 = domestic gold.|
+| Hook | | PlayerProtected(**PlayerID** iMajor, **PlayerID** iMinor) | A civilization has pledged to protect a city state. |
+| Hook | | PlayerRevoked(**PlayerID** iMajor, **PlayerID** iMinor, **bool** bPledgeBroken) | A civilization has revoked a pledge of protection for a city state. bPledgeBroken is true if the civilization revoked protection when the city state was being bullied by another player. |
+| TestAll | **bool** | PlotCanImprove(**int** iPlotX, **int** iPlotY, **ImprovementType** iImprovement) | Checking if a plot is allowed to have an improvement. Return false to forbid. |
+## R
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Hook | | RebaseTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | A unit has rebased to a plot. |
+| TestAll | **bool** | ReligionCanHaveBelief(**PlayerID** iPlayer, **ReligionType** iReligion, **BeliefType** iBelief) | Checking if a player can add a belief to a religion. Return false to forbid. |
+| Hook | | ReligionEnhanced(**PlayerID** iPlayer, **ReligionType** iReligion, **BeliefType** iBelief1, **BeliefType** iBelief2) | A player has enhanced a religion. |
+| Hook | | ReligionFounded(**PlayerID** iPlayer, **CityID** iHolyCity, **ReligionType** iReligion, **BeliefType** iBelief1, **BeliefType** iBelief2, **BeliefType** iBelief3, **BeliefType** iBelief4, **BeliefType** iBelief5) | A player has founded a religion. |
+| Hook | | ReligionReformed(**PlayerID** iPlayer, **ReligionType** iReligion, **BeliefType** iBelief) | A player has reformed a religion. |
+| TestAny | **bool** | ResolutionProposing(**PlayerID** iPlayer, **int** iLeague) | Event when an AI player is going to propose a resolution. Return true to prevent the AI from proposing. |
+| Hook | | ResolutionResult(**ResolutionType** iResolution, **PlayerID** iProposer, **int** iChoice, **bool** bEnact, **bool** bPassed) | A resolution has finished being voted on. iChoice is used for spheres of influence, open doors, etc. bEnact is true for proposing to enact, false for proposing to repeal. |
+| TestAny | **bool** | ResolutionVoting(**PlayerID** iPlayer, **int** iLeague) | Event when an AI player will vote on proposals. Return true to prevent the AI from voting. |
+## T
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Hook | | TeamSetEra(**TeamID** iTeam, **EraType** iEra, **bool** bFirst) | A team has reached a new era. bFirst is true if the team is the first to reach the era in the game. |
+| Hook | | TerraformingMap(**int** iEvent, **int** iLoad) | The map has been terraformed. iEvent is always 0. iLoad is 0 at new game, 1 when loading a save. |
+| Hook | | TerraformingPlot(**int** iEvent, **int** iPlotX, **int** iPlotY, **int** iInfo, **int** iNewValue, **int** iOldValue, **int** iNewExtra, **int** iOldExtra) | A plot has been terraformed. For iEvent, 1 = area, 2 = landmass, 4 = plot, 5 = terrain, 6 = feature, 7 = river, 8 = city. iInfo is used when a river is changed: 0 = north east, 4 = west, 5 = north west. For iNewValue and iOldValue, it indicates the change. iNewExtra an iOldExtra are for river flow directions. |
+| Hook | | TileFeatureChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iPlotOwner, **FeatureType** iOldFeature, **FeatureType** iNewFeature) | The feature of a plot has been changed. |
+| Hook | | TileImprovementChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iPlotOwner, **ImprovementType** iOldImprovement, **ImprovementType** iNewImprovement, **bool** bPillaged) | There has been a change to the improvement on a plot. Triggered for a change of improvement types, pillaging, and repairing. |
+| Hook | | TileOwnershipChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iNewOwner, **PlayerID** iOldOwner) | A plot has changed owners. Note that this includes when the plot has no owner. |
+| Hook | | TileRevealed(**int** iPlotX, **int** iPlotY, **TeamID** iTeam, **TeamID** iFromTeam, **bool** bFirst) | A team has revealed a plot. bFirst is true if the team is the first major civilization to reveal the plot. iFromTeam does not appear to mean anything. |
+| Hook | | TileRouteChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iPlotOwner, **RouteType** iOldRoute, **RouteType** iNewRoute, **bool** bPillaged) | The route on a plot has changed. Includes building, removing, pillaging, and reparing. |

@@ -25,24 +25,54 @@
 | **int** | GetBuildingInvestment(**BuildingTypes** iBuildingType) | Returns the discounted cost of a building after investment, if the building has been invested. Otherwise returns 0. |
 | **int** | GetBuyPlotDistance() | How far out this city may buy plots. |
 | **int** | GetCityAutomatonWorkersChange() | What are the changes to the number of automaton workers in the city? Includes from the city, player, and team levels. |
+| **string** | GetCityUnhappinessBreakdown(_opt_ **bool** bIncludeMedian = false, _opt_ **bool** bFlavor = false) | Builds and returns text breaking down the unhappiness situation in the city. |
 | **int** | GetCityWorkingChange() | What is the change in plot working range due to local buildings? |
 | **int** | GetCityYieldModFromMonopoly(**YieldTypes** iYield) | Returns the yield modifier due to the player's resource monopolies. |
 | **int** | GetCounterSpy() | Returns the ID of the counter spy in the city. If none exists, returns -1. |
+| **int** | getEmpireSizeMod() | What is the multiplier for happiness needs due to the player's number of non-puppet cities? |
 | **int** | GetEventBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield change for the building class due to events? |
 | **int** | GetEventBuildingClassModifier(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield modifier for the building class due to events? |
 | **int** | GetEventCityYield(**YieldType** iYield) | What is the yield in the city due to events? |
 | **int** | getHappinessDelta() | Returns the excess happiness in the city. |
+| **int** | getHappinessThresholdMod(**YieldTypes** iYield) | What is the happiness threshold modifier in the city for the specified yield? |
 | **int** | GetLocalBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the change in yield for the building class due to other buildings in the city? |
 | **int** | GetNumAvailableGreatWorkSlots(**GreatWorkSlotType** iSlot) | How many unfilled great work slots of the specified type does the city have? |
 | **int** | GetNumBuildingClass(**BuildingClassType** iBuildingClassType) | How many buildings belonging to building class type does the city have? |
 | **int** | GetNumGreatWorksFilled(**GreatWorkSlotType** iSlot) | How many great work slots of the specified type have been filled? |
 | **int** | GetNumPoliciesNeeded(**BuildingTypes** iBuilding) | How many policies does the player need to have for the building to be unlocked? |
 | **int** | GetNumTotalBuildings(_opt_ **bool** bSkipDummy = true, _opt_ **bool** bSkipWorldWonder = true, _opt_ **bool** bSkipNationalWonder = true) | Counts the total number of buildings in the city. Can be toggled to include dummy buildings, world wonders, and national wonders. |
+| **int** | getPopThresholdMod() | Returns the population of the city multiplied by BALANCE_HAPPINESS_POP_MULTIPLIER in defines divided by 100. |
+| **int** | getPotentialUnhappinessWithGrowth() | If the city's population increases by 1, what is the potential increase in unhappiness? |
 | **int** | GetProcessProductionTurnsLeft(**ProcessTypes** iProcess, **int** iNum) | Used for the stockpile process mod. iNum can be any value. |
 | **int** | GetRemainingFreeSpecialists() | Returns the number of specialists that still can be assigned without causing unhappiness. |
+| **int** | GetStaticTechDeviation() | Returns the increase in needs to prevent unhappiness due to the global technology level. |
 | **int** | GetTheoreticalUnhappinessDecrease(**BuildingType** iBuilding) | Calculate the theoretical decrease in unhappiness if the building is built in the city. If the building cannot be built in the city, returns 0. |
+| **int** | getThresholdAdditions(**YieldTypes** iYield) | Happiness mod related. |
+| **int** | getThresholdSubtractions(**YieldTypes** iYield) | Happiness mod related. |
 | **int** | GetTourismRateModifier() |
 | **int** | getUnhappinessAggregated() | Calculates the total unhappiness due to various sources. |
+| **int** | GetUnhappinessFromCulture() | Calculates the unhappiness due to a deficit of culture, after applying a hierarchy of needs. |
+| **int** | GetUnhappinessFromCultureDeficit() | Calculates the additional culture per citizen required before eliminating unhappiness due to culture. |
+| **int** | GetUnhappinessFromCultureNeeded() | Calculates the culture per citizen needed to eliminate unhappiness due to culture. |
+| **int** | GetUnhappinessFromCultureYield() | Calculates the culture per citizen. |
+| **int** | GetUnhappinessFromDefense() | Calculates the unhappiness due to a deficit of defense, after applying a hierarchy of needs. |
+| **int** | GetUnhappinessFromDefenseDeficit() | Calculates the additional defense per citizen required before eliminating unhappiness due to defense. |
+| **int** | GetUnhappinessFromDefenseNeeded() | Calculates the defense per citizen needed to eliminate unhappiness due to defense. |
+| **int** | GetUnhappinessFromDefenseYield() | Calculates the defense per citizen. |
+| **int** | GetUnhappinessFromConnection() | What is the unhappiness in the city due to not being connected to the capital? |
+| **int** | GetUnhappinessFromGold() | Calculates the unhappiness due to a deficit of gold, after applying a hierarchy of needs. |
+| **int** | GetUnhappinessFromGoldDeficit() | Calculates the additional gold per citizen required before eliminating unhappiness due to gold. |
+| **int** | GetUnhappinessFromGoldNeeded() | Calculates the gold per citizen needed to eliminate unhappiness due to gold. |
+| **int** | GetUnhappinessFromGoldYield() | Calculates the gold per citizen. |
+| **int** | GetUnhappinessFromMinority() | What is the unhappiness in the city due to religious conflict? |
+| **int** | GetUnhappinessFromPillaged() | What is the unhappiness in the city due to having pillage tiles? |
+| **int** | GetUnhappinessFromScience() | Calculates the unhappiness due to a deficit of science, after applying a hierarchy of needs. |
+| **int** | GetUnhappinessFromScienceDeficit() | Calculates the additional science per citizen required before eliminating unhappiness due to science. |
+| **int** | GetUnhappinessFromScienceNeeded() | Calculates the science per citizen needed to eliminate unhappiness due to science. |
+| **int** | GetUnhappinessFromScienceYield() | Calculates the science per citizen. |
+| **int** | getUnhappinessFromSpecialists() | What is the unhappiness in the city due to the number of specialists worked?
+| **int** | GetUnhappinessFromStarving() | What is the unhappiness in the city due to starvation? |
+| **int** | GetUnhappinessFromYieldRaw(**YieldTypes** iYield) | Calculates the raw unhappiness due to a deficit for the specified yield type. |
 | **int** | GetUnitInvestment(**UnitClassType** iUnitClass) | Returns the discounted cost of a unit class after investment, if the it has been invested in. Otherwise returns 0. |
 | **int** | GetWorkPlotDistance() | How far out this city may work plots. |
 | **int** | GetWorldWonderCost(**BuildingTypes** iBuilding) | Returns the percent increase to world wonder cost due to the player having already built world wonders. iBuilding needs to be a world wonder for the method to work, though it doesn't matter which one. |

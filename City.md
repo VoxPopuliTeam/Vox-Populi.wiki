@@ -8,6 +8,7 @@
 | **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change in the number of automaton workers in the city. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
 | **void** | ChangeJONSCulturePerTurnFromReligion(**int** iChange) |
+| **void** | ChangeOverflowProduction(**int** iChange) |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
 ## F
 | Return | Method (arguments) | Description |

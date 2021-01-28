@@ -7,6 +7,7 @@
 | --- | --- | --- |
 | **bool** | CanAdoptIdeology(**PolicyBranchType** iIdeologyBranch) |
 | **bool** | CanAdoptTenet(**PolicyType** iTenetPolicy, _opt_ **bool** bIgnoreCost) | Functionally the same as CanAdoptPolicy. |
+| **bool** | CanRequestCoopWar(**PlayerID** iAlly, **PlayerID** iTarget) | Can the player request an ally to join a coop war against a target player? |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Change how much change to the city working range the player has. |
 ## D
 | Return | Method (arguments) | Description |

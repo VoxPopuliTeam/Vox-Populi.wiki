@@ -64,6 +64,12 @@
 | **bool** | IsWithinDistanceOfImprovement(**ImprovementType** iImprovementType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfTerrain(**TerrainType** iTerrainType, **int** iDistance) |
+## P
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **int** | PerAdjacentUnitCombatAttackMod() | What is the unit's attack bonus due to having adjacent unit combats? Related to UnitPromotions_CombatModPerAdjacentUnitCombat. |
+| **int** | PerAdjacentUnitCombatDefenseMod() | What is the unit's defense bonus due to having adjacent unit combats? Related to UnitPromotions_CombatModPerAdjacentUnitCombat. |
+| **int** | PerAdjacentUnitCombatModifier() | What is the unit's combat modifier bonus due to having adjacent unit combats? Related to UnitPromotions_CombatModPerAdjacentUnitCombat. |
 ## R
 | Return | Method (arguments) | Description |
 | --- | --- | --- |

@@ -67,6 +67,7 @@
 | **bool** | IsAdjacentToPlotType(**PlotType** iPlotType) |
 | **bool** | IsAdjacentToResource(**ResourceType** iResourceType) |
 | **bool** | IsAdjacentToTerrain(**TerrainType** iTerrainType) |
+| **bool** | IsBlockadedTest() | Is the city being blockaded? |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) |
 | **bool** | IsConnectedTo(**City** pCity) | Is the city connected to the other city via road, rail, or sea connections? |
 | **bool** | IsConnectedToCapital() | Is the city connected to the capital via road, rail, or sea connections? |

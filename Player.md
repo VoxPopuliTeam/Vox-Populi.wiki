@@ -37,7 +37,7 @@
 | **int** | GetLeagueCultureCityModifier() |
 | **int** | GetMaxStockpile() |
 | **int** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | Returns a number between 0 and 4, a higher number means a more aggresive posture. |
-| **int** | GetMonopolyGreatPersonRateModifier(**SpecialistType** iSpecialist) | What is the great person rate modifier for a specific great person type for the player?
+| **int** | GetMonopolyGreatPersonRateModifier(**SpecialistType** iSpecialist) | Does the player get a rate modifier for a specific great person due to having monopolies? Related to the database table Resource_MonopolyGreatPersonModifiers. |
 | **int** | GetNumDenouncements() | How many players has the current player denounced? |
 | **int** | GetNumDenouncementsofPlayer() | How many of the other players have denounced the current player? |
 | **int** | GetNumPoliciesPurchasedInBranch(**PolicyBranchType** iPolicyBranch) | How many policies of a policy branch type does this player have? |

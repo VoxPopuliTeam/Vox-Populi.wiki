@@ -43,6 +43,12 @@
 | Hook | | CityConstructed(**PlayerID** iCityOwner, **CityID** iCity, **BuildingType** iBuilding, **bool** bGold, **bool** bFaith) | Event when a city has constructed a building. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
 | Hook | | CityCreated(**PlayerID** iCityOwner, **CityID** iCity, **ProjectType** iProject, **bool** bGold, **bool** bFaith) | Event when a city has created a project. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
 | Hook | | CityEndsWLTKD(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY, 0) | A city has stopped celebrating 'We Love The King Day'. the last parameter is always a 0.
+| Hook | | CityEventActivated(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | A city event has been activated. |
+| TestAll | **bool** | CityEventCanActivate(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | Checking if a city event is valid. Return false to prevent the city event from activating. |
+| TestAll | **bool** | CityEventCanTake(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | Checking if the game should check if the city event is valid. Return false the city event from being checked. In effect similar as CityEventCanActivate, but the game exits checking faster. However, does not decrement cooldown timers. |
+| Hook | | CityEventChoiceActivated(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | A player has selected a city event choice. |
+| TestAll | **bool** | CityEventChoiceCanTake(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | Checking if a player can choose a city event choice. Return false to forbid. |
+| Hook | | CityEventChoiceEnded(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | A city event choice has ended. |
 | Hook | | CityInvestedBuilding(**PlayerID** iCityOwner, **CityID** iCity, **BuildingClassType** iBuildingClass, true) | A city has invested in a building. The last parameter is always true. |
 | Hook | | CityInvestedUnit(**PlayerID** iCityOwner, **CityID** iCity, **UnitClassType** iUnitClass, true) | A city has invested in a unit. The last parameter is always true.
 | Hook | | CityPrepared(**PlayerID** iCityOwner, **CityID** iCity, **SpecialistType** iSpecialist, **int** iChange, **int** iThreshold) | Event when a city gains great person points each turn (so does not include points from external sources). iChange is the amount gained that turn, iThreshold is the total amount of points needed for the next great person to spawn. |
@@ -76,6 +82,12 @@
 | Hook | | ElectionResultFailure(**PlayerID** iPlayer, **int** iSpyIndex, **int** iInfluenceLost, **int** iCityX, **int** iCityY) | Event when another player rigged an election. iSpyIndex is -1 if the player does not have a spy in the city state. |
 | Hook | | EspionageNotificationData(**int** iCityX, **int** iCityY, **PlayerID** iAttackingPlayer, **int** iDefendingPlayer, **int** iSpyResult, **TechType** iStolenTech, **BuildingType** iSabotagedBuilding, **UnitType** iSabotagedUnit, **bool** bUnrest, **int** iStolenGold, **int** iStolenScience, **bool** bRebel, **int** iStolenGreatWork) | Event after another player's spy action. For spy result, 0 = undetected, 1 = detected, 2 = identified, 3 = killed, 4 = eliminated. |
 | Hook | | EspionageState(**PlayerID** iSpyOwner, **int** iSpyIndex, **int** iSpyResult, **int** iCityX, **int** iCityY) | Event when a spy's state is set. For spy state, 0 = unassigned, 1 = travelling, 2 = surveillance, 3 = gathering intel, 4 = preparing heist, 5 = rigging election, 6 = counter intelligience, 7 = making introductions, 8 = schmoozing, 9 = dead, 10 = terminated. |
+| Hook | | EventActivated(**PlayerID** iPlayer, **EventType** iEvent) | An event has been activated. |
+| TestAll | **bool** | EventCanActivate(**PlayerID** iPlayer, **EventType** iEvent) | Checking if an event is valid. Return false to prevent the event from activating. |
+| TestAll | **bool** | EventCanTake(**PlayerID** iPlayer, **EventType** iEvent) | Checking if the game should check if the event is valid. Return false the event from being checked. In effect similar as EventCanActivate, but the game exits checking faster. However, does not decrement cooldown timers. |
+| Hook | | EventChoiceActivated(**PlayerID** iPlayer, **EventChoiceType** iEventChoice) | A player has selected an event choice. |
+| TestAll | **bool** | EventChoiceCanTake(**PlayerID** iPlayer, **EventType** iEvent) | Checking if a player can choose an event choice. Return false to forbid. |
+| Hook | | EventChoiceEnded(**PlayerID** iPlayer, **EventChoiceType** iEventChoice) | An event choice has ended. |
 ## G
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -118,6 +130,13 @@
 | --- | --- | --- | --- |
 | Hook | | NaturalWonderDiscovered(**TeamID** iTeam, **FeatureType** iFeatureType, **int** iPlotX, **int** iPlotY, **bool** bFirst, **PlayerID** iUnitOwner, **UnitID** iUnit) | A player has discovered a natural wonder. If not discovered by a unit, iUnitOwner and iUnit will both be -1. |
 | Hook | | NuclearDetonation(**PlayerID** iAttackingPlayer, **int** iPlotX, **int** iPlotY, **bool** bWar, **bool** bBystander) | A nuke has been detonated. If other players have been affected, bWar = true if the nuke is detonated at another player's plot, else bBystander = true. |
+## O
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| TestAny | **bool** | OverrideAIEvent(**PlayerID** iPlayer, **EventType** iEvent) | An event has started for the AI. Return true to prevent the AI from making a choice. |
+| TestAny | **bool** | OverrideAIEventChoice(**PlayerID** iPlayer, **EventType** iEvent) | Determining the best choice for the event type. Return true to prevent the AI from making a choice. |
+| TestAny| **bool** | OverrideAICityEvent(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | A city event has started for the AI. Return true to prevent the AI from making a choice. |
+| TestAny| **bool** | OverrideAICityEventChoice(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | Determining the best choice for the city event type. Return true to prevent the AI from making a choice. |
 ## P
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |

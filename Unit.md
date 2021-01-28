@@ -27,6 +27,7 @@
 | **int** | GetNearbyImprovementBonusRange() | What is the maximum distance from the improvement where the unit still has a combat bonus? |
 | **int** | GetNearbyImprovementCombatBonus() | How much combat bonus does this unit get when near a certain improvement? |
 | **UnitCombatType** | GetUnitPromotionType() | Which combat class's promotion tree does this unit use? This can be different than the unit's actual combat class in CPDLL. |
+| **int** | GetNumResourceTotalNeededToUpgrade(**ResourceType** iResource , _opt_ **UnitType** iUnitType) | What is the gross number of resources required before the unit can be upgraded to the specified unit type? If no unit type is specified, the method will determine based on the default upgrade unit type. Related to the database table Unit_ResourceQuantityTotals. |
 | **int** | GetTradeRouteIndex() | Fetches the trade route index performed by this unit. Returns -1 if no valid value can be found. |
 ## H
 | Return | Method (arguments) | Description |

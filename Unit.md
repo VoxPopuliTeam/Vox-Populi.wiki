@@ -24,6 +24,8 @@
 | --- | --- | --- |
 | **ImprovementType** | GetCombatBonusImprovement() | What is the improvement type which gives this unit a combat bonus? |
 | **int** | GetExtraReconRange() | What is the extra range we can see invisible units? Usually due to promotions. |
+| **int** | GetMonopolyAttackBonus() | What is the attack bonus due to the player having resource monopolies? |
+| **int** | GetMonopolyDefenseBonus() | What is the defence bonus due to the player having resource monopolies? |
 | **int** | GetNearbyImprovementBonusRange() | What is the maximum distance from the improvement where the unit still has a combat bonus? |
 | **int** | GetNearbyImprovementCombatBonus() | How much combat bonus does this unit get when near a certain improvement? |
 | **UnitCombatType** | GetUnitPromotionType() | Which combat class's promotion tree does this unit use? This can be different than the unit's actual combat class in CPDLL. |

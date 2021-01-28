@@ -5,7 +5,8 @@
 ## C
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** |  ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
+| **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change in the number of automaton workers in the city. |
+| **void** | ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
 ## G
 | Return | Method (arguments) | Description |
@@ -16,6 +17,7 @@
 | **int** | GetBuildingConversionModifier(**BuildingType** iBuildingType) |
 | **int** | GetBuildingGlobalConversionModifier(**BuildingType** iBuildingType) |
 | **int** | GetBuyPlotDistance() | How far out this city may buy plots. |
+| **int** | GetCityAutomatonWorkersChange() | What are the changes to the number of automaton workers in the city? Includes from the city, player, and team levels. |
 | **int** | GetCityWorkingChange() | What is the change in plot working range due to local buildings? |
 | **int** | GetCounterSpy() | Returns the ID of the counter spy in the city. If none exists, returns -1. |
 | **int** | GetNumBuildingClass(**BuildingClassType** iBuildingClassType) | How many buildings belonging to building class type does the city have? |

@@ -7,24 +7,48 @@
 | --- | --- | --- |
 | **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change in the number of automaton workers in the city. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
+| **void** | ChangeJONSCulturePerTurnFromReligion(**int** iChange) |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
+## F
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **int** | FoodConsumptionSpecialistTimes100() | Returns the food consumption of a specialist. Can depend on the era and other modifiers. |
 ## G
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **int** | GetAutomatons() | The number of automaton workers in a city. |
 | **int** | GetBaseYieldRateFromGreatWorks(**YieldType** iYieldType) |
 | **int** | GetBaseYieldRateFromLeague(**YieldType** iYieldType) |
 | **int**, **bool** | GetBombardRange() | Returns both the range, and whether indirect fire is allowed. |
 | **int** | GetBuildingConversionModifier(**BuildingType** iBuildingType) |
 | **int** | GetBuildingGlobalConversionModifier(**BuildingType** iBuildingType) |
+| **int** | GetBuildingInvestment(**BuildingTypes** iBuildingType) | Returns the discounted cost of a building after investment, if the building has been invested. Otherwise returns 0. |
 | **int** | GetBuyPlotDistance() | How far out this city may buy plots. |
 | **int** | GetCityAutomatonWorkersChange() | What are the changes to the number of automaton workers in the city? Includes from the city, player, and team levels. |
 | **int** | GetCityWorkingChange() | What is the change in plot working range due to local buildings? |
+| **int** | GetCityYieldModFromMonopoly(**YieldTypes** iYield) | Returns the yield modifier due to the player's resource monopolies. |
 | **int** | GetCounterSpy() | Returns the ID of the counter spy in the city. If none exists, returns -1. |
+| **int** | GetEventBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield change for the building class due to events? |
+| **int** | GetEventBuildingClassModifier(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield modifier for the building class due to events? |
+| **int** | GetEventCityYield(**YieldType** iYield) | What is the yield in the city due to events? |
+| **int** | getHappinessDelta() | Returns the excess happiness in the city. |
+| **int** | GetLocalBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the change in yield for the building class due to other buildings in the city? |
+| **int** | GetNumAvailableGreatWorkSlots(**GreatWorkSlotType** iSlot) | How many unfilled great work slots of the specified type does the city have? |
 | **int** | GetNumBuildingClass(**BuildingClassType** iBuildingClassType) | How many buildings belonging to building class type does the city have? |
-| **int** | GetProcessProductionTurnsLeft() |
+| **int** | GetNumGreatWorksFilled(**GreatWorkSlotType** iSlot) | How many great work slots of the specified type have been filled? |
+| **int** | GetNumPoliciesNeeded(**BuildingTypes** iBuilding) | How many policies does the player need to have for the building to be unlocked? |
+| **int** | GetNumTotalBuildings(_opt_ **bool** bSkipDummy = true, _opt_ **bool** bSkipWorldWonder = true, _opt_ **bool** bSkipNationalWonder = true) | Counts the total number of buildings in the city. Can be toggled to include dummy buildings, world wonders, and national wonders. |
+| **int** | GetProcessProductionTurnsLeft(**ProcessTypes** iProcess, **int** iNum) | Used for the stockpile process mod. iNum can be any value. |
+| **int** | GetRemainingFreeSpecialists() | Returns the number of specialists that still can be assigned without causing unhappiness. |
+| **int** | GetTheoreticalUnhappinessDecrease(**BuildingType** iBuilding) | Calculate the theoretical decrease in unhappiness if the building is built in the city. If the building cannot be built in the city, returns 0. |
 | **int** | GetTourismRateModifier() |
+| **int** | getUnhappinessAggregated() | Calculates the total unhappiness due to various sources. |
+| **int** | GetUnitInvestment(**UnitClassType** iUnitClass) | Returns the discounted cost of a unit class after investment, if the it has been invested in. Otherwise returns 0. |
 | **int** | GetWorkPlotDistance() | How far out this city may work plots. |
+| **int** | GetWorldWonderCost(**BuildingTypes** iBuilding) | Returns the percent increase to world wonder cost due to the player having already built world wonders. iBuilding needs to be a world wonder for the method to work, though it doesn't matter which one. |
+| **int** | GetYieldFromUnitsInCity(**YieldTypes** iYield) | Returns the yields in the city due to units on the city plot. |
 | **int** | GetYieldPerPopInEmpireTimes100(**YieldType** iYield) | Related to the database table Building_YieldChangesPerPopInEmpire. |
+| **int** | GetYieldPerTurnFromTraits(**YieldTypes** iYield) | Returns the yields in the city due to the player's civilization traits. |
 ## H
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -61,7 +85,7 @@
 ## I
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **bool** | IsAddsFreshWater() | Does any of the local buildings in the city add fresh water to the addjacent plots? |
+| **bool** | IsAddsFreshWater() | Does any of the local buildings in the city add fresh water to the adjacent plots? |
 | **bool** | IsAdjacentToFeature(**FeatureTypes** iFeatureType) |
 | **bool** | IsAdjacentToImprovement(**ImprovementType** iImprovementType) |
 | **bool** | IsAdjacentToPlotType(**PlotType** iPlotType) |
@@ -82,11 +106,17 @@
 | **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfResource(**ResourceType** iResourceType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfTerrain(**TerrainType** iTerrainType, **int** iDistance) |
+| **bool** | IsWorldWonder(**BuildingType** iBuilding) | Checks if a building type is a world wonder. |
 ## P
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **void** | Purchase(**UnitType** iUnitType, **BuildingType** iBuildingType, **ProjectType** iProjectType, **YieldType** iYieldType) | City purchases the unit/building/project using gold/faith. Purchase must be valid. Yields will be deducted as normal. |
+## R
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **void** | RefreshTourism() | Prompts the game to recalculate the tourism values of the city. |
 ## S
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **void** | SetAutomatons(**int** iValue, **bool** bReassignPop) | Set the number of automaton workers in a city. bReassignPop should be true unless you really know what you are doing. |
 | **void** | SetNumFreeBuilding(**BuildingType** iBuildingType, **int** iCount) | The city will have a number of the specified free building. Free buildings cost no maintenance and resources. Note that this method will not change any real buildings if they already exist, you'll need to take care of that in your code. |

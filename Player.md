@@ -37,6 +37,7 @@
 | **int** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | Returns a number between 0 and 4, a higher number means a more aggresive posture. |
 | **int** | GetNumDenouncements() | How many players has the current player denounced? |
 | **int** | GetNumDenouncementsofPlayer() | How many of the other players have denounced the current player? |
+| **int** | GetNumPoliciesPurchasedInBranch(**PolicyBranchType** iPolicyBranch) | How many policies of a policy branch type does this player have? |
 | **int** | GetPlayerMoveTroopsRequestCounter(**PlayerType** iOtherPlayer) | The number of turns remaining before the other player's request to move troops from its borders expires. |
 | **int** | GetPolicyConversionModifier(**PolicyType** iPolicyType) | The religious conversion modifier due to the specified Policy. |
 | **int** | GetPolicyGreatDiplomatRateModifier() |
@@ -96,6 +97,7 @@
 | **bool** | IsCityNameValid(**string** sName, _opt_ **bool** bTestDestroyed) | Name is valid if no other city on the map has the exact same name. Set bTestDestroyed to true to include destroyed cities as well. |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) |
 | **bool** | IsConnectedTo(**PlayerID** iPlayer) | Connected via road or rail. |
+| **bool** | IsDenounceMessageTooSoon(**PlayerID** iPlayer) | Is it too soon for this player to be denounced by the other player? |
 | **bool** | IsInEra(**EraType** iEraType) |
 | **bool** | IsPlotConnectedToPlot(**Plot** pFromPlot, **Plot** pToPlot) | Connected via road, rail, or sea. |
 | **bool** | IsTraitAnyBelief() | Does the player's civilization have a trait that allows it to pick beliefs, even if they are already in another religion? |

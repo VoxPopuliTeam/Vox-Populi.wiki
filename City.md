@@ -20,23 +20,29 @@
 | **int** | GetAutomatons() | The number of automaton workers in a city. |
 | **int** | GetBaseYieldRateFromGreatWorks(**YieldType** iYieldType) |
 | **int** | GetBaseYieldRateFromLeague(**YieldType** iYieldType) |
+| **int** | GetBaseYieldRateFromProcess(**YieldType** iYieldType) |
+| **int** | GetBaseYieldRateFromTradeRoutes(**YieldType** iYieldType) |
 | **int**, **bool** | GetBombardRange() | Returns both the range, and whether indirect fire is allowed. |
+| **int** | GetBuildingClassCultureChange(**BuildingClassType** iBuildingClass) | Deprecated. |
 | **int** | GetBuildingConversionModifier(**BuildingType** iBuildingType) |
 | **int** | GetBuildingGlobalConversionModifier(**BuildingType** iBuildingType) |
 | **int** | GetBuildingInvestment(**BuildingTypes** iBuildingType) | Returns the discounted cost of a building after investment, if the building has been invested. Otherwise returns 0. |
 | **int** | GetBuyPlotDistance() | How far out this city may buy plots. |
 | **int** | GetCityAutomatonWorkersChange() | What are the changes to the number of automaton workers in the city? Includes from the city, player, and team levels. |
+| **int** | GetCityBuildingRangeStrikeModifier() | Returns the change to city bombard range due to buildings in the city. |
 | **string** | GetCityUnhappinessBreakdown(_opt_ **bool** bIncludeMedian = false, _opt_ **bool** bFlavor = false) | Builds and returns text breaking down the unhappiness situation in the city. |
 | **int** | GetCityWorkingChange() | What is the change in plot working range due to local buildings? |
-| **int** | GetCityYieldModFromMonopoly(**YieldTypes** iYield) | Returns the yield modifier due to the player's resource monopolies. |
+| **int** | GetCityYieldModFromMonopoly(**YieldType** iYield) | Returns the yield modifier due to the player's resource monopolies. |
 | **int** | GetCounterSpy() | Returns the ID of the counter spy in the city. If none exists, returns -1. |
 | **int** | getEmpireSizeMod() | What is the multiplier for happiness needs due to the player's number of non-puppet cities? |
 | **int** | GetEventBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield change for the building class due to events? |
 | **int** | GetEventBuildingClassModifier(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield modifier for the building class due to events? |
 | **int** | GetEventCityYield(**YieldType** iYield) | What is the yield in the city due to events? |
 | **int** | getHappinessDelta() | Returns the excess happiness in the city. |
-| **int** | getHappinessThresholdMod(**YieldTypes** iYield) | What is the happiness threshold modifier in the city for the specified yield? |
+| **int** | getHappinessThresholdMod(**YieldType** iYield) | What is the happiness threshold modifier in the city for the specified yield? |
 | **int** | GetLocalBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the change in yield for the building class due to other buildings in the city? |
+| **int** | GetReligionBuildingYieldRateModifier(**BuildingClassType** iBuildingClass, **YieldType** iYield) | Yield modifier to the specified building class due to religion. |
+| **int** | GetReligionYieldRateModifier(**YieldType** iYield) | What is the modifier for the specified type due to religion? |
 | **int** | GetNumAvailableGreatWorkSlots(**GreatWorkSlotType** iSlot) | How many unfilled great work slots of the specified type does the city have? |
 | **int** | GetNumBuildingClass(**BuildingClassType** iBuildingClassType) | How many buildings belonging to building class type does the city have? |
 | **int** | GetNumGreatWorksFilled(**GreatWorkSlotType** iSlot) | How many great work slots of the specified type have been filled? |
@@ -46,10 +52,12 @@
 | **int** | getPotentialUnhappinessWithGrowth() | If the city's population increases by 1, what is the potential increase in unhappiness? |
 | **int** | GetProcessProductionTurnsLeft(**ProcessTypes** iProcess, **int** iNum) | Used for the stockpile process mod. iNum can be any value. |
 | **int** | GetRemainingFreeSpecialists() | Returns the number of specialists that still can be assigned without causing unhappiness. |
+| **int** | GetSpecialistCityModifier(**SpecialistType** iSpecialist) | Returns the great person rate modifier for the specific great person type. |
 | **int** | GetStaticTechDeviation() | Returns the increase in needs to prevent unhappiness due to the global technology level. |
 | **int** | GetTheoreticalUnhappinessDecrease(**BuildingType** iBuilding) | Calculate the theoretical decrease in unhappiness if the building is built in the city. If the building cannot be built in the city, returns 0. |
-| **int** | getThresholdAdditions(**YieldTypes** iYield) | Happiness mod related. |
-| **int** | getThresholdSubtractions(**YieldTypes** iYield) | Happiness mod related. |
+| **int** | getThresholdAdditions(**YieldType** iYield) | Happiness mod related. |
+| **int** | getThresholdSubtractions(**YieldType** iYield) | Happiness mod related. |
+| **int** | GetTotalSpecialistCount() | What is the total number of worked specialists in the city? |
 | **int** | GetTourismRateModifier() |
 | **int** | getUnhappinessAggregated() | Calculates the total unhappiness due to various sources. |
 | **int** | GetUnhappinessFromCulture() | Calculates the unhappiness due to a deficit of culture, after applying a hierarchy of needs. |
@@ -73,13 +81,15 @@
 | **int** | GetUnhappinessFromScienceYield() | Calculates the science per citizen. |
 | **int** | getUnhappinessFromSpecialists() | What is the unhappiness in the city due to the number of specialists worked?
 | **int** | GetUnhappinessFromStarving() | What is the unhappiness in the city due to starvation? |
-| **int** | GetUnhappinessFromYieldRaw(**YieldTypes** iYield) | Calculates the raw unhappiness due to a deficit for the specified yield type. |
+| **int** | GetUnhappinessFromYieldRaw(**YieldType** iYield) | Calculates the raw unhappiness due to a deficit for the specified yield type. |
 | **int** | GetUnitInvestment(**UnitClassType** iUnitClass) | Returns the discounted cost of a unit class after investment, if the it has been invested in. Otherwise returns 0. |
 | **int** | GetWorkPlotDistance() | How far out this city may work plots. |
 | **int** | GetWorldWonderCost(**BuildingTypes** iBuilding) | Returns the percent increase to world wonder cost due to the player having already built world wonders. iBuilding needs to be a world wonder for the method to work, though it doesn't matter which one. |
-| **int** | GetYieldFromUnitsInCity(**YieldTypes** iYield) | Returns the yields in the city due to units on the city plot. |
+| **int** | GetYieldFromCityYield(**YieldType** iYield) | What is the yield for the specified type due to yields of other types? Related to the database table Building_YieldFromYieldPercent. |
+| **int** | GetYieldFromUnitsInCity(**YieldType** iYield) | Returns the yields in the city due to units on the city plot. |
 | **int** | GetYieldPerPopInEmpireTimes100(**YieldType** iYield) | Related to the database table Building_YieldChangesPerPopInEmpire. |
-| **int** | GetYieldPerTurnFromTraits(**YieldTypes** iYield) | Returns the yields in the city due to the player's civilization traits. |
+| **int** | GetYieldPerTurnFromMinors(**YieldType** iYield) | Returns the yields in the city due to city state alliances. |
+| **int** | GetYieldPerTurnFromTraits(**YieldType** iYield) | Returns the yields in the city due to the player's civilization traits. |
 ## H
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -151,3 +161,4 @@
 | --- | --- | --- |
 | **void** | SetAutomatons(**int** iValue, **bool** bReassignPop) | Set the number of automaton workers in a city. bReassignPop should be true unless you really know what you are doing. |
 | **void** | SetNumFreeBuilding(**BuildingType** iBuildingType, **int** iCount) | The city will have a number of the specified free building. Free buildings cost no maintenance and resources. Note that this method will not change any real buildings if they already exist, you'll need to take care of that in your code. |
+| **void** | SetYieldPerTurnFromMinors(**YieldType** iYield, **int** iValue) | Set the yields in the city due to city state alliances. |

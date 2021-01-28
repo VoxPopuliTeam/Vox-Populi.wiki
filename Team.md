@@ -30,3 +30,4 @@
 | **bool** | IsVassalOfSomeone() |
 | **bool** | IsVassalageTradingAllowed() |
 | **bool** | IsVoluntaryVassal(**TeamID** iTeam) | Is this team a voluntary vassal of the other team? |
+| **bool** | IsWarBlockedByPeaceTreaty(**TeamID** iTeam) | Are we prevented from going to war with the other team due to a peace treaty? |

@@ -32,7 +32,7 @@
 | TestAll | **bool** | CanRazeOverride(**PlayerID** iPlayer, **CityID** iCity) | Checking if a player is allowed to raze a city. Return true to force allow. |
 | TestAny | **bool** | CanRebaseInCity(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Event when checking if a unit can rebase to a city. Return true to allow a unit to rebase to a city it normally cannot. |
 | TestAny | **bool** | CanRebaseTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bIsCity) | Event when checking if a unit can rebase to a plot. A more general version of CanRebaseInCity. Return true to allow a unit to rebase to a plot it normally cannot. |
-| Hook | | CapitalChanged(**PlayerID* iPlayer, **CityID** iNewCapital, **CityID** iOldCapital) |
+| Hook | | CapitalChanged(**PlayerID** iPlayer, **CityID** iNewCapital, **CityID** iOldCapital) |
 | Hook | | CircumnavigatedGlobe(**TeamID** iTeam) | Called when someone first circumnavigates the globe. |
 | Hook | | CityBeginsWLTKD(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY, **int** iChange) | A city has began celebrating 'We Love The King Day'. iChange is the change in number of turns. |
 | Hook | | CityBoughtPlot(**PlayerID** iCityOwner, **CityID** iCity, **int** iPlotX, **int** iPlotY, **bool** bGold,  **bool** bCulture) | Event sent when a city acquires a plot. Contrary to what the name suggests, includes both bought plots and plots acquired due to culture. |

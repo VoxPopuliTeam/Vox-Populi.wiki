@@ -35,6 +35,7 @@
 | **PlayerID** | GetCivilizationPlayer(**CivilizationType** iCivilizationType) | Returns the player ID of the first player which is playing the specified civilization. |
 | **int** | GetMinimumVassalTurns() | The minimum number of turns a player must remain a vassal. Related to the game speed. |
 | **int** | GetMinimumVoluntaryVassalTurns() | The minimum number of turns a player must remain a voluntary vassal. Related to the game speed. |
+| **int** | GetNumResourceTotalRequiredForUnit(**UnitType** iUnitType, **ResourceType** iResource) | What is the gross number of resources required for the unit type? Based on the database table Unit_ResourceQuantityTotals.
 | **int** | GetNumTurnsBetweenVassals() | Number of turns before a player can become a vassal again after dissolving the previous vassalage. Related to the game speed. |
 | **int** | GetSteamStat(**int** iSteamStat) | Returns stats related to Steam achievements. |
 | **table** | GetTradeRoute(**int** iRouteIndex) | Returns a table of values related to the specified trade route index. Columns are: TradeConnectionType, Domain, FromCivilizationType, FromID, FromCityName, FromCity, ToCivilizationType, ToID, ToCityName, ToCity, FromGPT, ToGPT, ToFood, ToProduction, FromScience, ToScience, ToReligion, ToPressure, FromReligion, FromPressure, FromTourism, ToTourism, TurnsLeft, UnitID, IsRecalled, CircuitsCompleted, CircuitsToComplete, MovingForward. |

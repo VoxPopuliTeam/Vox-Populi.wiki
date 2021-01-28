@@ -49,6 +49,9 @@
 | Hook | | CityEventChoiceActivated(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | A player has selected a city event choice. |
 | TestAll | **bool** | CityEventChoiceCanTake(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | Checking if a player can choose a city event choice. Return false to forbid. |
 | Hook | | CityEventChoiceEnded(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | A city event choice has ended. |
+| Value | **int** | CityFlipChance(**CityID** iCity, **PlayerID** iPlayer) | Determining which city is the next to revolt for the player. Return a value to modify the likelihood for a city. |
+| Hook | | CityFlipped(**City** pCity, **PlayerID** iRecipientPlayer, **PlayerID** iPreviousOwner) | A city has revolted and changed owners. |
+| Value | **int** | CityFlipRecipientChance(**CityID** iCity, **PlayerID** iCityOwner, **PlayerID** iRecipientPlayer) | Calculating the chance of each player receiving a revolting city. Return a value to modify the chance for a player. |
 | Hook | | CityInvestedBuilding(**PlayerID** iCityOwner, **CityID** iCity, **BuildingClassType** iBuildingClass, true) | A city has invested in a building. The last parameter is always true. |
 | Hook | | CityInvestedUnit(**PlayerID** iCityOwner, **CityID** iCity, **UnitClassType** iUnitClass, true) | A city has invested in a unit. The last parameter is always true.
 | Hook | | CityPrepared(**PlayerID** iCityOwner, **CityID** iCity, **SpecialistType** iSpecialist, **int** iChange, **int** iThreshold) | Event when a city gains great person points each turn (so does not include points from external sources). iChange is the amount gained that turn, iThreshold is the total amount of points needed for the next great person to spawn. |
@@ -88,6 +91,7 @@
 | Hook | | EventChoiceActivated(**PlayerID** iPlayer, **EventChoiceType** iEventChoice) | A player has selected an event choice. |
 | TestAll | **bool** | EventChoiceCanTake(**PlayerID** iPlayer, **EventType** iEvent) | Checking if a player can choose an event choice. Return false to forbid. |
 | Hook | | EventChoiceEnded(**PlayerID** iPlayer, **EventChoiceType** iEventChoice) | An event choice has ended. |
+| Hook | | EventUnitCreated(**PlayerID** iPlayer, **EventChoiceType** or **CityEventChoiceType** iEventChoice | A unit has been created due to selecting a certain event choice. |
 ## G
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -147,6 +151,7 @@
 | Hook | | PlaceResource(**PlayerID** iPlayer, **ResourceType** iResource, **int** iCount, **int** iCityX, **int** iCityY) | A player's civilization's unique luxuries have been place. In the unmodded game, this will be triggered by Indonesia. |
 | Hook | | PlayerAdoptsCurrency(**PlayerID** iPlayer, **int** iNewCurrency, **int** iOldCurrency) | Hook for JFDLC. |
 | Hook | | PlayerAdoptsGovernment(**PlayerID** iPlayer, **int** iGovernment) | Hook for JFDLC. |
+| Hook | | PlayerAnarchyBegins(**PlayerID** iPlayer, **bool** bBegin, **int** iTurn) | Anarchy has began or ended (contrary to the name) for a player. bBegin is true for beginning, false for ending. iTurn is the number of anarchy turns if beginning, or 0 if ending. |
 | Hook | | PlayerBoughtOut(**PlayerID** iMajor, **PlayerID** iMinor) | A player has bought the city state. In the unmodded game, this is triggered by Austria's trait and Merchants of Venice. |
 | Hook | | PlayerBuilding(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild, **bool** bStarting) | Player is building an improvement, route, etc. Triggers every turn the build is happening. |
 | Hook | | PlayerBuilt(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild) | Player has finished a build. |
@@ -188,6 +193,8 @@
 | Hook | | PlayerProtected(**PlayerID** iMajor, **PlayerID** iMinor) | A civilization has pledged to protect a city state. |
 | Hook | | PlayerRevoked(**PlayerID** iMajor, **PlayerID** iMinor, **bool** bPledgeBroken) | A civilization has revoked a pledge of protection for a city state. bPledgeBroken is true if the civilization revoked protection when the city state was being bullied by another player. |
 | Hook | | PlayerSecularizes(**PlayerID** iPlayer, **ReligionType** iStateReligion, **bool** bSecular) | Event for JFDLC. |
+| Hook | | PlayerStateReligionAdopted(**PlayerID** iPlayer, **ReligionType** iNewStateReligion, -1) | Event for JFDLC. Player has adopted a state religion, where previously there was none. The last parameter will always be -1. |
+| Hook | | PlayerStateReligionChanged(**PlayerID** iPlayer, **ReligionType** iNewStateReligion, -1) | Event for JFDLC. Player has changed state religion. |
 | TestAll | **bool** | PlotCanImprove(**int** iPlotX, **int** iPlotY, **ImprovementType** iImprovement) | Checking if a plot is allowed to have an improvement. Return false to forbid. |
 | Hook | | ProvinceLevelChanged(**PlayerID** iPlayer, **CityID** iCity, **int** iOldLevel, **int** iNewLevel) | Event for JFDLC. A city's province level has changed. |
 ## R
@@ -203,6 +210,10 @@
 | TestAny | **bool** | ResolutionProposing(**PlayerID** iPlayer, **int** iLeague) | Event when an AI player is going to propose a resolution. Return true to prevent the AI from proposing. |
 | Hook | | ResolutionResult(**ResolutionType** iResolution, **PlayerID** iProposer, **int** iChoice, **bool** bEnact, **bool** bPassed) | A resolution has finished being voted on. iChoice is used for spheres of influence, open doors, etc. bEnact is true for proposing to enact, false for proposing to repeal. |
 | TestAny | **bool** | ResolutionVoting(**PlayerID** iPlayer, **int** iLeague) | Event when an AI player will vote on proposals. Return true to prevent the AI from voting. |
+## S
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Hook | SetFreeCityType(**PlayerID** iMinor, **MinorCivTraitType** iMinorType) | A free city has been created, usually through cities settled by a player revolting from unhappiness. |
 ## T
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |

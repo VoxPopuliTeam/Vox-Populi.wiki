@@ -45,6 +45,7 @@
 | **bool** | IsAchievementUnlocked(**int** iAchievement) | Has the specified Steam achievement been unlocked? |
 | **bool** | IsInSomeReligion(_opt_ **BeliefType** iBelief = -1, _opt_ *PlayerID* iPlayer = -1) | Has some religion already claimed this belief? |
 | **bool** | IsResolutionPassed(**ResolutionType** iResolutionType, **int** iChoice) |
+| **bool** | IsWorldWonderClass(**BuildingClassType**) | Checks if a building class has a MaxGlobalInstances defined. |
 ## R
 | Return | Method (arguments) | Description |
 | --- | --- | --- |

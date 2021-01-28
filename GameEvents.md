@@ -34,6 +34,7 @@
 | TestAny | **bool** | CanRebaseTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bIsCity) | Event when checking if a unit can rebase to a plot. A more general version of CanRebaseInCity. Return true to allow a unit to rebase to a plot it normally cannot. |
 | Hook | | CapitalChanged(**PlayerID* iPlayer, **CityID** iNewCapital, **CityID** iOldCapital) |
 | Hook | | CircumnavigatedGlobe(**TeamID** iTeam) | Called when someone first circumnavigates the globe. |
+| Hook | | CityBeginsWLTKD(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY, **int** iChange) | A city has began celebrating 'We Love The King Day'. iChange is the change in number of turns. |
 | Hook | | CityBoughtPlot(**PlayerID** iCityOwner, **CityID** iCity, **int** iPlotX, **int** iPlotY, **bool** bGold,  **bool** bCulture) | Event sent when a city acquires a plot. Contrary to what the name suggests, includes both bought plots and plots acquired due to culture. |
 | TestAll | **bool** | CityCanAcquirePlot(**PlayerID** iCityOwner, **CityID** iCity, **int** iPlotX, **int** iPlotY) | Event for checking if a city can acquire a plot, whether using gold or culture. Return false to make this plot unobtainable by the city. |
 | TestAny | **bool** | CityCanAirlift(**PlayerID** iCityOnwer, **CityID** iCity) | Event when checking if a city can be used to airlift to or from. Return true to force allow cities for airlift. |
@@ -41,10 +42,18 @@
 | TestAny | **bool** | CityConnections(**PlayerID** iCityOwner, **bool** bDomestic) | Event to determine if we support alternative (Lua based) route types. bDomestric is true for direct (land connection), false for indirect (sea connection). Return true to enable the CityConnected event. |
 | Hook | | CityConstructed(**PlayerID** iCityOwner, **CityID** iCity, **BuildingType** iBuilding, **bool** bGold, **bool** bFaith) | Event when a city has constructed a building. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
 | Hook | | CityCreated(**PlayerID** iCityOwner, **CityID** iCity, **ProjectType** iProject, **bool** bGold, **bool** bFaith) | Event when a city has created a project. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
+| Hook | | CityEndsWLTKD(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY, 0) | A city has stopped celebrating 'We Love The King Day'. the last parameter is always a 0.
+| Hook | | CityInvestedBuilding(**PlayerID** iCityOwner, **CityID** iCity, **BuildingClassType** iBuildingClass, true) | A city has invested in a building. The last parameter is always true. |
+| Hook | | CityInvestedUnit(**PlayerID** iCityOwner, **CityID** iCity, **UnitClassType** iUnitClass, true) | A city has invested in a unit. The last parameter is always true.
 | Hook | | CityPrepared(**PlayerID** iCityOwner, **CityID** iCity, **SpecialistType** iSpecialist, **int** iChange, **int** iThreshold) | Event when a city gains great person points each turn (so does not include points from external sources). iChange is the amount gained that turn, iThreshold is the total amount of points needed for the next great person to spawn. |
+| Hook | | CityRazed(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY) | A city has been completely razed. |
 | Hook | | CitySoldBuilding(**PlayerID** iCityOwner, **CityID** iCity, **BuildingType** iBuilding) | Event when a city sells a building. |
 | Hook | | CityTrained(**PlayerID** iCityOwner, **CityID** iCity, **UnitType** iUnit, **bool** bGold, **bool** bFaith) | Event when a city has trained a unit. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
 | Hook | | CityProjectComplete(**PlayerID** iCityOwner, **CityID** iCity, **ProjectType** iProject) | Event when a project is created. Essentially the same as the CityCreated event but with less options (this event happens immediately before CityCreated). Use that one instead. |
+| TestAll | **bool** | ConquerorValidBuilding(**PlayerID** iCityOwner, **CityID** iCity, **PlayerID** iPlayer, **BuildingType** iBuilding) | Checking if a building is valid to be kept after iPlayer conquers a city. Return false to forbid. |
+| Hook | | ContractEnded(**PlayerID** iPlayer, **ContractType** iContract) | Event for JFDLC. A contract has ended. |
+| Hook | | ContractsRefreshed() | Event for JFDLC. Game has updated all contracts in the current game. |
+| Hook | | ContractStarted(**PlayerID** iPlayer, **ContractType** iContract, **int** iTurns, **int** iMaintenance) | Event for JFDLC. A contract has been started. |
 | TestAny | **bool** | CustomMissionCompleted(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) |
 | Value | **int** | CustomMissionCameraTime(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) | Return 0, 1, 5, or 10. |
 | Value | **int** | CustomMissionDoStep(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) | Return 0 = no action, 1 = action, 2 = done, 3 = action and done. |
@@ -71,13 +80,20 @@
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
 | Value | **int** | GetDiploModifier(**int** iEvent, **PlayerID** iFromPlayer, **PlayerID** iToPlayer) | Event when trying to fetch the diplomatic modifier of the AI. Returning a value will add this to the modifier. |
-| Value | **int** | GetBombardRange(**PlayerID** iCityOwner, **CityID** iCity) | Checking for the city bombard range. Return a number to alter the range. Cannot be greater than MAX_CITY_ATTACK_RANGE as defined in Defines. Put a minus sign before the value to indicate indirect fire not allowed. | Value | **int** | GetReligionToFound(**PlayerID** iPlayer, **ReligionType** iPreferredReligion, **bool** bAlreadyFounded) | Determining the religion that the AI player will found, based on the table Civilization_Religions. bAlreadyFounded will be true if the preferred religion has already been founded. Return a religion type to change the AI player's choice. |
+| Value | **int** | GetBombardRange(**PlayerID** iCityOwner, **CityID** iCity) | Checking for the city bombard range. Return a number to alter the range. Cannot be greater than MAX_CITY_ATTACK_RANGE as defined in Defines. Put a minus sign before the value to indicate indirect fire not allowed. | 
 | Value | **int** | GetBeliefToFound(**PlayerID** iPlayer, **ReligionType** iReligion) | AI player has founded a religion. Return a religion type to pick a bonus belief for the AI (4th belief, normally only allowed for Byzantium). |
+| Value | **int** | GetContractDuration(**PlayerID** iPlayer, **ContractType** iContract) | Event for JFDLC. Called when starting a contract. Return a number to set the duration of a contract. |
+| Value | **int** | GetContractMaintenance(**PlayerID** iPlayer, **ContractType** iContract) | Event for JFDLC. Called when starting a contract. Return a number to set the maintenance cost of a contract. |
+| Value | **int** | GetNumContractUnit(**ContractType** iContract, **UnitType** iUnitType) | Event for JFDLC. Updating all inactive contracts. Return an integer to set the number of a specific unit type for the contract. |
+| Value | **int** | GetReligionToFound(**PlayerID** iPlayer, **ReligionType** iPreferredReligion, **bool** bAlreadyFounded) | Determining the religion that the AI player will found, based on the table Civilization_Religions. bAlreadyFounded will be true if the preferred religion has already been founded. Return a religion type to change the AI player's choice. |
 | TestAny | **bool** | GoodyHutCanNotReceive(**PlayerID** iPlayer, **UnitID** iUnit, **GoodyType** iGoody, **bool** bPick) | Checking if a goody type is valid. bPick is true if the unit picking up the goody hut has a promotion that allows it to pick the bonus type. Return false to prevent the unit from receiving a type of bonus. |
 | Hook | | GoodyHutReceivedBonus(**PlayerID** iPlayer, **UnitID** iUnit, **GoodyType** iGoody, **int** iPlotX, **int** iPlotY) | Event when a player receives a bonus from a goody hut. Triggers for bad effects as well. |
 | TestAll | **bool** | GoodyHutCanResearch(**PlayerID** iPlayer, **TechType** iTech) | Checking if a technology is a valid bonus for a goody hut. Return false to make a tech invalid. |
 | Hook | | GoodyHutTechResearched(**PlayerID** iPlayer, **TechType** iTech) | Player has gained a technology from a goody hut. |
+| Hook | | GovernmentCooldownChanges(**PlayerID** iPlayer, **int* iCooldown) | Hook for JFDLC. iCooldown is after the change. |
+| Hook | | GovernmentCooldownRateChanges(**PlayerID** iPlayer, **int** iRate) | Hook for JFDLC. iRate is before the change. |
 | Hook | | GreatPersonExpended(**PlayerID** iPlayer, **UnitID** iUnit, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY) | A player has expended a great person. |
+| Hook | | GreatWorkCreated(**PlayerID** iPlayer, **UnitID** iUnit, **GreatWorkType** iGreatWork) | A great work has been created. |
 ## I
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -85,6 +101,10 @@
 | Hook | | IdeologySwitched(**PlayerID** iPlayer, **PolicyBranchType** iOldPolicyBranch, **PolicyBranchType** iNewPolicyBranch) | A player has switched ideologies. |
 | TestAll | **bool** | IsAbleToDeclareWar(**PlayerID** iOriginatingPlayer, **TeamID** iTeam) | Checking if a player can declare war on a team. Deprecated, use PlayerCanDeclareWar. Return false to forbid. |
 | TestAll | **bool** | IsAbleToMakePeace(**PlayerID** iPlayer, **TeamID** iTeam) | Checking if a player can make peace with a team. Deprecated, use PlayerCanMakePeace. Return false to forbid. |
+## L
+| Category | Return | Event (parameters) | Description |
+| --- | --- | --- | --- |
+| Hook | | LoyaltyStateChanged(**PlayerID** iPlayer, **CityID** iCity, **int** iOldLoyalty, **int** iNewLoyalty) | Event for JFDLC. A city's loyalty has changed. |
 ## M
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -103,7 +123,11 @@
 | --- | --- | --- | --- |
 | Hook | | PantheonFounded(**PlayerID** iPlayer, **CityID** iCapitalCity, **ReligionType** iReligion, **BeliefType** iBelief) | A player has founded a pantheon. iReligion will always be RELIGION_PANTHEON. |
 | Hook | | ParadropAt(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iFromX, **int** iFromY, **int** iToX, **int** iToY) | A unit has performed a paradrop. |
+| Hook | | PietyChange(**PlayerID** iPlayer, **int** iPiety, **int** iChange) | Hook for JFDLC. iPiety is before the change. |
+| Hook | | PietyRateChange(**PlayerID** iPlayer, **int** iPietyRate, **int** iChange) | Hook for JDLC. iPietyRate is before the change. |
 | Hook | | PlaceResource(**PlayerID** iPlayer, **ResourceType** iResource, **int** iCount, **int** iCityX, **int** iCityY) | A player's civilization's unique luxuries have been place. In the unmodded game, this will be triggered by Indonesia. |
+| Hook | | PlayerAdoptsCurrency(**PlayerID** iPlayer, **int** iNewCurrency, **int** iOldCurrency) | Hook for JFDLC. |
+| Hook | | PlayerAdoptsGovernment(**PlayerID** iPlayer, **int** iGovernment) | Hook for JFDLC. |
 | Hook | | PlayerBoughtOut(**PlayerID** iMajor, **PlayerID** iMinor) | A player has bought the city state. In the unmodded game, this is triggered by Austria's trait and Merchants of Venice. |
 | Hook | | PlayerBuilding(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild, **bool** bStarting) | Player is building an improvement, route, etc. Triggers every turn the build is happening. |
 | Hook | | PlayerBuilt(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild) | Player has finished a build. |
@@ -144,12 +168,16 @@
 | Hook | | PlayerPlunderedTradeRoute(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlunderedGold, **PlayerID** iFromPlayer, **CityID** iFromCity, **PlayerID** iToPlayer, **CityID** iToCity, **int** iRouteType, **DomainType** iRouteDomain) | iPlayer has plundered a trade route using iUnit. For iRouteType, 0 = international, 1 = food, 2 = production, 3 = wonder bonus from resource, 4 = domestic gold.|
 | Hook | | PlayerProtected(**PlayerID** iMajor, **PlayerID** iMinor) | A civilization has pledged to protect a city state. |
 | Hook | | PlayerRevoked(**PlayerID** iMajor, **PlayerID** iMinor, **bool** bPledgeBroken) | A civilization has revoked a pledge of protection for a city state. bPledgeBroken is true if the civilization revoked protection when the city state was being bullied by another player. |
+| Hook | | PlayerSecularizes(**PlayerID** iPlayer, **ReligionType** iStateReligion, **bool** bSecular) | Event for JFDLC. |
 | TestAll | **bool** | PlotCanImprove(**int** iPlotX, **int** iPlotY, **ImprovementType** iImprovement) | Checking if a plot is allowed to have an improvement. Return false to forbid. |
+| Hook | | ProvinceLevelChanged(**PlayerID** iPlayer, **CityID** iCity, **int** iOldLevel, **int** iNewLevel) | Event for JFDLC. A city's province level has changed. |
 ## R
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
 | Hook | | RebaseTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | A unit has rebased to a plot. |
 | TestAll | **bool** | ReligionCanHaveBelief(**PlayerID** iPlayer, **ReligionType** iReligion, **BeliefType** iBelief) | Checking if a player can add a belief to a religion. Return false to forbid. |
+| Hook | | ReformCooldownChanges(**PlayerID** iPlayer, **int** iReformCooldown) | Hook for JFDLC. iReformCooldown is after the change. |
+| Hook | | ReformCooldownRateChanges(**PlayerID** iPlayer, **int** iRate) | Hook for JFDLC. iRate is before the change. |
 | Hook | | ReligionEnhanced(**PlayerID** iPlayer, **ReligionType** iReligion, **BeliefType** iBelief1, **BeliefType** iBelief2) | A player has enhanced a religion. |
 | Hook | | ReligionFounded(**PlayerID** iPlayer, **CityID** iHolyCity, **ReligionType** iReligion, **BeliefType** iBelief1, **BeliefType** iBelief2, **BeliefType** iBelief3, **BeliefType** iBelief4, **BeliefType** iBelief5) | A player has founded a religion. |
 | Hook | | ReligionReformed(**PlayerID** iPlayer, **ReligionType** iReligion, **BeliefType** iBelief) | A player has reformed a religion. |

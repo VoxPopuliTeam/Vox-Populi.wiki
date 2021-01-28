@@ -24,6 +24,7 @@
 | **int** | GetProcessProductionTurnsLeft() |
 | **int** | GetTourismRateModifier() |
 | **int** | GetWorkPlotDistance() | How far out this city may work plots. |
+| **int** | GetYieldPerPopInEmpireTimes100(**YieldType** iYield) | Related to the database table Building_YieldChangesPerPopInEmpire. |
 ## H
 | Return | Method (arguments) | Description |
 | --- | --- | --- |

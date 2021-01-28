@@ -4,6 +4,7 @@
 | **bool** | CanBecomeVassal(**TeamID** iTeam) | Can this team become the specified team's vassal? |
 | **bool** | CanEndVassal(**TeamID** iTeam) | Can this team stop being the specified team's vassal? |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Change team-level changes to the city working range. Usually this is from technology. |
+| **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change in the number of automaton workers in cities at the team level. |
 ## D
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -12,6 +13,7 @@
 ## G
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **int** | GetCityAutomatonWorkersChange() | What are the changes to the number of automaton workers? Includes the team level only. |
 | **int** | GetCityWorkingChange() | What is the team-level change to city working range? Usually this is from technology. |
 | **TeamID** | GetMaster() | What team is the master of this team? Returns -1 if there is no master. |
 | **int** | GetNumTurnsIsVassal() | How many turns have this team been a vassal? |
@@ -23,6 +25,7 @@
 ## I
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **bool** | IsCityAutomatonWorkersChange() | Does this team have any changes to the number of automaton workers on the team level? |
 | **bool** | IsCityWorkingChange() | Does this team have any changes to the city working range on the team level? Usually this is from technology. |
 | **bool** | IsTooSoonForVassal(**TeamID** iTeam) | Is it too soon for this team to become the specified team's vassal? |
 | **bool** | IsVassal(**TeamID** iTeam) | Is this team a vassal of the specified team? |

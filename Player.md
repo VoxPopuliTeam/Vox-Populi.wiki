@@ -8,6 +8,7 @@
 | **bool** | CanAdoptIdeology(**PolicyBranchType** iIdeologyBranch) |
 | **bool** | CanAdoptTenet(**PolicyType** iTenetPolicy, _opt_ **bool** bIgnoreCost) | Functionally the same as CanAdoptPolicy. |
 | **bool** | CanRequestCoopWar(**PlayerID** iAlly, **PlayerID** iTarget) | Can the player request an ally to join a coop war against a target player? |
+| **int** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change to the number of automaton workers at the player level. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Change how much change to the city working range the player has. |
 ## D
 | Return | Method (arguments) | Description |
@@ -27,6 +28,7 @@
 | --- | --- | --- |
 | **table** | GetBeliefsInPantheon() | If the player has founded a religion, will return all beliefs from the religion instead. |
 | **int** | GetBuyPlotDistance() |
+| **int** | GetCityAutomatonWorkersChange() | What is the change to the number of automaton workers? Includes the player level only. |
 | **int** | GetCityWorkingChange() | What is the player|level change to the city working range? |
 | **int** | GetGreatDiplomatRateModifier() | Player|level change to the Great Diplomat rate due to Policies. |
 | **int** | GetHappinessFromVassals() |

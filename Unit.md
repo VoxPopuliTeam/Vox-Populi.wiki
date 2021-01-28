@@ -57,6 +57,7 @@
 | **bool** | IsTerrainHalfMove(**TerrainType** iTerrainType) |
 | **bool** | IsUnit(**UnitType** iUnitType) |
 | **bool** | IsUnitClass(**UnitClassType** iUnitClassType) |
+| **bool** | IsWithinDistanceOfCity(**int** iDistance, **bool** bIsFriendly, **bool** bIsEnemy) | Boolean arguments tells method whether to include friendly and enemy cities. |
 | **bool** | IsWithinDistanceOfFeature(**FeatureType** iFeatureType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfImprovement(**ImprovementType** iImprovementType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |

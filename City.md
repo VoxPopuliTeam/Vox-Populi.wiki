@@ -7,8 +7,13 @@
 | --- | --- | --- |
 | **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change in the number of automaton workers in the city. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
+| **void** | ChangeDisloyaltyCounter(**int** iChange) | Method for JFDLC. |
 | **void** | ChangeJONSCulturePerTurnFromReligion(**int** iChange) |
+| **void** | ChangeLoyaltyCounter(**int** iChange) | Method for JFDLC. |
 | **void** | ChangeOverflowProduction(**int** iChange) |
+| **void** | ChangePlagueCounter(**int** iChange) | Method for JFDLC. |
+| **void** | ChangePlagueTurns(**int** iChange) | Method for JFFLC. |
+| **void** | ChangeResistanceCounter(**int** iChange) | Method for JFDLC. |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
 | **int** | CountFeature(**FeatureType** iFeature) | Returns the total number of plots in the city which have the specified feature. |
 | **int** | CountImprovement(**ImprovementType** iImprovement) | Returns the total number of plots in the city which have the specified improvement. |
@@ -63,6 +68,7 @@
 | **int** | GetCityYieldModFromMonopoly(**YieldType** iYield) | Returns the yield modifier due to the player's resource monopolies. |
 | **int** | GetCounterSpy() | Returns the ID of the counter spy in the city. If none exists, returns -1. |
 | **int** | GetCultureModFromCarnaval() | What is the culture modifier due to the city celebrating 'We Love The King Day'? This is for the column WLTKDCultureBoost in the database table Traits. If the city is not currently celebrating, returns a 0. Note the typo 'Carnaval' in the method name. |
+| **int** | GetDisloyaltyCounter() | Method for JFDLC. |
 | **string** | GetDisabledTooltip(**CityEventChoiceType** iChoice) | Generates the tooltip explaining why a city event choice is disabled. |
 | **int** | getEmpireSizeMod() | What is the multiplier for happiness needs due to the player's number of non-puppet cities? |
 | **int** | GetEventBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield change for the building class due to events? |
@@ -73,6 +79,8 @@
 | **int** | getHappinessDelta() | Returns the excess happiness in the city. |
 | **int** | getHappinessThresholdMod(**YieldType** iYield) | What is the happiness threshold modifier in the city for the specified yield? |
 | **int** | GetLocalBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the change in yield for the building class due to other buildings in the city? |
+| **int** | GetLoyaltyCounter() | Method for JFDLC. |
+| **LoyaltyStateType** | GetLoyaltyState() | Method for JFDLC. 0 = neutral, 1 = patriotic, 2 = allegiant, 3 = rebellious, 4 = separatist. |
 | **int** | GetModFromGoldenAge(**YieldType** iYield) | Returns the golden age yield modifier for the city. If the player is not currently in a golden age, returns 0. |
 | **int** | GetModFromWLTKD(**YieldType** iYield) | Returns the yield modifier in the city when celebrating 'We Love The King Day'. If the city is not currently celebrating, returns 0. |
 | **int** | GetNumAvailableGreatWorkSlots(**GreatWorkSlotType** iSlot) | How many unfilled great work slots of the specified type does the city have? |
@@ -80,12 +88,18 @@
 | **int** | GetNumGreatWorksFilled(**GreatWorkSlotType** iSlot) | How many great work slots of the specified type have been filled? |
 | **int** | GetNumPoliciesNeeded(**BuildingTypes** iBuilding) | How many policies does the player need to have for the building to be unlocked? |
 | **int** | GetNumTotalBuildings(_opt_ **bool** bSkipDummy = true, _opt_ **bool** bSkipWorldWonder = true, _opt_ **bool** bSkipNationalWonder = true) | Counts the total number of buildings in the city. Can be toggled to include dummy buildings, world wonders, and national wonders. |
+| **int** | GetOrganizedCrime() | Method for JFDLC. |
+| **int** | GetPlagueCounter() | Method for JFDLC. |
+| **int** | GetPlagueTurns() | Method for JFDLC. |
+| **int** | GetPlagueType() | Method for JFDLC. |
 | **int** | getPopThresholdMod() | Returns the population of the city multiplied by BALANCE_HAPPINESS_POP_MULTIPLIER in defines divided by 100. |
 | **int** | getPotentialUnhappinessWithGrowth() | If the city's population increases by 1, what is the potential increase in unhappiness? |
 | **int** | GetProcessProductionTurnsLeft(**ProcessTypes** iProcess, **int** iNum) | Used for the stockpile process mod. iNum can be any value. |
+| **int** | GetProvinceLevel() | Method for JFDLC. |
 | **int** | GetReligionBuildingYieldRateModifier(**BuildingClassType** iBuildingClass, **YieldType** iYield) | Yield modifier to the specified building class due to religion. |
 | **int** | GetReligionYieldRateModifier(**YieldType** iYield) | What is the modifier for the specified type due to religion? |
 | **int** | GetRemainingFreeSpecialists() | Returns the number of specialists that still can be assigned without causing unhappiness. |
+| **int** | GetResistanceCounter() | Method for JFDLC. |
 | **int** | GetResourceQuantityPerXFranchises(**ResourceType** iResource) | Returns the number of resources per x number of franchises for the city. |
 | **string** | GetScaledEventChoiceValue(**CityEventChoiceType** iChoice, **bool** bYieldsOnly) | Generates the tooltip showing the event choice yields after era scaling. |
 | **int** | GetSpecialistCityModifier(**SpecialistType** iSpecialist) | Returns the great person rate modifier for the specific great person type. |
@@ -124,12 +138,20 @@
 | **int** | GetWorkPlotDistance() | How far out this city may work plots. |
 | **int** | GetWorldWonderCost(**BuildingTypes** iBuilding) | Returns the percent increase to world wonder cost due to the player having already built world wonders. iBuilding needs to be a world wonder for the method to work, though it doesn't matter which one. |
 | **int** | GetYieldChangeFromCorporationFranchises(**YieldType** iYield) | How much yields do the buildings in the city get from corporate franchises? |
+| **int** | GetYieldChangeTradeRoute(**YieldType** iYield) | Returns the yields in the city due to being connected to the capital. Only includes the yields due to policies, rather than traits. |
 | **int** | GetYieldFromCityYield(**YieldType** iYield) | What is the yield for the specified type due to yields of other types? Related to the database table Building_YieldFromYieldPercent. |
+| **int** | GetYieldFromCrime(**YieldType** iYield) | Method for JFDLC. |
+| **int** | GetYieldFromDevelopment(**YieldType** iYield) | Method for JFDLC. |
+| **int** | GetYieldFromHappiness(**YieldType** iYield) | Method for JFDLC. |
+| **int** | GetYieldFromHealth(**YieldType** iYield) | Method for JFDLC. |
 | **int** | GetYieldFromUnitsInCity(**YieldType** iYield) | Returns the yields in the city due to units on the city plot. |
+| **int** | GetYieldModifierFromCrime(**YieldType** iYield) | Method for JFDLC. |
+| **int** | GetYieldModifierFromDevelopment(**YieldType** iYield) | Method for JFDLC. |
+| **int** | GetYieldModifierFromHappiness(**YieldType** iYield) | Method for JFDLC. |
+| **int** | GetYieldModifierFromHealth(**YieldType** iYield) | Method for JFDLC. |
 | **int** | GetYieldPerPopInEmpireTimes100(**YieldType** iYield) | Related to the database table Building_YieldChangesPerPopInEmpire. |
 | **int** | GetYieldPerTurnFromMinors(**YieldType** iYield) | Returns the yields in the city due to city state alliances. |
 | **int** | GetYieldPerTurnFromTraits(**YieldType** iYield) | Returns the yields in the city due to the player's civilization traits. |
-| **int** | GetYieldChangeTradeRoute(**YieldType** iYield) | Returns the yields in the city due to being connected to the capital. Only includes the yields due to policies, rather than traits. |
 ## H
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -145,9 +167,13 @@
 | **bool** | HasDiplomat(**PlayerID** iPlayer) |
 | **bool** | HasFeature(**FeatureType** iFeatureType) |
 | **bool** | HasImprovement(**ImprovementType** iImprovementType) |
+| **bool** | HasLoyaltyState(**LoyaltyStateType** iValue) | Method for JFDLC. 0 = neutral, 1 = patriotic, 2 = allegiant, 3 = rebellious, 4 = separatist. |
 | **bool** | HasNaturalWonder(**FeatureType** iFeatureType) | Functionally the same as HasFeature. |
 | **bool** | HasOffice() | Does the city have the owner's corporate office? |
+| **bool** | HasOrganizedCrime(**int** iValue) | Method for JFDLC. |
+| **bool** | HasPlague() | Method for JFDLC. |
 | **bool** | HasPlotType(**PlotType** iPlotType) |
+| **bool** | HasProvinceLevel(**int** iValue) | Method for JFDLC. |
 | **bool** | HasReligion(**ReligionType** iReligionType) |
 | **bool** | HasResource(**ResourceType** iResourceType) | Does any of the plots within the city's working range contain the resource? The player must be able to see the resource. This method does not count resources granted directly by buildings. |
 | **bool** | HasSpecialist(**SpecialistType** iSpecialistType) |
@@ -177,6 +203,7 @@
 | **bool** | IsCityEventChoiceActive(**CityEventChoiceType** iChoice, _opt_ **bool** bInstantEvents = false) | Is the city event choice currently in effect? |
 | **bool** | IsCityEventChoiceValid(**CityEventChoiceType** iChoice, **CityEventType** iEvent) | Checks if the city event choice is valid to be selected. The specified city event needs to be a parent of event choice, and must be activated. |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) |
+| **bool** | IsColony() | Method for JFDLC. Checks if the city is a colony. |
 | **bool** | IsConnectedTo(**City** pCity) | Is the city connected to the other city via road, rail, or sea connections? |
 | **bool** | IsConnectedToCapital() | Is the city connected to the capital via road, rail, or sea connections? |
 | **bool** | IsFoodRoutes() | Can the city send food domestic trade routes? |
@@ -213,5 +240,23 @@
 | **void** | SetAutomatons(**int** iValue, **bool** bReassignPop) | Set the number of automaton workers in a city. bReassignPop should be true unless you really know what you are doing. |
 | **void** | SetCityEventChoiceCooldown(**int** iCooldown) | Sets the number of turns before the city event choice can be selected again. |
 | **void** | SetCityEventCooldown(**int** iCooldown) | Sets the number of turns before the city event can activate again. |
+| **void** | SetColony(**bool** bValue) | Method for JFDLC. Sets the colony status of the city. |
+| **void** | SetDisloyaltyCounter(**int** iValue) | Method for JFDLC. |
+| **void** | SetLoyaltyState(**LoyaltyStateType** iValue) | Method for JFDLC. 0 = neutral, 1 = patriotic, 2 = allegiant, 3 = rebellious, 4 = separatist. |
 | **void** | SetNumFreeBuilding(**BuildingType** iBuildingType, **int** iCount) | The city will have a number of the specified free building. Free buildings cost no maintenance and resources. Note that this method will not change any real buildings if they already exist, you'll need to take care of that in your code. |
+| **void** | SetLoyaltyCounter(**int** iValue) | Method for JFDLC. |
+| **void** | SetOrganizedCrime(**int** iValue) | Method for JFDLC. |
+| **void** | SetPlagueCounter(**int** iValue) | Method for JFDLC. |
+| **void** | SetPlagueTurns(**int** iValue) | Method for JFDLC. |
+| **void** | SetPlagueType(**int** iValue) | Method for JFDLC. |
+| **void** | SetProvinceLevel(**int** iValue) | Method for JFDLC. |
+| **void** | SetResistanceCounter(**int** iValue) | Method for JFDLC. |
+| **void** | SetYieldFromCrime(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
+| **void** | SetYieldFromDevelopment(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
+| **void** | SetYieldFromHappiness(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
+| **void** | SetYieldFromHealth(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
+| **void** | SetYieldModifierFromCrime(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
+| **void** | SetYieldModifierFromDevelopment(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
+| **void** | SetYieldModifierFromHappiness(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
+| **void** | SetYieldModifierFromHealth(**YieldType** iYield, **int** iValue) | Method for JFDLC. |
 | **void** | SetYieldPerTurnFromMinors(**YieldType** iYield, **int** iValue) | Set the yields in the city due to city state alliances. |

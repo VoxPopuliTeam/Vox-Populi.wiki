@@ -1,6 +1,6 @@
 ## A
 | Return | Method (arguments) | Description |
-| --- | --- | --- |
+| --- | --- | --- |https://github.com/LoneGazebo/Community-Patch-DLL/wiki/_new
 | **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) |
 ## C
 | Return | Method (arguments) | Description |
@@ -8,6 +8,7 @@
 | **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change in the number of automaton workers in the city. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
 | **void** | ChangeDisloyaltyCounter(**int** iChange) | Method for JFDLC. |
+| **void** | ChangeFaithPerTurnFromReligion(**int** iChange) | Change the faith per turn due to religion in this city. |
 | **void** | ChangeJONSCulturePerTurnFromReligion(**int** iChange) |
 | **void** | ChangeLoyaltyCounter(**int** iChange) | Method for JFDLC. |
 | **void** | ChangeOverflowProduction(**int** iChange) |

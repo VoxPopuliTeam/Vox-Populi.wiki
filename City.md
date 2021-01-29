@@ -10,9 +10,27 @@
 | **void** | ChangeJONSCulturePerTurnFromReligion(**int** iChange) |
 | **void** | ChangeOverflowProduction(**int** iChange) |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
+| **int** | CountFeature(**FeatureType** iFeature) | Returns the total number of plots in the city which have the specified feature. |
+| **int** | CountImprovement(**ImprovementType** iImprovement) | Returns the total number of plots in the city which have the specified improvement. |
+| **int** | CountNumImprovement(**ImprovementType** iImprovement) | Returns the total number of plots in the city which have the specified improvement. |
+| **int** | CountNumWorkedFeature(**FeatureType** iFeature) | Returns the number of worked plots in the city which have the specified feature. |
+| **int** | CountNumWorkedImprovement(**ImprovementType** iImprovement, _opt_ **bool** bIgnorePillaged = true) | Returns the number of worked plots in the city which have the specified feature. |
+| **int** | CountNumWorkedResource(**ResourceType** iResource) | Returns the number of worked plots in the city which have the specified resource. |
+| **int** | CountNumWorkedRiverTiles(_opt_ **TerrainType** iTerrain = NO_TERRAIN) | Returns the number of worked plots in the city which are river tiles. If no terrain is specified, counts all worked river tiles. Otherwise, counts only worked river tiles of the particular terrain type. |
+| **int** | CountPlotType(**PlotType** iPlotType) | Returns the number of plots in the city which are of the specified type. |
+| **int** | CountResource(**ResourceType** iResource) | Returns the total number of plots in the city which have the specified resource. |
+| **int** | CountTerrain(**TerrainType** iTerrain) | Returns the total number of plots in the city which have the specified terrain. |
+| **int** | CountWorkedFeature(**FeatureType** iFeature) | Returns the number of worked plots in the city which have the specified feature. |
+| **int** | CountWorkedImprovement(**ImprovementType** iImprovement) | Returns the number of worked plots in the city which have the specified improvement. |
+| **int** | CountWorkedPlotType(**PlotType** iPlotType) | Returns the number of worked plots in the city which are of the specified type. |
+| **int** | CountWorkedResource(**ResourceType** iResource) | Returns the number of worked plots in the city which have the specified resource. |
+| **int** | CountWorkedTerrain(**TerrainType** iTerrain) | Returns the number of worked plots in the city which have the specified terrain. |
 ## D
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **void** | DoCancelCityEventChoice(**CityEventChoiceType** iChoice) | Stops the specified event choice at the city. |
+| **void** | DoCityEventChoice(**CityEventChoiceType** iChoice) | Activates the specified event choice at the city. Does not require the city event to already be active. |
+| **void** | DoCityStartEvent(**CityEventType** iEvent) | Activates the specified event at the city. |
 | **void** | DoFranchiseAtCity(**City* pCity) | Builds the caller city's owner's corporate franchise at the argument city. |
 ## F
 | Return | Method (arguments) | Description |
@@ -22,6 +40,7 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **int** | GetActiveSpyYieldMod(**YieldType** iYield) | What is the yield modifier in the city due to the player having active spies? |
+| **int** | GetAdditionalFood() | Returns the food cost reduction per citizen set by Lua. See SetAdditionalFood. |
 | **int** | GetAutomatons() | The number of automaton workers in a city. |
 | **int** | GetBaseYieldRateFromCSAlliance(**YieldType** iYieldType** | Yields from having city state friends and allies. |
 | **int** | GetBaseYieldRateFromGreatWorks(**YieldType** iYieldType) |
@@ -37,11 +56,14 @@
 | **int** | GetBuyPlotDistance() | How far out this city may buy plots. |
 | **int** | GetCityAutomatonWorkersChange() | What are the changes to the number of automaton workers in the city? Includes from the city, player, and team levels. |
 | **int** | GetCityBuildingRangeStrikeModifier() | Returns the change to city bombard range due to buildings in the city. |
+| **int** | GetCityEventChoiceCooldown(**CityEventChoiceType** iChoice) | Returns the number of turns before the specified event choice can be selected again. |
+| **int** | GetCityEventCooldown(**CityEventType** iEvent) | Returns the number of turns before the specified city event can activate again. Returns -1 for one shot events which have already activated before. |
 | **string** | GetCityUnhappinessBreakdown(_opt_ **bool** bIncludeMedian = false, _opt_ **bool** bFlavor = false) | Builds and returns text breaking down the unhappiness situation in the city. |
 | **int** | GetCityWorkingChange() | What is the change in plot working range due to local buildings? |
 | **int** | GetCityYieldModFromMonopoly(**YieldType** iYield) | Returns the yield modifier due to the player's resource monopolies. |
 | **int** | GetCounterSpy() | Returns the ID of the counter spy in the city. If none exists, returns -1. |
 | **int** | GetCultureModFromCarnaval() | What is the culture modifier due to the city celebrating 'We Love The King Day'? This is for the column WLTKDCultureBoost in the database table Traits. If the city is not currently celebrating, returns a 0. Note the typo 'Carnaval' in the method name. |
+| **string** | GetDisabledTooltip(**CityEventChoiceType** iChoice) | Generates the tooltip explaining why a city event choice is disabled. |
 | **int** | getEmpireSizeMod() | What is the multiplier for happiness needs due to the player's number of non-puppet cities? |
 | **int** | GetEventBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield change for the building class due to events? |
 | **int** | GetEventBuildingClassModifier(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the yield modifier for the building class due to events? |
@@ -65,6 +87,7 @@
 | **int** | GetReligionYieldRateModifier(**YieldType** iYield) | What is the modifier for the specified type due to religion? |
 | **int** | GetRemainingFreeSpecialists() | Returns the number of specialists that still can be assigned without causing unhappiness. |
 | **int** | GetResourceQuantityPerXFranchises(**ResourceType** iResource) | Returns the number of resources per x number of franchises for the city. |
+| **string** | GetScaledEventChoiceValue(**CityEventChoiceType** iChoice, **bool** bYieldsOnly) | Generates the tooltip showing the event choice yields after era scaling. |
 | **int** | GetSpecialistCityModifier(**SpecialistType** iSpecialist) | Returns the great person rate modifier for the specific great person type. |
 | **int** | GetSpecialistYieldChange(**SpecialistType** iSpecialist, **YieldType** iYield) | What is the change in specialist yields in the city due to religion and events? |
 | **int** | GetStaticTechDeviation() | Returns the increase in needs to prevent unhappiness due to the global technology level. |
@@ -151,9 +174,12 @@
 | **bool** | IsAdjacentToResource(**ResourceType** iResourceType) |
 | **bool** | IsAdjacentToTerrain(**TerrainType** iTerrainType) |
 | **bool** | IsBlockadedTest() | Is the city being blockaded? |
+| **bool** | IsCityEventChoiceActive(**CityEventChoiceType** iChoice, _opt_ **bool** bInstantEvents = false) | Is the city event choice currently in effect? |
+| **bool** | IsCityEventChoiceValid(**CityEventChoiceType** iChoice, **CityEventType** iEvent) | Checks if the city event choice is valid to be selected. The specified city event needs to be a parent of event choice, and must be activated. |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) |
 | **bool** | IsConnectedTo(**City** pCity) | Is the city connected to the other city via road, rail, or sea connections? |
 | **bool** | IsConnectedToCapital() | Is the city connected to the capital via road, rail, or sea connections? |
+| **bool** | IsFoodRoutes() | Can the city send food domestic trade routes? |
 | **bool** | IsFranchised(**PlayerID** iPlayer) | Does the city have the specified player's corporate franchise? |
 | **bool** | IsHasBuildingClass(**BuildingClassType** iBuildingClassType) |
 | **bool** | IsOnFeature(**FeatureType** iFeatureType) |
@@ -161,6 +187,7 @@
 | **bool** | IsOnPlotType(**PlotType** iPlotType) |
 | **bool** | IsOnResource(**ResourceType** iResourceType) |
 | **bool** | IsOnTerrain(**TerrainType** iTerrainType) |
+| **bool** | IsProductionRoutes() | Can the city send production domestic trade routes? |
 | **bool** | IsWithinDistanceOfFeature(**FeatureType** iFeatureType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfImprovement(**ImprovementType** iImprovementType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |
@@ -182,6 +209,9 @@
 ## S
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **void** | SetAdditionalFood(**int** iValue) | Set the reduction in food cost per citizen for the city. Stacks additively with other sources of food cost reduction, until a minimum of 1 food per citizen. |
 | **void** | SetAutomatons(**int** iValue, **bool** bReassignPop) | Set the number of automaton workers in a city. bReassignPop should be true unless you really know what you are doing. |
+| **void** | SetCityEventChoiceCooldown(**int** iCooldown) | Sets the number of turns before the city event choice can be selected again. |
+| **void** | SetCityEventCooldown(**int** iCooldown) | Sets the number of turns before the city event can activate again. |
 | **void** | SetNumFreeBuilding(**BuildingType** iBuildingType, **int** iCount) | The city will have a number of the specified free building. Free buildings cost no maintenance and resources. Note that this method will not change any real buildings if they already exist, you'll need to take care of that in your code. |
 | **void** | SetYieldPerTurnFromMinors(**YieldType** iYield, **int** iValue) | Set the yields in the city due to city state alliances. |

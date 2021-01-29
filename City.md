@@ -1,6 +1,6 @@
 ## A
 | Return | Method (arguments) | Description |
-| --- | --- | --- |https://github.com/LoneGazebo/Community-Patch-DLL/wiki/_new
+| --- | --- | --- |
 | **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) |
 ## C
 | Return | Method (arguments) | Description |

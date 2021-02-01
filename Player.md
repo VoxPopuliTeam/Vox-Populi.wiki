@@ -40,8 +40,11 @@
 | **void** | DisbandContractUnits(**ContractType** iContract) | Method for JFDLC. |
 | **void** | DismissNotification(**int** iIndex, **bool** bUserInvoked) |
 | **void** | DoAdvancedAction(**City** pCity, **int** iSpyIndex, **int** iAdvancedAction, **int** iRank, **BuildingType** iBuilding, **UnitType** iUnit, **SpecialistType** iSpecialist) | The specified spy performs an advanced action of the specified type, with the effectiveness of the specified rank. The advanced action will target the specified building type, unit type, or great person, if valid. For advanced action, 0 = none, 1 = unit, 2 = great person, 3 = building, 4 = world wonder, 5 = gold theft, 6 = science theft, 7 = unrest, 8 = rebellion, 9 = failure. |
+| **void** | DoCancelEventChoice(**EventChoiceType** iEventChoice) | Deactivates the specified event choice. |
+| **void** | DoEventChoice(**EventChoiceType** iEventChoice) | Activates the specified event choice, whether or not the parent event is currently active. |
 | **void** | DoForceDefPact(**PlayerID** iOtherPlayer) |
 | **void** | DoMarriage(**PlayerID** iMajor) | Performs a diplomatic marriage between the specified civilization and this city state. Game will attempt to subtract the marriage cost from the civilization's treasury. |
+| **void** | DoStartEvent(**EventType** iEvent) | Activates the specified player event without checking for its prerequisites. |
 | **void** | DoSwapGreatWorks(**YieldType** iFocusYield) | Triggers the AI routine to decide what Great Work swapping should take place (including placing Great Works up for swap from another player). |
 | **void** | DoSwapGreatWorksHuman(**bool** bSwap) | Triggers the automatic routine for human players to decide Great Work locations. The argument is for whether to place Great Works up for swap from another player. |
 | **void** | DoUpdatePeaceTreatyWillingness() | Recalculates what peace treaties this player is willing to offer and accept. The player must be controlled by the AI. |
@@ -57,6 +60,8 @@
 ## G
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **table** | GetActiveCityEventChoices() | Returns a Lua table with information about the player's active city event choices. Columns are 'EventChoice', 'Duration', ParentEvent', 'CityX', 'CityY'. Does not include events with only one choice. |
+| **table** | GetActivePlayerEventChoices() | Returns a Lua table with information about the player's active player event choices. Columns are 'EventChoice', 'Duration, 'ParentEvent'. Does not include events with only one choice. |
 | **int** | GetArtsyGreatPersonRateModifier() | What is the bonus to Great Writer, Artist, and Musician rates (due to active league proposal)? |
 | **int** | GetBaseBuildingMaintenance() | Returns the total gold maintenace cost for buildings, before modifiers. |
 | **int** | GetBaseUnitMaintenance() | Returns the total cost of maintenance for units, after subtracting units which are maintenance free, but before discounts and the increase in cost due to elapsed turns. |
@@ -80,7 +85,10 @@
 | **int** | GetCorporationFoundedTurn() | Returns the turn when the player's current corporation was founded. |
 | **int** | GetCoupCooldown() | What is the number of turns before a coup can be staged at this city state again? |
 | **string** | GetCurrentOfficeBenefit() | Returns a string describing the current benefits to cities with the player's corporation's office. |
+| **string** | GetDisabledTooltip(**EventChoiceType** iEventChoice) | Returns a string describing the reasons this player event choice is disabled. |
 | **int** | GetDominationResistance(**PlayerID** iOtherPlayer) | What is this player's combat bonus towards the other player due that player's warmongering? |
+| **int** | GetEventChoiceCooldown(**EventChoiceType** iEventChoice) | What is the minimum number of turns before this player have activate the specified event choice again? |
+| **int** | GetEventCooldown(**EventType** iEvent) | What is the minimum number of turns before this player can have the specified event activate again? |
 | **int** | GetExpensePerTurnFromVassalTaxes() | What is the amount this player is paying per turn to its master? |
 | **int** | GetExplorePercent(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns the percent of plots required to be explored by the specified civilization for a city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
 | **int** | GetExtraYieldWorldWonder(**BuildingType** iBuilding, **YieldType** iYield) | Checks if the specified building is a world wonder, then checks if the player has a bonus to world wonder yields for the specified yield type, then returns the bonus amount. Returns -1 if the instance is invalid. |
@@ -103,6 +111,7 @@
 | **int** | GetHappinessFromVassals() |
 | **int** | GetImprovementBuilderCost(**BuildType** iBuild) | How many builder charges does the specified build cost? |
 | **int** | GetInfluenceTradeRouteGoldBonus(**PlayerID** iPlayer) | Returns the bonus to trade routes to the specified player due to the cultural influence the player has over the other player. |
+| **string** | GetInstantYieldHistoryTooltip(**int** iNumTurns) | Generates a tooltip summarising the total amount of instant yields obtained by this player for the last specified number of turns. |
 | **int** | GetInternalTradeRouteGoldBonus() | Returns the total bonus gold due to domestic trade routes. Bonus from policy. |
 | **int** | GetInternationalTradeRouteCorporationModifier(**City** pOrigin, **City** pDestination, **bool** bOrigin) | Returns the modifier to the gold yields in the origin city due to a trade route between the two specified cities from a corporations owned by the origin player. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
 | **int** | GetInternationalTradeRouteCorporationModifierScience(**City** pOrigin, **City** pDestination, **bool** bOrigin) | Returns the modifier to the science yields in the origin city due to a trade route between the two specified cities from a corporations owned by the origin player. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
@@ -118,7 +127,10 @@
 | **int** | GetMarriageCost(**PlayerID** iMajor) | Returns the gold cost for the specified civilization to perform a diplomatic marriage with this city state. |
 | **int** | GetMaxFranchises() | Returns the maximum number of franchises which the corporation founded by the player can have. |
 | **int** | GetMaxStockpile() |
+| **int** | GetMilitaryAirMight() | Returns the might of the player's air force. |
 | **int** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | Returns a number between 0 and 4, a higher number means a more aggresive posture. |
+| **int** | GetMilitaryLandMight() | Returns the might of the player's army. |
+| **int** | GetMilitarySeaMight() | Returns the might of the player's navy. |
 | **int** | GetMinorCivCurrentGoldBonus(**PlayerID** iMajor) | What is the gold per turn the city state is granting to the specified civilization? |
 | **int** | GetMinorCivCurrentScienceBonus(**PlayerID** iMajor) | What is the science per turn the city state is granting to the specified civilization? |
 | **int** | GetMinorCivGoldBonus(**City** pOrigin, **City** pDestination, **DomainType** iDomain, **bool** bOrigin) | Returns the additional gold yields due to city state influence from this player's trade route between the two specified cities. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
@@ -136,6 +148,9 @@
 | **string** | GetNumFranchisesTooltip() | Returns a tooltip describing the number of franchises the player's corporation has. |
 | **int** | GetNumInternalTradeRoutes() | How many domestic trade routes does this player currently have? |
 | **int** | GetNumInternationalTradeRoutes() | How many international trade routes does this player currently have? |
+| **int** | GetNumMilitaryAirUnits() |
+| **int** | GetNumMilitaryLandUnits() |
+| **int** | GetNumMilitarySeaUnits() |
 | **int** | GetNumNationalWonders() | How many national wonders does this player currently have? |
 | **int** | GetNumPoliciesPurchasedInBranch(**PolicyBranchType** iPolicyBranch) | How many policies of a policy branch type does this player have? |
 | **int** | GetNumPuppetCities() | How many puppeted cities does this player own? |
@@ -162,11 +177,14 @@
 | **int** | GetProsperityScore() | Method for JFDLC. |
 | **int** | GetPuppetUnhappinessMod() | Returns the player's modifier to puppet unhappiness. |
 | **void** | GetRandomIntrigue(**City** pCity, **int** iSpy) | Triggers the game to check if a spy should uncover any intrigue, then passes it to the player. |
+| **table** | GetRecentCityEventChoices() | Returns a Lua table with information about the player's active city event choices. Columns are 'EventChoice', 'Duration, 'ParentEvent'. Includes events with only one choice. |
+| **table** | GetRecentPlayerEventChoices() | Returns a Lua table with information about the player's active player event choices. Columns are 'EventChoice', 'Duration, 'ParentEvent'. Includes events with only one choice. |
 | **int** | GetReformCooldown() | Method for JFDLC. |
 | **int** | GetReformCooldownRate() | Method for JFDLC. |
 | **int** | GetResourcesMisc(**ResourceType** iResource) | Returns the number of copies of the specified resource the player is getting from other sources. Other sources include everything except for resources from improved tiles, buildings (except due to number of corporation franchises), and imports. |
 | **bool** | GetResourceMonopolyPlayer(**ResourceType** iResource) | Checks if the player has a global monopoly of the specified resource type. Deprecated, use HasGlobalMonopoly. |
 | **string** | GetRewardString(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns a string for the reward to the specified player when completing the specified quest type for the city state. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
+| **string** | GetScaledEventChoiceValue(**EventChoiceType** iEventChoice, **bool** bYieldsOnly) | Generates a tooltip describing the yields from this event choice, after scaling with era. Can be toggled to display only the yields without any additional text. |
 | **int** | GetScalingNationalPopulationRequrired(**BuildingType** iBuilding) | Returns the total national population required to contruct the building, after scaling with the number of cities the player owns. There is typo in the method name. |
 | **int** | GetScienceFromVassalTimes100() |
 | **int** | GetSciencePerTurnFromMinorCivs() | Returns the total amount of science per turn obtained from city states. |
@@ -285,7 +303,7 @@
 | **bool** | IsAtWarAnyMinor() | Excludes Barbarians. |
 | **bool** | IsAtWarWith(**PlayerID** iPlayer) |
 | **bool** | IsBullyAnnex() | Does this player have the trait to annex city states when demanding heavy tribute from them? |
-| **bool** | IsCarnaval() | Does this player a trait which triggers 'We Love The King Day' at all cities at the start of a golden age? Note the spelling 'Carnaval' instead of 'Carnival'.|
+| **bool** | IsCarnaval() | Does this player a trait which triggers 'We Love The King Day' at all cities at the start of a golden age? Note the spelling 'Carnaval' instead of 'Carnival'. |
 | **bool** | IsCityNameValid(**string** sName, _opt_ **bool** bTestDestroyed) | Name is valid if no other city on the map has the exact same name. Set bTestDestroyed to true to include destroyed cities as well. |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) |
 | **bool** | IsConnectedTo(**PlayerID** iPlayer) | Is the player's capital connected to the specified player's capital via road, rail, or sea? |
@@ -293,6 +311,8 @@
 | **bool** | IsConnectionBonus() | Does this player have a bonus to yields in the capital per trade route partner? |
 | **bool** | IsDenounceMessageTooSoon(**PlayerID** iPlayer) | Is it too soon for this player to be denounced by the other player? |
 | **bool** | IsDiplomaticMarriage() | Is this player able to perform diplomatic marriages with city states? |
+| **bool** | IsEventChoiceActive(**EventChoiceType** iEventChoice, _opt_ **bool** bInstantEvents = false) | Is the specified player event choice active? Instant events are events with only one choice. |
+| **bool** | IsEventChoiceValid(**EventChoiceType** iEventChoice, **EventType** iEvent) | Checks if both the specified event choice, and the specified parent event are valid. The specified event must be a parent of the event choice, otherwise will always return false. |
 | **bool** | IsGPWLTKD() | When great persons are born or when great works are created, does this player have a trait which then triggers a 'We Love The King Day'? |
 | **bool** | IsHasDefensivePact(**PlayerID** iOtherPlayer) | Checks if the player has a defensive pact with any player except the player specified in the argument. |
 | **bool** | IsHasDefensivePactWithPlayer(**PlayerID** iOtherPlayer) | Does this player have a defensive pact with the specified player? |
@@ -331,6 +351,8 @@
 | **void** | SetCapitalCity(**City** pCity) | Sets the specified city to be the player's capital. |
 | **void** | SetCurrency(**int** iValue) | Method for JFDLC. |
 | **void** | SetCurrencyName(**string** sValue) | Method for JFDLC. |
+| **void** | SetEventChoiceCooldown(**EventType** iEvent, **int** iValue) | Sets the minimum number of turns before the player can activate the specified event choice. |
+| **void** | SetEventCooldown(**EventType** iEvent, **int** iValue) | Sets the minimum number of turns before the specified event can activate for the player. |
 | **void** | SetGovernment(**int** iValue) | Method for JFDLC. |
 | **void** | SetGovernmentCooldown(**int** iValue) | Method for JFDLC. |
 | **void** | SetGovernmentCooldownRate(**int** iValue) | Method for JFDLC. |

@@ -2,11 +2,13 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **void** | AddMessage(**string** sMessage) |
+| **void** | AddNotificationName(**string** sNotificationName, **string** sMessage, **string** sSummary, **int** iPlotX, **int** iPlotY, **int** iGameDataIndex, **int** iExtraGameData) | Adds a notification to the list. |
 ## C
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **bool** | CanAdoptIdeology(**PolicyBranchType** iIdeologyBranch) | Always true unless disabled via Lua using the GameEvent PlayerCanAdoptTenet. |
 | **bool** | CanAdoptTenet(**PolicyType** iTenetPolicy, _opt_ **bool** bIgnoreCost) | Functionally the same as CanAdoptPolicy. |
+| **bool** | CanMajorMarry(**PlayerID** iMajor) | Can the specified player perform a diplomatic marriage with this player? |
 | **bool** | CanRequestCoopWar(**PlayerID** iAlly, **PlayerID** iTarget) | Can the player request an ally to join a coop war against a target player? |
 | **void** | ChangeContractTurns(**ContractType** iContract) | Method for JFDLC. |
 | **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change to the number of automaton workers at the player level. |
@@ -27,6 +29,7 @@
 | **void** | DisbandContractUnits(**ContractType** iContract) | Method for JFDLC. |
 | **void** | DismissNotification(**int** iIndex, **bool** bUserInvoked) |
 | **void** | DoForceDefPact(**PlayerID** iOtherPlayer) |
+| **void** | DoMarriage(**PlayerID** iMajor) | Performs a diplomatic marriage between the specified civilization and this city state. Game will attempt to subtract the marriage cost from the civilization's treasury. |
 | **void** | DoSwapGreatWorks(**YieldType** iFocusYield) | Triggers the AI routine to decide what Great Work swapping should take place (including placing Great Works up for swap from another player). |
 | **void** | DoSwapGreatWorksHuman(**bool** bSwap) | Triggers the automatic routine for human players to decide Great Work locations. The argument is for whether to place Great Works up for swap from another player. |
 | **void** | DoUpdatePeaceTreatyWillingness() | Recalculates what peace treaties this player is willing to offer and accept. The player must be controlled by the AI. |
@@ -88,6 +91,7 @@
 | **string** | GetLegislatureName() | Method for JFDLC. |
 | **int** | GetMajorCivOpinion(**PlayerID** iOtherPlayer) | What is this player's (controlled by AI) opinion towards the other player? 0 = unforgivable, 1 = enemy, 2 = competition, 3 = neutral, 4 = favorable, 5 = friend, 6 = ally. |
 | **ReligionType** | GetMajorityReligion() | Which religion is the majority in the most number of this player's cities? |
+| **int** | GetMarriageCost(**PlayerID** iMajor) | Returns the gold cost for the specified civilization to perform a diplomatic marriage with this city state. |
 | **int** | GetMaxStockpile() |
 | **int** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | Returns a number between 0 and 4, a higher number means a more aggresive posture. |
 | **int** | GetMinorCivCurrentGoldBonus(**PlayerID** iMajor) | What is the gold per turn the city state is granting to the specified civilization? |
@@ -104,6 +108,10 @@
 | **int** | GetNumInternationalTradeRoutes() | How many international trade routes does this player currently have? |
 | **int** | GetNumNationalWonders() | How many national wonders does this player currently have? |
 | **int** | GetNumPoliciesPurchasedInBranch(**PolicyBranchType** iPolicyBranch) | How many policies of a policy branch type does this player have? |
+| **int** | GetNumPuppetCities() | How many puppeted cities does this player own? |
+| **int** | GetNumTurnsBorderPromise(**PlayerID** iOtherPlayer) | Returns the number of turns left before the other player's promise to stop buying tiles near this player's borders expires. |
+| **int** | GetNumTurnsExpansionPromise(**PlayerID** iOtherPlayer) | Returns the number of turns left before the other player's promise to stop expanding near this player expires. |
+| **int** | GetNumTurnsMilitaryPromise(**PlayerID** iOtherPlayer) | Returns the number of turns left before the other player's promise to move troops from this player's borders expires. |
 | **int** | GetNumUnitsOfType(**UnitType** iUnitType, _opt_ **bool** bIncludeBeingTrained = false) | Calculates the number of units of a certain type for the player. Set bIncludeBeingTrained to include units being trained in cities. |
 | **int** | GetNumUnitPromotions(**PromotionType** iPromotion) | How many of the player's units have the specified promotion? |
 | **int** | GetNumWonders() | How many world wonders does this player currently have? |
@@ -113,6 +121,7 @@
 | **int** | GetPlayerEconomicStrengthComparedToUs(**PlayerID** iPlayer) | What is this player's assessment of the other player's economic strength? 0 = pathetic, 1 = weak, 2 = poor, 3 = average, 4 = strong, 5 = powerful, 6 = immense. |
 | **int** | GetPlayerMilitaryStrengthComparedToUs(**PlayerID** iPlayer) | What is this player's assessment of the other player's military strength? 0 = pathetic, 1 = weak, 2 = poor, 3 = average, 4 = strong, 5 = powerful, 6 = immense. |
 | **int** | GetPlayerMoveTroopsRequestCounter(**PlayerType** iOtherPlayer) | The number of turns remaining before the other player's request to move troops from its borders expires. |
+| **string** | GetPledgeProtectionInvalidReason(**PlayerID** iMajor) | Returns a tooltip describing the reasons the specified civilization cannot pledge to protect this city state. |
 | **int** | GetPolicyConversionModifier(**PolicyType** iPolicyType) | The religious conversion modifier due to the specified Policy. |
 | **int** | GetPolicyGreatDiplomatRateModifier() | What is the bonus to Great Diplomat rates due to policies? |
 | **int** | GetPoliticLeader() | Method for JFDLC. |
@@ -219,15 +228,23 @@
 | **bool** | IsAtWarAnyMajor() |
 | **bool** | IsAtWarAnyMinor() | Excludes Barbarians. |
 | **bool** | IsAtWarWith(**PlayerID** iPlayer) |
+| **bool** | IsBullyAnnex() | Does this player have the trait to annex city states when demanding heavy tribute from them? |
+| **bool** | IsCarnaval() | Does this player a trait which triggers 'We Love The King Day' at all cities at the start of a golden age? Note the spelling 'Carnaval' instead of 'Carnival'.|
 | **bool** | IsCityNameValid(**string** sName, _opt_ **bool** bTestDestroyed) | Name is valid if no other city on the map has the exact same name. Set bTestDestroyed to true to include destroyed cities as well. |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) |
 | **bool** | IsConnectedTo(**PlayerID** iPlayer) | Connected via road or rail. |
 | **bool** | IsDenounceMessageTooSoon(**PlayerID** iPlayer) | Is it too soon for this player to be denounced by the other player? |
+| **bool** | IsDiplomaticMarriage() | Is this player able to perform diplomatic marriages with city states? |
+| **bool** | IsGPWLTKD() | When great persons are born or when great works are created, does this player have a trait which then triggers a 'We Love The King Day'? |
+| **bool** | IsHasDefensivePact(**PlayerID** iOtherPlayer) | Checks if the player has a defensive pact with any player except the player specified in the argument. |
+| **bool** | IsHasDefensivePactWithPlayer(**PlayerID** iOtherPlayer) | Does this player have a defensive pact with the specified player? |
 | **bool** | IsInEra(**EraType** iEraType) |
 | **bool** | IsMajorCiv() | Is this player a major civilization? |
+| **bool** | IsMarried(**PlayerID** iMajor) | Is this city state diplomatically married to the specified civilization? |
 | **bool** | IsNoAlly() | Is this city state currently under an open doors resolution? |
 | **bool** | IsPagan() | Method for JFDLC. |
 | **bool** | IsPlotConnectedToPlot(**Plot** pFromPlot, **Plot** pToPlot) | Connected via road, rail, or sea. |
+| **bool** | IsProphetValid() | Checks if the Great Prophet a valid choice for the Maya's free great person. |
 | **bool** | IsShowImports() | Does the game include some form of imports when considering monopolies for the player? |
 | **bool** | IsTraitAnyBelief() | Does the player's civilization have a trait that allows it to pick beliefs, even if they are already in another religion? |
 | **bool** | IsVassalageAcceptable(**PlayerID** iOtherPlayer) | Does the current player want to become the other player's voluntary vassal? If the current player is human, this will always return false. |
@@ -260,6 +277,7 @@
 | **void** | SetGovernmentCooldown(**int** iValue) | Method for JFDLC. |
 | **void** | SetGovernmentCooldownRate(**int** iValue) | Method for JFDLC. |
 | **void** | SetHasSecularized(**bool** bValue) | Method for JFDLC. |
+| **void** | SetLeaderType(**LeaderType** iLeader) | Changes the leader of this civilization. Note that traits are tied to the leader. |
 | **void** | SetLegislatureName(**string** sValue) | Method for JFDLC. |
 | **void** | SetOriginalCapitalXY(**City** pCity) | Sets the location of the specified city to be the location of the player's original capital. |
 | **void** | SetOverflowResearch(**int** iOverflow) | Sets the overflow research, which is the leftover science after completing a technology. |

@@ -57,6 +57,7 @@
 | **int** | GetBonusHappinessFromLuxuries() | What is the total happiness due to luxuries after applying the population modifier? Includes happiness from global monopolies. |
 | **int** | GetBonusHappinessFromLuxuriesFlat() | What is the total happiness due to luxuries before applying the population modifier? Includes happiness from global monopolies. |
 | **int** | GetBonusHappinessFromLuxuriesFlatForUI() | What is the total happiness due to luxuries before applying the population modifier divided by the number of owned luxuries? Includes happiness from global monopolies. |
+| **UnitClassType** | GetBullyUnit() | What unit class will this city state give to civilizations which bully it for units? |
 | **int** | GetCapitalUnhappinessModCBP() | Returns the unhappiness modifier for capitals. |
 | **int** | GetCoupCooldown() | What is the number of turns before a coup can be staged at this city state again? |
 | **int** | GetImprovementBuilderCost(**BuildType** iBuild) | How many builder charges does the specified build cost? |
@@ -89,6 +90,8 @@
 | **ReligionType** | GetMajorityReligion() | Which religion is the majority in the most number of this player's cities? |
 | **int** | GetMaxStockpile() |
 | **int** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | Returns a number between 0 and 4, a higher number means a more aggresive posture. |
+| **int** | GetMinorCivCurrentGoldBonus(**PlayerID** iMajor) | What is the gold per turn the city state is granting to the specified civilization? |
+| **int** | GetMinorCivCurrentScienceBonus(**PlayerID** iMajor) | What is the science per turn the city state is granting to the specified civilization? |
 | **int** | GetMonopolyGreatPersonRateModifier(**SpecialistType** iSpecialist) | Does the player get a rate modifier for a specific great person due to having monopolies? Related to the database table Resource_MonopolyGreatPersonModifiers. |
 | **int** | GetMonopolyPercent(**ResourceType** iResource) | Returns the number of copies of the resource type owned by the player, divided by the total number of copies on the map. |
 | **bool** | GetNoUnhappinessExpansion() | Checks if the player has no happiness penalties due to having more cities. |
@@ -104,6 +107,7 @@
 | **int** | GetNumUnitsOfType(**UnitType** iUnitType, _opt_ **bool** bIncludeBeingTrained = false) | Calculates the number of units of a certain type for the player. Set bIncludeBeingTrained to include units being trained in cities. |
 | **int** | GetNumUnitPromotions(**PromotionType** iPromotion) | How many of the player's units have the specified promotion? |
 | **int** | GetNumWonders() | How many world wonders does this player currently have? |
+| **PlayerID** | GetPermanentAlly() | Who is the permanent ally of this city state (due to a sphere of influence), if any? |
 | **int** | GetPiety() | Method for JFDLC. |
 | **int** | GetPietyRate() | Method for JFDLC. |
 | **int** | GetPlayerEconomicStrengthComparedToUs(**PlayerID** iPlayer) | What is this player's assessment of the other player's economic strength? 0 = pathetic, 1 = weak, 2 = poor, 3 = average, 4 = strong, 5 = powerful, 6 = immense. |
@@ -162,6 +166,7 @@
 | **int** | GetXQuestBuildingRemaining(**PlayerID** iMajor, **int** iMinorCivQuestType, **BuildingType** iBuilding) | Returns number of buildings remaining that the civilization needs to build for the city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
 | **int** | GetYieldPerTurnFromReligion(**YieldType** iYield) | What is the number of the specified yield per turn due to religion? |
 | **bool** | GrantPolicy(**PolicyType** iPolicy, _opt_ **bool** bFree = false) | Grants the specified policy to the player. Can be toggled to be free, so that the policy cost of the player does not increase. Returns true if successful. |
+| **int** | GetYieldTheftAmount(**PlayerID** iMajor, **YieldType** iYield) | Returns the amount of the specified yield obtained when the specified player bullies this city state. |
 ## H
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -220,6 +225,7 @@
 | **bool** | IsDenounceMessageTooSoon(**PlayerID** iPlayer) | Is it too soon for this player to be denounced by the other player? |
 | **bool** | IsInEra(**EraType** iEraType) |
 | **bool** | IsMajorCiv() | Is this player a major civilization? |
+| **bool** | IsNoAlly() | Is this city state currently under an open doors resolution? |
 | **bool** | IsPagan() | Method for JFDLC. |
 | **bool** | IsPlotConnectedToPlot(**Plot** pFromPlot, **Plot** pToPlot) | Connected via road, rail, or sea. |
 | **bool** | IsShowImports() | Does the game include some form of imports when considering monopolies for the player? |
@@ -235,6 +241,10 @@
 | --- | --- | --- |
 | **bool** | PlayerHasAnyContract() | Method for JFDLC. |
 | **bool** | PlayerHasContract(**ContractType** iContract) | Method for JFDLC. |
+## Q
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **int** | QuestSpyActionsRemaining(**PlayerID** iMajor, **int** iMinorCivQuestType, **PlayerID** iTarget) | Returns the number of spy actions on the target remaining for the civilization for the city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
 ## R
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -242,6 +252,7 @@
 ## S
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **void** | SetBullyUnit(**UnitClassType** iUnitClass) | Sets the unit class granted to civilizations when the civilization bullies the city state for units. |
 | **void** | SetCapitalCity(**City** pCity) | Sets the specified city to be the player's capital. |
 | **void** | SetCurrency(**int** iValue) | Method for JFDLC. |
 | **void** | SetCurrencyName(**string** sValue) | Method for JFDLC. |

@@ -28,6 +28,7 @@
 | --- | --- | --- |
 | **void** | DisbandContractUnits(**ContractType** iContract) | Method for JFDLC. |
 | **void** | DismissNotification(**int** iIndex, **bool** bUserInvoked) |
+| **void** | DoAdvancedAction(**City** pCity, **int** iSpyIndex, **int** iAdvancedAction, **int** iRank, **BuildingType** iBuilding, **UnitType** iUnit, **SpecialistType** iSpecialist) | The specified spy performs an advanced action of the specified type, with the effectiveness of the specified rank. The advanced action will target the specified building type, unit type, or great person, if valid. For advanced action, 0 = none, 1 = unit, 2 = great person, 3 = building, 4 = world wonder, 5 = gold theft, 6 = science theft, 7 = unrest, 8 = rebellion, 9 = failure. |
 | **void** | DoForceDefPact(**PlayerID** iOtherPlayer) |
 | **void** | DoMarriage(**PlayerID** iMajor) | Performs a diplomatic marriage between the specified civilization and this city state. Game will attempt to subtract the marriage cost from the civilization's treasury. |
 | **void** | DoSwapGreatWorks(**YieldType** iFocusYield) | Triggers the AI routine to decide what Great Work swapping should take place (including placing Great Works up for swap from another player). |
@@ -66,6 +67,7 @@
 | **int** | GetImprovementBuilderCost(**BuildType** iBuild) | How many builder charges does the specified build cost? |
 | **int** | GetDominationResistance(**PlayerID** iOtherPlayer) | What is this player's combat bonus towards the other player due that player's warmongering? |
 | **int** | GetExplorePercent(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns the percent of plots required to be explored by the specified civilization for a city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
+| **int** | GetExtraYieldWorldWonder(**BuildingType** iBuilding, **YieldType** iYield) | Checks if the specified building is a world wonder, then checks if the player has a bonus to world wonder yields for the specified yield type, then returns the bonus amount. Returns -1 if the instance is invalid. |
 | **int** | GetFractionOriginalCapitalsUnderControl(_opt_ **int** iCapitalCount = 0) | Divides the argument for the number of original capitals with the total number of civilizations, times 100. |
 | **int** | GetGAPFromCities() | Returns the golden age points per turn from cities. |
 | **int** | GetGAPFromReligion() | Returns the golden age points per turn due to religion. |
@@ -130,6 +132,7 @@
 | **table** | GetPotentialInternationalTradeRouteDestinationsFrom(**Unit** pUnit, **City** pCity) |
 | **int** | GetProsperityScore() | Method for JFDLC. |
 | **int** | GetPuppetUnhappinessMod() | Returns the player's modifier to puppet unhappiness. |
+| **void** | GetRandomIntrigue(**City** pCity, **int** iSpy) | Triggers the game to check if a spy should uncover any intrigue, then passes it to the player. |
 | **int** | GetReformCooldown() | Method for JFDLC. |
 | **int** | GetReformCooldownRate() | Method for JFDLC. |
 | **int** | GetResourcesMisc(**ResourceType** iResource) | Returns the number of copies of the specified resource the player is getting from other sources. Other sources include everything except for resources from improved tiles, buildings (except due to number of corporation franchises), and imports. |
@@ -151,6 +154,7 @@
 | **int** | GetTechsToFreePolicy() | How many more technologies does the player need to research before getting a free policy due to a civilization trait which grants free policies per number of technology. |
 | **int** | GetTechSupplyReduction() | Returns the loss in supply due to the number of technologies researched by the player. |
 | **int** | GetTourismPenalty() | Returns the penalty to tourism due to the number of non-puppet cities owned. |
+| **int** | GetTraitConquestOfTheWorldCityAttackMod(**Plot** pPlot) | Returns the attack mod due to the 'Conquest of the World' trait. Deprecated. |
 | **int** | GetTreatyWillingToOffer(**PlayerID** iOtherPlayer) | How much is the current player (controlled by AI) willing to give up in a peace treaty? |
 | **int** | GetTurnsSinceConversion() | Method for JFDLC. |
 | **int** | GetUnhappinessFromCitizenNeeds() | Returns the sum of unhappiness due to needs from all of the player's cities. |

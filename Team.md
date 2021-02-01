@@ -8,7 +8,7 @@
 ## D
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** | DoBecomeVassal(**TeamID* iTeam, _opt_ **bool** bVoluntary = false) | This team becomes the specified team's vassal, given that it is valid. |
+| **void** | DoBecomeVassal(**TeamID** iTeam, _opt_ **bool** bVoluntary = false) | This team becomes the specified team's vassal, given that it is valid. |
 | **void** | DoEndVassal(**TeamID** iTeam, **bool** bPeaceful, **bool** bSuppressNotification) | This team stops being the specified team's vassal, no matter if this is valid or not. |
 ## G
 | Return | Method (arguments) | Description |

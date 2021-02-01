@@ -1,6 +1,6 @@
 The VassalTreatmentType pseudo-type is actually a regular integer. Pseudo-types do not exist in Lua, they only serve a documentation purpose on the wiki.
 
-| Value | VassalTreatmentType |
+| Value | Type |
 | --- | --- |
 | 0 | VASSAL_TREATMENT_CONTENT |
 | 1 | VASSAL_TREATMENT_DISAGREE |

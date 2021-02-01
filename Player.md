@@ -24,6 +24,16 @@
 | **void** | ChangeReformCooldown(**int** iValue) | Method for JFDLC. |
 | **void** | ChangeReformCooldownRate(**int** iValue) | Method for JFDLC. |
 | **void** | ChangeSovereignty(**int** iValue) | Method for JFDLC. |
+| **int** | CountAllFeature(**FeatureType** iFeature) | Counts the number of plots with the specified feature within the player's territory. |
+| **int** | CountAllImprovement(**ImprovementType** iImprovement, **bool** bOnlyCreated) | Counts the number of plots with the specified improvement within the player's territory. Can be toggled to count only the improvements created by this player. |
+| **int** | CountAllPlotType(**PlotType** iPlot) | Counts the number of plots with the specified type within the player's territory. |
+| **int** | CountAllResource(**ResourceType** iResource) | Counts the number of plots with the specified resource within the player's territory. |
+| **int** | CountAllTerrain(**TerrainType** iTerrain) | Counts the number of plots with the specified terrain within the player's territory. |
+| **int** | CountAllWorkedFeature(**FeatureType** iFeature) | Counts the number of worked plots with the specified feature within the player's territory. |
+| **int** | CountAllWorkedImprovement(**ImprovementType** iImprovement) | Counts the number of plots with the specified improvement within the player's territory. |
+| **int** | CountAllWorkedPlotType(**PlotType** iPlot) | Counts the number of worked plots with the specified type within the player's territory. |
+| **int** | CountAllWorkedResource(**ResourceType** iResource) | Counts the number of worked plots with the specified resource within the player's territory. |
+| **int** | CountAllWorkedTerrain(**TerrainType** iTerrain) | Counts the number of worked plots with the specified terrain within the player's territory. |
 ## D
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -163,6 +173,8 @@
 | **int** | GetScienceRateFromLeagueAid() |
 | **int** | GetScienceRateFromMinorAllies() |
 | **int** | GetScienceyGreatPersonRateModifier() | What is the bonus to Great Scientist, Engineer, and Merchant rates (due to active league proposal)? |
+| **int** | GetScoreFromMilitarySize() | Returns this player's score from its military size. The more cities the player has, the larger the required military size to achieve the same score. |
+| **int** | GetScoreFromMinorAllies() | Returns this player's score from city state alliances (not friendships). |
 | **int** | GetScoreFromVassals() |
 | **int** | GetSovereignty() | Method for JFDLC. |
 | **int** | GetSpecificBuildingType(**string** sBuildingClass) | Given a building class, get the player's specific building of that class. |
@@ -198,12 +210,15 @@
 | **int** | GetVassalDemandScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to demands made by the master. |
 | **int** | GetVassalFailedProtectScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to failure of protection by the master. |
 | **int** | GetVassalGoldMaintenance() |
+| **string** | GetVassalIndependenceTooltipAsMaster(**PlayerID** iVassal) | Returns a tooltip describing whether the specified player can declare independence from this player. |
+| **string** | GetVassalIndependenceTooltipAsVassal() | Returns a tooltip describing whether the player can declare independence from its master. |
 | **int** | GetVassalProtectScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to protection by the master. |
 | **int** | GetVassalScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to being a vassal (before other modifiers). Depends on whether it is voluntary or not. |
 | **int** | GetVassalTaxContribution(**PlayerID** iVassal) | How much gold per turn is the specified player paying as vassal tax, divided by the number of players in the player's team? |
 | **int** | GetVassalTaxScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to taxes set by the master. |
 | **int** | GetVassalTreatedScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to its treatment as a vassal. Combination of demands made, taxes, protection by master, trade routes, and religion. |
 | **[VassalTreatmentType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/VassalTreatmentType/)** | GetVassalTreatmentLevel(**PlayerID** iMaster) | Returns how this player thinks the specified player has treated it as its master. |
+| **string** | GetVassalTreatmentToolTip(**PlayerID** iMaster) | Returns a tooltip describing how the player thinks the specified player has treated it as its master. |
 | **int** | GetWarDamageLevel(**PlayerID** iPlayer) | How much damage has this player taken in a war against a specific player? 0 = none, 1 = minor, 2 = major, 3 = serious, 4 = crippled. |
 | **int** | GetWarScore(**PlayerID** iPlayer) | What is the player's war score on the specified player?
 | **int** | GetWarWeariness() | Returns the player's current war weariness, which is a value between 0 to 75. |
@@ -212,7 +227,8 @@
 | **int** | GetWorkPlotDistance() | Returns the plot working range player's cities. |
 | **int** | GetWoundedUnitDamageMod() | Returns the player's modifier to the combat penalty due to being wounded. |
 | **int** | GetXQuestBuildingRemaining(**PlayerID** iMajor, **int** iMinorCivQuestType, **BuildingType** iBuilding) | Returns number of buildings remaining that the civilization needs to build for the city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
-| **int** | GetYieldPerTurnFromReligion(**YieldType** iYield) | What is the number of the specified yield per turn due to religion? |
+| **int** | GetYieldPerTurnFromMinors(**YieldType** iYield) | Returns the amount of the specified yields per turn the player gets due to city state friendships and alliances. |
+| **int** | GetYieldPerTurnFromReligion(**YieldType** iYield) | What is the amount of the specified yield per turn due to religion? |
 | **int** | GetYieldPerTurnFromVassals(**YieldType** iYield) | Returns the amount of the specified yields per turn the player gets due to vassals. |
 | **bool** | GrantPolicy(**PolicyType** iPolicy, _opt_ **bool** bFree = false) | Grants the specified policy to the player. Can be toggled to be free, so that the policy cost of the player does not increase. Returns true if successful. |
 | **int** | GetYieldTheftAmount(**PlayerID** iMajor, **YieldType** iYield) | Returns the amount of the specified yield obtained when the specified player bullies this city state. |
@@ -335,6 +351,7 @@
 | **void** | SetSovereignty(**int** iValue) | Method for JFDLC. |
 | **void** | SetTurnsSinceConversion(**int** iValue) | Method for JFDLC. |
 | **void** | SetWarWeariness(**int** iValue) | Sets the war weariness for the player. Should be a number between 0 and 75. |
+| **void** | SetYieldPerTurnFromMinors(**YieldType** iYield, **int** iValue) | Sets the amount of the specified yields per turn the player gets due to city state friendships and alliances. |
 | **void** | StartContract(**ContractType** iContract) | Method for JFDLC. |
 | **bool** | SwapPolicy(**PolicyType** iOldPolicy, **PolicyType** iNewPolicy) | Swaps a player's specified policy for another. Carries over the free policy status. Returns true if successful. |
 ## U

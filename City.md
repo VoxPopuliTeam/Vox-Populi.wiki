@@ -37,7 +37,7 @@
 | **void** | DoCancelCityEventChoice(**CityEventChoiceType** iChoice) | Stops the specified event choice at the city. |
 | **void** | DoCityEventChoice(**CityEventChoiceType** iChoice) | Activates the specified event choice at the city. Does not require the city event to already be active. |
 | **void** | DoCityStartEvent(**CityEventType** iEvent) | Activates the specified event at the city. |
-| **void** | DoFranchiseAtCity(**City* pCity) | Builds the caller city's owner's corporate franchise at the argument city. |
+| **void** | DoFranchiseAtCity(**City** pCity) | Builds the caller city's owner's corporate franchise at the argument city. |
 ## F
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -48,7 +48,7 @@
 | **int** | GetActiveSpyYieldMod(**YieldType** iYield) | What is the yield modifier in the city due to the player having active spies? |
 | **int** | GetAdditionalFood() | Returns the food cost reduction per citizen set by Lua. See SetAdditionalFood. |
 | **int** | GetAutomatons() | The number of automaton workers in a city. |
-| **int** | GetBaseYieldRateFromCSAlliance(**YieldType** iYieldType** | Yields from having city state friends and allies. |
+| **int** | GetBaseYieldRateFromCSAlliance(**YieldType** iYieldType) | Yields from having city state friends and allies. |
 | **int** | GetBaseYieldRateFromGreatWorks(**YieldType** iYieldType) |
 | **int** | GetBaseYieldRateFromLeague(**YieldType** iYieldType) |
 | **int** | GetBaseYieldRateFromProcess(**YieldType** iYieldType) |

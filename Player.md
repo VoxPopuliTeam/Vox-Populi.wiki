@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | **bool** | CanAdoptIdeology(**PolicyBranchType** iIdeologyBranch) | Always true unless disabled via Lua using the GameEvent PlayerCanAdoptTenet. |
 | **bool** | CanAdoptTenet(**PolicyType** iTenetPolicy, _opt_ **bool** bIgnoreCost) | Functionally the same as CanAdoptPolicy. |
+| **bool** | CanCreateFranchiseInCity(**City** pOrigin, **City** pDestination) | Can this player create a franchise at the destination city due to a trade route? |
 | **bool** | CanMajorMarry(**PlayerID** iMajor) | Can the specified player perform a diplomatic marriage with this player? |
 | **bool** | CanRequestCoopWar(**PlayerID** iAlly, **PlayerID** iTarget) | Can the player request an ally to join a coop war against a target player? |
 | **void** | ChangeContractTurns(**ContractType** iContract) | Method for JFDLC. |
@@ -65,8 +66,12 @@
 | **int** | GetCachedValueOfPeaceWithHuman() | What is this AI controlled player willing to give or receive for peace with the active human player? |
 | **int** | GetCapitalUnhappinessModCBP() | Returns the unhappiness modifier for capitals. |
 | **string** | GetCityPotentialInfo(**City** pCity, **bool** bNoBasic) | Returns a string describing the specified city's potential for espionage. The boolean argument toggles whether to provide only a basic description. |
+| **CorporationType** | GetCorporation() | Returns the corporation founded by this player. |
+| **int** | GetCorporationFoundedTurn() | Returns the turn when the player's current corporation was founded. |
 | **int** | GetCoupCooldown() | What is the number of turns before a coup can be staged at this city state again? |
+| **string** | GetCurrentOfficeBenefit() | Returns a string describing the current benefits to cities with the player's corporation's office. |
 | **int** | GetDominationResistance(**PlayerID** iOtherPlayer) | What is this player's combat bonus towards the other player due that player's warmongering? |
+| **int** | GetExpensePerTurnFromVassalTaxes() | What is the amount this player is paying per turn to its master? |
 | **int** | GetExplorePercent(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns the percent of plots required to be explored by the specified civilization for a city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
 | **int** | GetExtraYieldWorldWonder(**BuildingType** iBuilding, **YieldType** iYield) | Checks if the specified building is a world wonder, then checks if the player has a bonus to world wonder yields for the specified yield type, then returns the bonus amount. Returns -1 if the instance is invalid. |
 | **int** | GetFractionOriginalCapitalsUnderControl(_opt_ **int** iCapitalCount = 0) | Divides the argument for the number of original capitals with the total number of civilizations, times 100. |
@@ -89,6 +94,11 @@
 | **int** | GetImprovementBuilderCost(**BuildType** iBuild) | How many builder charges does the specified build cost? |
 | **int** | GetInfluenceTradeRouteGoldBonus(**PlayerID** iPlayer) | Returns the bonus to trade routes to the specified player due to the cultural influence the player has over the other player. |
 | **int** | GetInternalTradeRouteGoldBonus() | Returns the total bonus gold due to domestic trade routes. Bonus from policy. |
+| **int** | GetInternationalTradeRouteCorporationModifier(**City** pOrigin, **City** pDestination, **bool** bOrigin) | Returns the modifier to the gold yields in the origin city due to a trade route between the two specified cities from a corporations owned by the origin player. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
+| **int** | GetInternationalTradeRouteCorporationModifierScience(**City** pOrigin, **City** pDestination, **bool** bOrigin) | Returns the modifier to the science yields in the origin city due to a trade route between the two specified cities from a corporations owned by the origin player. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
+| **int** | GetInternationalTradeRouteCulture(**City** pOrigin, **City** pDestination, **DomainType** iDomain, **bool** bOrigin) | Returns the culture yields from a this player's trade route between the two specified cities. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
+| **int** | GetInternationalTradeRouteFood(**City** pOrigin, **City** pDestination, **DomainType** iDomain, **bool** bOrigin) | Returns the food yields from this player's trade route between the two specified cities. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
+| **int** | GetInternationalTradeRouteProduction(**City** pOrigin, **City** pDestination, **DomainType** iDomain, **bool** bOrigin) | Returns the production yields from this player's trade route between the two specified cities. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
 | **int** | GetJerk() | Returns the City State 'forced peace' duration if you attack a City State without provocation |
 | **int** | GetJONSCulturePerTurnFromVassals() |
 | **int** | GetLeagueCultureCityModifier() |
@@ -96,18 +106,24 @@
 | **int** | GetMajorCivOpinion(**PlayerID** iOtherPlayer) | What is this player's (controlled by AI) opinion towards the other player? 0 = unforgivable, 1 = enemy, 2 = competition, 3 = neutral, 4 = favorable, 5 = friend, 6 = ally. |
 | **ReligionType** | GetMajorityReligion() | Which religion is the majority in the most number of this player's cities? |
 | **int** | GetMarriageCost(**PlayerID** iMajor) | Returns the gold cost for the specified civilization to perform a diplomatic marriage with this city state. |
+| **int** | GetMaxFranchises() | Returns the maximum number of franchises which the corporation founded by the player can have. |
 | **int** | GetMaxStockpile() |
 | **int** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | Returns a number between 0 and 4, a higher number means a more aggresive posture. |
 | **int** | GetMinorCivCurrentGoldBonus(**PlayerID** iMajor) | What is the gold per turn the city state is granting to the specified civilization? |
 | **int** | GetMinorCivCurrentScienceBonus(**PlayerID** iMajor) | What is the science per turn the city state is granting to the specified civilization? |
+| **int** | GetMinorCivGoldBonus(**City** pOrigin, **City** pDestination, **DomainType** iDomain, **bool** bOrigin) | Returns the additional gold yields due to city state influence from this player's trade route between the two specified cities. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
 | **int** | GetMonopolyGreatPersonRateModifier(**SpecialistType** iSpecialist) | Does the player get a rate modifier for a specific great person due to having monopolies? Related to the database table Resource_MonopolyGreatPersonModifiers. |
 | **int** | GetMonopolyPercent(**ResourceType** iResource) | Returns the number of copies of the resource type owned by the player, divided by the total number of copies on the map. |
+| **int** | GetMyShareOfVassalTaxes() | Returns the gold per turn from vassal taxes, divided by the number of players in the player's team. |
 | **bool** | GetNoUnhappinessExpansion() | Checks if the player has no happiness penalties due to having more cities. |
 | **int** | GetNumActivePlayerContracts() | Method for JFDLC. |
+| **int** | GetNumberofGlobalFranchises() | How many franchises does the corporation founded by this player have? |
+| **int** | GetNumberofOffices() | How many offices does the corporation founded by this player have? |
 | **int** | GetNumCitiesWithStateReligion(**ReligionType** iReligion) | Method for JFDLC. How many of the player's cities currently follow the state religion? If a religion is specified in the argument, instead returns the number of cities currently following the specified religion. |
 | **int** | GetNumCitiesWithoutStateReligion(**ReligionType** iReligion) | Method for JFDLC. Returns the number of the player's cities not following the state religion. If a religion is specified in the argument, instead returns the number of the player's cities not following the specified religion. |
 | **int** | GetNumDenouncements() | How many players has the current player denounced? |
 | **int** | GetNumDenouncementsofPlayer() | How many of the other players have denounced the current player? |
+| **string** | GetNumFranchisesTooltip() | Returns a tooltip describing the number of franchises the player's corporation has. |
 | **int** | GetNumInternalTradeRoutes() | How many domestic trade routes does this player currently have? |
 | **int** | GetNumInternationalTradeRoutes() | How many international trade routes does this player currently have? |
 | **int** | GetNumNationalWonders() | How many national wonders does this player currently have? |
@@ -162,7 +178,8 @@
 | **int** | GetTourismPenalty() | Returns the penalty to tourism due to the number of non-puppet cities owned. |
 | **int** | GetTradeConnectionDistance(**City** pOrigin, **City** pDestination, **DomainType** iDomain) | Returns the distance of the trade route owned by this player between the two specified cities. |
 | **int** | GetTradeConnectionDistanceValueModifierTimes100(**City** pOrigin, **City** pDestination, **DomainType** iDomain) | Returns the modifier to the trade yields of the trade route owned by this player between the two specified cities, due to the distance. |
-| **int** | GetTradeConnectionOpenBordersModifierTimes100(**City** pOrigin, **City** pDestination, **bool** bOrigin
+| **int** | GetTradeConnectionOpenBordersModifierTimes100(**City** pOrigin, **City** pDestination, **bool** bOrigin) | Returns the modifier to the trade yields of a trade route between the two specified cities due to open borders. If bOrigin is true, returns the modifier for the owner of the origin city, and if false, returns it for the owner of the destination city. |
+| **string** | GetTradeRouteBenefitHelper() | Returns a string describing the benefits to the player's trade routes due to having the player's corporation. |
 | **int** | GetTradeRouteTurns(**City** pOrigin, **City** pDestination, **DomainType** iDomain) | Returns the number of turns left of the trade route owned by this player between the two specified cities. |
 | **int** | GetTraitConquestOfTheWorldCityAttackMod(**Plot** pPlot) | Returns the attack mod due to the 'Conquest of the World' trait. Deprecated. |
 | **int** | GetTreatyWillingToOffer(**PlayerID** iOtherPlayer) | How much is the current player (controlled by AI) willing to give up in a peace treaty? |
@@ -178,7 +195,15 @@
 | **int** | GetUnhappinessFromCityScience() | Returns the sum of unhappiness due to science needs from all of the player's cities. |
 | **int** | GetUnhappinessFromCityStarving() | Returns the sum of unhappiness due starvation from all of the player's cities. |
 | **int** | GetUnhappinessFromWarWeariness() | What is the total unhappiness due to war weariness? |
+| **int** | GetVassalDemandScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to demands made by the master. |
+| **int** | GetVassalFailedProtectScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to failure of protection by the master. |
 | **int** | GetVassalGoldMaintenance() |
+| **int** | GetVassalProtectScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to protection by the master. |
+| **int** | GetVassalScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to being a vassal (before other modifiers). Depends on whether it is voluntary or not. |
+| **int** | GetVassalTaxContribution(**PlayerID** iVassal) | How much gold per turn is the specified player paying as vassal tax, divided by the number of players in the player's team? |
+| **int** | GetVassalTaxScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to taxes set by the master. |
+| **int** | GetVassalTreatedScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to its treatment as a vassal. Combination of demands made, taxes, protection by master, trade routes, and religion. |
+| **[VassalTreatmentType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/VassalTreatmentType/)** | GetVassalTreatmentLevel(**PlayerID** iMaster) | Returns how this player thinks the specified player has treated it as its master. |
 | **int** | GetWarDamageLevel(**PlayerID** iPlayer) | How much damage has this player taken in a war against a specific player? 0 = none, 1 = minor, 2 = major, 3 = serious, 4 = crippled. |
 | **int** | GetWarScore(**PlayerID** iPlayer) | What is the player's war score on the specified player?
 | **int** | GetWarWeariness() | Returns the player's current war weariness, which is a value between 0 to 75. |
@@ -188,6 +213,7 @@
 | **int** | GetWoundedUnitDamageMod() | Returns the player's modifier to the combat penalty due to being wounded. |
 | **int** | GetXQuestBuildingRemaining(**PlayerID** iMajor, **int** iMinorCivQuestType, **BuildingType** iBuilding) | Returns number of buildings remaining that the civilization needs to build for the city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
 | **int** | GetYieldPerTurnFromReligion(**YieldType** iYield) | What is the number of the specified yield per turn due to religion? |
+| **int** | GetYieldPerTurnFromVassals(**YieldType** iYield) | Returns the amount of the specified yields per turn the player gets due to vassals. |
 | **bool** | GrantPolicy(**PolicyType** iPolicy, _opt_ **bool** bFree = false) | Grants the specified policy to the player. Can be toggled to be free, so that the policy cost of the player does not increase. Returns true if successful. |
 | **int** | GetYieldTheftAmount(**PlayerID** iMajor, **YieldType** iYield) | Returns the amount of the specified yield obtained when the specified player bullies this city state. |
 ## H
@@ -246,7 +272,9 @@
 | **bool** | IsCarnaval() | Does this player a trait which triggers 'We Love The King Day' at all cities at the start of a golden age? Note the spelling 'Carnaval' instead of 'Carnival'.|
 | **bool** | IsCityNameValid(**string** sName, _opt_ **bool** bTestDestroyed) | Name is valid if no other city on the map has the exact same name. Set bTestDestroyed to true to include destroyed cities as well. |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) |
-| **bool** | IsConnectedTo(**PlayerID** iPlayer) | Connected via road or rail. |
+| **bool** | IsConnectedTo(**PlayerID** iPlayer) | Is the player's capital connected to the specified player's capital via road, rail, or sea? |
+| **bool** | IsConnectedToPlayer(**PlayerID** iPlayer) | Is the player connected to the specified player via trade routes? |
+| **bool** | IsConnectionBonus() | Does this player have a bonus to yields in the capital per trade route partner? |
 | **bool** | IsDenounceMessageTooSoon(**PlayerID** iPlayer) | Is it too soon for this player to be denounced by the other player? |
 | **bool** | IsDiplomaticMarriage() | Is this player able to perform diplomatic marriages with city states? |
 | **bool** | IsGPWLTKD() | When great persons are born or when great works are created, does this player have a trait which then triggers a 'We Love The King Day'? |

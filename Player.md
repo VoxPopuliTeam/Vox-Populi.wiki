@@ -62,9 +62,10 @@
 | **int** | GetBonusHappinessFromLuxuriesFlat() | What is the total happiness due to luxuries before applying the population modifier? Includes happiness from global monopolies. |
 | **int** | GetBonusHappinessFromLuxuriesFlatForUI() | What is the total happiness due to luxuries before applying the population modifier divided by the number of owned luxuries? Includes happiness from global monopolies. |
 | **UnitClassType** | GetBullyUnit() | What unit class will this city state give to civilizations which bully it for units? |
+| **int** | GetCachedValueOfPeaceWithHuman() | What is this AI controlled player willing to give or receive for peace with the active human player? |
 | **int** | GetCapitalUnhappinessModCBP() | Returns the unhappiness modifier for capitals. |
+| **string** | GetCityPotentialInfo(**City** pCity, **bool** bNoBasic) | Returns a string describing the specified city's potential for espionage. The boolean argument toggles whether to provide only a basic description. |
 | **int** | GetCoupCooldown() | What is the number of turns before a coup can be staged at this city state again? |
-| **int** | GetImprovementBuilderCost(**BuildType** iBuild) | How many builder charges does the specified build cost? |
 | **int** | GetDominationResistance(**PlayerID** iOtherPlayer) | What is this player's combat bonus towards the other player due that player's warmongering? |
 | **int** | GetExplorePercent(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns the percent of plots required to be explored by the specified civilization for a city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
 | **int** | GetExtraYieldWorldWonder(**BuildingType** iBuilding, **YieldType** iYield) | Checks if the specified building is a world wonder, then checks if the player has a bonus to world wonder yields for the specified yield type, then returns the bonus amount. Returns -1 if the instance is invalid. |
@@ -85,6 +86,7 @@
 | **int** | GetHappinessFromCitizenNeeds() | Returns the sum of local happiness from each of the player's cities. |
 | **int** | GetHappinessFromResourceMonopolies() | Returns the total happiness from all global monoplies of the player. |
 | **int** | GetHappinessFromVassals() |
+| **int** | GetImprovementBuilderCost(**BuildType** iBuild) | How many builder charges does the specified build cost? |
 | **int** | GetInfluenceTradeRouteGoldBonus(**PlayerID** iPlayer) | Returns the bonus to trade routes to the specified player due to the cultural influence the player has over the other player. |
 | **int** | GetInternalTradeRouteGoldBonus() | Returns the total bonus gold due to domestic trade routes. Bonus from policy. |
 | **int** | GetJerk() | Returns the City State 'forced peace' duration if you attack a City State without provocation |
@@ -129,7 +131,8 @@
 | **int** | GetPoliticLeader() | Method for JFDLC. |
 | **string** | GetPoliticLeaderKey() | Method for JFDLC. |
 | **int** | GetPoliticPercent(**int** iFaction) | Method for JFDLC. |
-| **table** | GetPotentialInternationalTradeRouteDestinationsFrom(**Unit** pUnit, **City** pCity) |
+| **table** | GetPotentialInternationalTradeRouteDestinationsFrom(**Unit** pUnit, **City** pCity) | Returns a table with all potential international trade route destinations the player can make from the specified city, with the specified unit being the trade unit. |
+| **table** | GetPotentialInternationalTradeRouteDestinationsHelper(**Player** pPlayer, **Unit** pUnit, **Plot** pPlot) | Returns a table with all potential trade route destinations the specified player can make from the specified plot, with the specified unit being the trade unit. |
 | **int** | GetProsperityScore() | Method for JFDLC. |
 | **int** | GetPuppetUnhappinessMod() | Returns the player's modifier to puppet unhappiness. |
 | **void** | GetRandomIntrigue(**City** pCity, **int** iSpy) | Triggers the game to check if a spy should uncover any intrigue, then passes it to the player. |
@@ -148,12 +151,19 @@
 | **int** | GetSovereignty() | Method for JFDLC. |
 | **int** | GetSpecificBuildingType(**string** sBuildingClass) | Given a building class, get the player's specific building of that class. |
 | **int** | GetSpecificUnitType(**string** sUnitClass) | Given a unit class, get the player's specific unit of that class. |
+| **string** | GetSpyChanceAtCity(**City** pCity, **int** iSpyIndex, **bool** bNoBasic) | Returns a string describing the specified spy at the specified city chance of succeeding. The boolean argument toggles whether to give only a basic description. |
 | **int** | GetStateReligion() | Method for JFDLC. What is this player's current state religion? |
 | **string** | GetTargetCityString(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns the string for the city name of the specified quest's target. 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
 | **int** | GetTechDeviation() | Returns the modifier to happiness needs due to the number of technologies researched. |
 | **int** | GetTechsToFreePolicy() | How many more technologies does the player need to research before getting a free policy due to a civilization trait which grants free policies per number of technology. |
 | **int** | GetTechSupplyReduction() | Returns the loss in supply due to the number of technologies researched by the player. |
+| **int** | GetTotalValueToMe(**Deal** pDeal) | What is the value of the specified deal to this AI controlled player? |
+| **int** | GetTotalValueToMeNormal(**Deal** pDeal) | What is the value of the specified deal to this AI controlled player? If trade between this player and the current active player is sanctioned, returns -99999. |
 | **int** | GetTourismPenalty() | Returns the penalty to tourism due to the number of non-puppet cities owned. |
+| **int** | GetTradeConnectionDistance(**City** pOrigin, **City** pDestination, **DomainType** iDomain) | Returns the distance of the trade route owned by this player between the two specified cities. |
+| **int** | GetTradeConnectionDistanceValueModifierTimes100(**City** pOrigin, **City** pDestination, **DomainType** iDomain) | Returns the modifier to the trade yields of the trade route owned by this player between the two specified cities, due to the distance. |
+| **int** | GetTradeConnectionOpenBordersModifierTimes100(**City** pOrigin, **City** pDestination, **bool** bOrigin
+| **int** | GetTradeRouteTurns(**City** pOrigin, **City** pDestination, **DomainType** iDomain) | Returns the number of turns left of the trade route owned by this player between the two specified cities. |
 | **int** | GetTraitConquestOfTheWorldCityAttackMod(**Plot** pPlot) | Returns the attack mod due to the 'Conquest of the World' trait. Deprecated. |
 | **int** | GetTreatyWillingToOffer(**PlayerID** iOtherPlayer) | How much is the current player (controlled by AI) willing to give up in a peace treaty? |
 | **int** | GetTurnsSinceConversion() | Method for JFDLC. |
@@ -303,3 +313,7 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **bool** | UnitIsActiveContractUnit(**UnitType** iUnitType) | Method for JFDLC. |
+## V
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **bool** | ValidHeistLocation(**int** iSpyIndex, **City** pCity) | Is the specified city a valid location for the specified spy to move into as a thief? |

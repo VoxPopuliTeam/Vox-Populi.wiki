@@ -85,6 +85,7 @@
 | **int** | GetPovertyHappinessChangeBuildingGlobal(**BuildingType** iBuilding) | Returns the global happiness change due to gold needs for the building. |
 | **int** | GetPromiseDuration() | Returns the diplomatic promise duration. Based on the define EXPANSION_PROMISE_TURNS_EFFECTIVE and the game speed. |
 | **int** | GetSteamStat(**int** iSteamStat) | Returns stats related to Steam achievements. |
+| **string** | GetTimeStringForYear(**int** iTurn) | Returns a string of the current in-game date for specified turn. |
 | **table** | GetTradeRoute(**int** iRouteIndex) | Returns a table of values related to the specified trade route index. Columns are: TradeConnectionType, Domain, FromCivilizationType, FromID, FromCityName, FromCity, ToCivilizationType, ToID, ToCityName, ToCity, FromGPT, ToGPT, ToFood, ToProduction, FromScience, ToScience, ToReligion, ToPressure, FromReligion, FromPressure, FromTourism, ToTourism, TurnsLeft, UnitID, IsRecalled, CircuitsCompleted, CircuitsToComplete, MovingForward. |
 | **void** | GetUnculturedHappinessChangeBuilding(**BuildingType** iBuilding) | Returns the local happiness change due to culture needs for the building. |
 | **void** | GetUnculturedHappinessChangeBuildingGlobal(**BuildingType** iBuilding) | Returns the global happiness change due to culture needs for the building. |
@@ -120,4 +121,3 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **void** | WriteCSV(**string** sFilename, **string** sLine) | Writes a new line in the specified CSV log file. |
-| **string** | GetTimeStringForYear(**int** iTurn) | Returns a string of the current in-game date for specified turn. |

@@ -74,7 +74,7 @@
 ## D
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
-| Hook | | DeclareWar(**PlayerID** iOriginatingPlayer, **TeamID* iTeam, **bool** bAggressor) | War has been declared. iTeam is the team the originating player is declaring war on. |
+| Hook | | DeclareWar(**PlayerID** iOriginatingPlayer, **TeamID** iTeam, **bool** bAggressor) | War has been declared. iTeam is the team the originating player is declaring war on. |
 ## E
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |

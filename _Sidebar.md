@@ -3,6 +3,7 @@
 ## [Lua API](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Lua-API)
 ### [Instance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Instance)
 - [City](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/City)
+- [Deal](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Deal)
 - [League](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/League)
 - [Player](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Player)
 - [Plot](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Plot)

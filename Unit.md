@@ -60,7 +60,7 @@
 | **int** | GetSapperAreaEffectBonus(**City** pCity) | What is this unit's sapper bonus due to being near a city?
 | **int** | GetTradeRouteIndex() | Fetches the trade route index performed by this unit. Returns -1 if no valid value can be found. |
 | **int** | GetTurnPromotionGained(**PromotionType** iPromotion) | At what turn did this unit gain the specified promotion? Returns 0 if not a valid promotion. |
-| **bool** | greatperson() | Expends the unit if it is a great person. Returns true if successful. Note the full lower case and non-descriptive method name. |
+| **bool** | greatperson() | Expends the unit if it is a great person. Returns true if successful. Note the full lower case and non-descriptive method name. To be deprecated in the future for a better name. |
 | **string** | GetZOCStatus() | Returns a tooltip if this unit ignores zones of control. |
 ## H
 | Return | Method (arguments) | Description |

@@ -13,7 +13,7 @@
 | **void** | ChangeLoyaltyCounter(**int** iChange) | Method for JFDLC. |
 | **void** | ChangeOverflowProduction(**int** iChange) |
 | **void** | ChangePlagueCounter(**int** iChange) | Method for JFDLC. |
-| **void** | ChangePlagueTurns(**int** iChange) | Method for JFFLC. |
+| **void** | ChangePlagueTurns(**int** iChange) | Method for JFDLC. |
 | **void** | ChangeResistanceCounter(**int** iChange) | Method for JFDLC. |
 | **void** | ChangeTourismRateModifier(**int** iChange) | Changes the tourism modifier for great works in the city. |
 | **int** | CountFeature(**FeatureType** iFeature) | Returns the total number of plots in the city which have the specified feature. |

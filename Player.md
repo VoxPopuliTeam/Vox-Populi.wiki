@@ -128,7 +128,7 @@
 | **int** | GetMaxFranchises() | Returns the maximum number of franchises which the corporation founded by the player can have. |
 | **int** | GetMaxStockpile() |
 | **int** | GetMilitaryAirMight() | Returns the might of the player's air force. |
-| **[AggressivePostureType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/AggressivePostureType)** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | How aggressive is this AI player posturing towards the other player? |
+| **[AggressivePostureType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/AggressivePostureType)** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | How aggressive is the specified AI player posturing its military units in relation to the player? |
 | **int** | GetMilitaryLandMight() | Returns the might of the player's army. |
 | **int** | GetMilitarySeaMight() | Returns the might of the player's navy. |
 | **int** | GetMinorCivCurrentGoldBonus(**PlayerID** iMajor) | What is the gold per turn the city state is granting to the specified civilization? |

@@ -1,13 +1,18 @@
 ## A
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** | AddArchaeologicalRecord(**GreatWorkArtifactType** iArtifactClass, **EraType** iEra, **PlayerID** iPlayer1, _opt_ **PlayerID** iPlayer2) | For iArtifactClass, check the database table GreatWorkArtifactClasses. |
+| **void** | AddArchaeologicalRecord(**[GreatWorkArtifactType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/GreatWorkArtifactType)** iArtifactClass, **EraType** iEra, **PlayerID** iPlayer1, _opt_ **PlayerID** iPlayer2) | Adds an archaeological record, which can potentially become an artifact. Does not override permanent improvements, great person improvements, or other archaeological records the game considers more significant. |
 | **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) |
 | **void** | AddPopupMessage(**string** sMessage, _opt_ **float** fDelay, _opt_ **PlayerID** iNotifyPlayer) | Popup messages are texts which appear directly on the map. |
+## C
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **void** | ChangeYield(**YieldType** iYield, **int** iChange) | Changes the yield of the plot. This yield change is independent from other sources of yield changes, and is reserved for Lua use. |
 ## G
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **int** | GetIndex() |
+| **int** | GetEffectiveFlankingBonus(**Unit** pUnit, **Unit** pOtherUnit, **Plot** pOtherPlot) | Calculates if the specified unit has a flanking bonus on the other unit. This plot should be the plot the unit is on, while the other plot should be the one the other unit is on. Flanking bonus exists if the other units has more enemies adjacent than this unit does. |
+| **int** | GetIndex() | Returns the plot index. |
 | **PlayerID** | GetPlayerResponsibleForImprovement() | Returns the player who pays the maintenance for the improvement. |
 | **PlayerID** | GetPlayerThatBuiltImprovement() |
 | **PlayerID** | GetPlayerResponsibleForRoute() | Returns the player who pays the maintenance for the route. |
@@ -77,6 +82,7 @@
 ## S
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **void** | SetArchaeologicalRecord(**[GreatWorkArtifactType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/GreatWorkArtifactType)** iArtifactClass, **EraType** iEra, **PlayerID** iPlayer1, _opt_ **PlayerID** iPlayer2) | Sets an archaeological record, which can potentially become an artifact. Overrides permanent improvements, great person improvements, or other archaeological records the game considers more significant. |
 | **void** | SetPlayerThatBuiltImprovement(**PlayerID** iPlayer) |
 | **void** | SetPlayerResponsibleForImprovement(**PlayerID** iPlayer) | Set the specified player to pay for the maintenance for the improvement on the plot. |
 | **void** | SetPlayerResponsibleForRoute(**PlayerID** iPlayer) | Set the specified player to pay for the maintenance for the route on the plot. |

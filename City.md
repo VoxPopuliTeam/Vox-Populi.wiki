@@ -81,7 +81,7 @@
 | **int** | getHappinessThresholdMod(**YieldType** iYield) | What is the happiness threshold modifier in the city for the specified yield? |
 | **int** | GetLocalBuildingClassYield(**BuildingClassType** iBuildingClass, **YieldType** iYield) | What is the change in yield for the building class due to other buildings in the city? |
 | **int** | GetLoyaltyCounter() | Method for JFDLC. |
-| **LoyaltyStateType** | GetLoyaltyState() | Method for JFDLC. 0 = neutral, 1 = patriotic, 2 = allegiant, 3 = rebellious, 4 = separatist. |
+| **[LoyaltyStateType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/LoyaltyStateType)** | GetLoyaltyState() | Method for JFDLC. |
 | **int** | GetModFromGoldenAge(**YieldType** iYield) | Returns the golden age yield modifier for the city. If the player is not currently in a golden age, returns 0. |
 | **int** | GetModFromWLTKD(**YieldType** iYield) | Returns the yield modifier in the city when celebrating 'We Love The King Day'. If the city is not currently celebrating, returns 0. |
 | **int** | GetNumAvailableGreatWorkSlots(**GreatWorkSlotType** iSlot) | How many unfilled great work slots of the specified type does the city have? |

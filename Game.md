@@ -52,7 +52,7 @@
 | **table** | GetActiveContractUnitList() | Method for JFDLC. Lua table column names are 'Contract', 'Unit', 'NumUnits'. |
 | **int** | GetBuildingCorporateGPChange(**BuildingType** iBuilding) | How much great person rate per corporate franchise does the building grant? |
 | **PlayerID** | GetCivilizationPlayer(**CivilizationType** iCivilizationType) | Returns the player ID of the first player which is playing the specified civilization. |
-| **int** | GetContractUnits(**ContractType** iContract, **UnitType** iUnit) | Method for JFDLC. |
+| **int** | GetContractUnits(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract, **UnitType** iUnit) | Method for JFDLC. |
 | **PlayerID** | GetCorporationFounder(**CorporationType** iCorporation) | Which player founded the specified corporation? |
 | **City** | GetCorporationHeadquarters(**CorporationType** iCorporation) | Which city is the corporation headquarters located at? |
 | **int** | GetCustomModOption(**string** sOption) | Returns the Value column for the specific option in CustomModOptions. |
@@ -98,8 +98,8 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **bool** | IsAchievementUnlocked(**int** iAchievement) | Has the specified Steam achievement been unlocked? |
-| **bool** | IsContractActive(**ContractType** iContract) | Method for JFDLC. |
-| **bool** | IsContractAvailable(**ContractType** iContract) | Method for JFDLC. |
+| **bool** | IsContractActive(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
+| **bool** | IsContractAvailable(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **bool** | IsCorporationFounded(**CorporationType** iCorporation) | Has the corporation been founded already? |
 | **bool** | IsCustomModOption(**string** sOption) | Is specific option in the database table CustomModOptions activated (Value = 1)? |
 | **bool** | IsHost() | Is the machine this game is running on the host? |
@@ -115,7 +115,7 @@
 ## S
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** | SetContractUnits(**ContractType** iContract, **UnitType** iUnit, **int** iNum) | Method for JFDLC. |
+| **void** | SetContractUnits(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract, **UnitType** iUnit, **int** iNum) | Method for JFDLC. |
 | **void** | SetFoundYear(**ReligionType** iReligion, **int** iFoundYear) | Sets the year the religion was founded. |
 ## W
 | Return | Method (arguments) | Description |

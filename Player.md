@@ -11,7 +11,7 @@
 | **bool** | CanCreateFranchiseInCity(**City** pOrigin, **City** pDestination) | Can this player create a franchise at the destination city due to a trade route? |
 | **bool** | CanMajorMarry(**PlayerID** iMajor) | Can the specified player perform a diplomatic marriage with this player? |
 | **bool** | CanRequestCoopWar(**PlayerID** iAlly, **PlayerID** iTarget) | Can the player request an ally to join a coop war against a target player? |
-| **void** | ChangeContractTurns(**ContractType** iContract) | Method for JFDLC. |
+| **void** | ChangeContractTurns(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change to the number of automaton workers at the player level. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Change how much change to the city working range the player has. |
 | **void** | ChangeGovernmentCooldown(**int** iChange) | Method for JFDLC. |
@@ -37,7 +37,7 @@
 ## D
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** | DisbandContractUnits(**ContractType** iContract) | Method for JFDLC. |
+| **void** | DisbandContractUnits(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **void** | DismissNotification(**int** iIndex, **bool** bUserInvoked) |
 | **void** | DoAdvancedAction(**City** pCity, **int** iSpyIndex, **[AdvancedActionType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/AdvancedActionType)** iAdvancedAction, **int** iRank, **BuildingType** iBuilding, **UnitType** iUnit, **SpecialistType** iSpecialist) | The specified spy performs an advanced action of the specified type, with the effectiveness of the specified rank. The advanced action will target the specified building type, unit type, or great person, if valid. |
 | **void** | DoCancelEventChoice(**EventChoiceType** iEventChoice) | Deactivates the specified event choice. |
@@ -52,10 +52,10 @@
 ## E
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** | EndContract(**ContractType** iContract) | Method for JFDLC. |
+| **void** | EndContract(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **void** | EspionageCreateSpy() |
 | **void** | EspionagePromoteSpy(**int** iSpyIndex) |
-| **void** | EspionageSetOutcome(**int** iSpyIndex, **int** iSpyResult, **bool** bAffectsDiplomacy) | Forces an outcome of an external espionage activity. For iSpyResult, 0 = Undetected, 1 = Detected, 2 = Identified, 3 = Killed, 4 = Eliminated. |
+| **void** | EspionageSetOutcome(**int** iSpyIndex, **[SpyResultType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/SpyResultType)** iSpyResult, **bool** bAffectsDiplomacy) | Forces an outcome of an external espionage activity. |
 | **void** | EspionageSetPassive(**int** iSpyIndex, **bool** bPassive) | Passive spies will not attempt to rig elections or steal technology. |
 ## G
 | Return | Method (arguments) | Description |
@@ -71,7 +71,7 @@
 | **int** | GetCityWorkingChange() | What is the player level change to the city working range? |
 | **int** | GetCombatBonusVsHigherPop() | Returns the combat bonus against civilizations with more population than the player, due to the player's civilization traits. |
 | **int** | GetContractGoldMaintenance() | Method for JFDDLC. |
-| **int** | GetContractTurnsRemaining(**ContractType** iContract) | Method for JFDLC. |
+| **int** | GetContractTurnsRemaining(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **int** | GetCurrency() | Method for JFDLC. |
 | **string** | GetCurrencyName() | Method for JFDLC. |
 | **int** | GetBonusHappinessFromLuxuries() | What is the total happiness due to luxuries after applying the population modifier? Includes happiness from global monopolies. |
@@ -90,7 +90,7 @@
 | **int** | GetEventChoiceCooldown(**EventChoiceType** iEventChoice) | What is the minimum number of turns before this player have activate the specified event choice again? |
 | **int** | GetEventCooldown(**EventType** iEvent) | What is the minimum number of turns before this player can have the specified event activate again? |
 | **int** | GetExpensePerTurnFromVassalTaxes() | What is the amount this player is paying per turn to its master? |
-| **int** | GetExplorePercent(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns the percent of plots required to be explored by the specified civilization for a city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
+| **int** | GetExplorePercent(**PlayerID** iMajor, **[MinorCivQuestType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivQuestType)** iMinorCivQuestType) | Returns the percent of plots required to be explored by the specified civilization for a city state quest. |
 | **int** | GetExtraYieldWorldWonder(**BuildingType** iBuilding, **YieldType** iYield) | Checks if the specified building is a world wonder, then checks if the player has a bonus to world wonder yields for the specified yield type, then returns the bonus amount. Returns -1 if the instance is invalid. |
 | **int** | GetFractionOriginalCapitalsUnderControl(_opt_ **int** iCapitalCount = 0) | Divides the argument for the number of original capitals with the total number of civilizations, times 100. |
 | **int** | GetGAPFromCities() | Returns the golden age points per turn from cities. |
@@ -122,13 +122,13 @@
 | **int** | GetJONSCulturePerTurnFromVassals() |
 | **int** | GetLeagueCultureCityModifier() |
 | **string** | GetLegislatureName() | Method for JFDLC. |
-| **int** | GetMajorCivOpinion(**PlayerID** iOtherPlayer) | What is this player's (controlled by AI) opinion towards the other player? 0 = unforgivable, 1 = enemy, 2 = competition, 3 = neutral, 4 = favorable, 5 = friend, 6 = ally. |
+| **[MajorCivOpinionType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MajorCivOpinionType)** | GetMajorCivOpinion(**PlayerID** iOtherPlayer) | What is this player's (controlled by AI) opinion towards the other player? |
 | **ReligionType** | GetMajorityReligion() | Which religion is the majority in the most number of this player's cities? |
 | **int** | GetMarriageCost(**PlayerID** iMajor) | Returns the gold cost for the specified civilization to perform a diplomatic marriage with this city state. |
 | **int** | GetMaxFranchises() | Returns the maximum number of franchises which the corporation founded by the player can have. |
 | **int** | GetMaxStockpile() |
 | **int** | GetMilitaryAirMight() | Returns the might of the player's air force. |
-| **int** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | Returns a number between 0 and 4, a higher number means a more aggresive posture. |
+| **[AggressivePostureType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/AggressivePostureType)** | GetMilitaryAggressivePosture(**PlayerID** iOtherPlayer) | How aggressive is this AI player posturing towards the other player? |
 | **int** | GetMilitaryLandMight() | Returns the might of the player's army. |
 | **int** | GetMilitarySeaMight() | Returns the might of the player's navy. |
 | **int** | GetMinorCivCurrentGoldBonus(**PlayerID** iMajor) | What is the gold per turn the city state is granting to the specified civilization? |
@@ -163,8 +163,8 @@
 | **PlayerID** | GetPermanentAlly() | Who is the permanent ally of this city state (due to a sphere of influence), if any? |
 | **int** | GetPiety() | Method for JFDLC. |
 | **int** | GetPietyRate() | Method for JFDLC. |
-| **int** | GetPlayerEconomicStrengthComparedToUs(**PlayerID** iPlayer) | What is this player's assessment of the other player's economic strength? 0 = pathetic, 1 = weak, 2 = poor, 3 = average, 4 = strong, 5 = powerful, 6 = immense. |
-| **int** | GetPlayerMilitaryStrengthComparedToUs(**PlayerID** iPlayer) | What is this player's assessment of the other player's military strength? 0 = pathetic, 1 = weak, 2 = poor, 3 = average, 4 = strong, 5 = powerful, 6 = immense. |
+| **[StrengthType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/StrengthType)** | GetPlayerEconomicStrengthComparedToUs(**PlayerID** iPlayer) | What is this player's assessment of the other player's economic strength? |
+| **[StrengthType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/StrengthType)** | GetPlayerMilitaryStrengthComparedToUs(**PlayerID** iPlayer) | What is this player's assessment of the other player's military strength? |
 | **int** | GetPlayerMoveTroopsRequestCounter(**PlayerType** iOtherPlayer) | The number of turns remaining before the other player's request to move troops from its borders expires. |
 | **string** | GetPledgeProtectionInvalidReason(**PlayerID** iMajor) | Returns a tooltip describing the reasons the specified civilization cannot pledge to protect this city state. |
 | **int** | GetPolicyConversionModifier(**PolicyType** iPolicyType) | The religious conversion modifier due to the specified Policy. |
@@ -183,7 +183,7 @@
 | **int** | GetReformCooldownRate() | Method for JFDLC. |
 | **int** | GetResourcesMisc(**ResourceType** iResource) | Returns the number of copies of the specified resource the player is getting from other sources. Other sources include everything except for resources from improved tiles, buildings (except due to number of corporation franchises), and imports. |
 | **bool** | GetResourceMonopolyPlayer(**ResourceType** iResource) | Checks if the player has a global monopoly of the specified resource type. Deprecated, use HasGlobalMonopoly. |
-| **string** | GetRewardString(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns a string for the reward to the specified player when completing the specified quest type for the city state. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
+| **string** | GetRewardString(**PlayerID** iMajor, **[MinorCivQuestType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivQuestType)** iMinorCivQuestType) iMinorCivQuestType) | Returns a string for the reward to the specified player when completing the specified quest type for the city state. |
 | **string** | GetScaledEventChoiceValue(**EventChoiceType** iEventChoice, **bool** bYieldsOnly) | Generates a tooltip describing the yields from this event choice, after scaling with era. Can be toggled to display only the yields without any additional text. |
 | **int** | GetScalingNationalPopulationRequrired(**BuildingType** iBuilding) | Returns the total national population required to contruct the building, after scaling with the number of cities the player owns. There is typo in the method name. |
 | **int** | GetScienceFromVassalTimes100() |
@@ -199,7 +199,7 @@
 | **int** | GetSpecificUnitType(**string** sUnitClass) | Given a unit class, get the player's specific unit of that class. |
 | **string** | GetSpyChanceAtCity(**City** pCity, **int** iSpyIndex, **bool** bNoBasic) | Returns a string describing the specified spy at the specified city chance of succeeding. The boolean argument toggles whether to give only a basic description. |
 | **int** | GetStateReligion() | Method for JFDLC. What is this player's current state religion? |
-| **string** | GetTargetCityString(**PlayerID** iMajor, **int** iMinorCivQuestType) | Returns the string for the city name of the specified quest's target. 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
+| **string** | GetTargetCityString(**PlayerID** iMajor, **[MinorCivQuestType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivQuestType)** iMinorCivQuestType) iMinorCivQuestType) | Returns the string for the city name of the specified quest's target. |
 | **int** | GetTechDeviation() | Returns the modifier to happiness needs due to the number of technologies researched. |
 | **int** | GetTechsToFreePolicy() | How many more technologies does the player need to research before getting a free policy due to a civilization trait which grants free policies per number of technology. |
 | **int** | GetTechSupplyReduction() | Returns the loss in supply due to the number of technologies researched by the player. |
@@ -237,14 +237,14 @@
 | **int** | GetVassalTreatedScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to its treatment as a vassal. Combination of demands made, taxes, protection by master, trade routes, and religion. |
 | **[VassalTreatmentType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/VassalTreatmentType/)** | GetVassalTreatmentLevel(**PlayerID** iMaster) | Returns how this player thinks the specified player has treated it as its master. |
 | **string** | GetVassalTreatmentToolTip(**PlayerID** iMaster) | Returns a tooltip describing how the player thinks the specified player has treated it as its master. |
-| **int** | GetWarDamageLevel(**PlayerID** iPlayer) | How much damage has this player taken in a war against a specific player? 0 = none, 1 = minor, 2 = major, 3 = serious, 4 = crippled. |
+| **[WarDamageLevelType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/WarDamageLevelType)** | GetWarDamageLevel(**PlayerID** iPlayer) | How much damage has this player taken in a war against a specific player? |
 | **int** | GetWarScore(**PlayerID** iPlayer) | What is the player's war score on the specified player?
 | **int** | GetWarWeariness() | Returns the player's current war weariness, which is a value between 0 to 75. |
 | **int** | GetWarWearinessSupplyReduction() | Returns the amount of supply lost due to war weariness. |
 | **string** | GetWLTKDResourceTT() | Builds and returns a tooltip describing all resources currently demanded by cities, in which granting them causes the city to start a 'We Love The King Day' celebration. |
 | **int** | GetWorkPlotDistance() | Returns the plot working range player's cities. |
 | **int** | GetWoundedUnitDamageMod() | Returns the player's modifier to the combat penalty due to being wounded. |
-| **int** | GetXQuestBuildingRemaining(**PlayerID** iMajor, **int** iMinorCivQuestType, **BuildingType** iBuilding) | Returns number of buildings remaining that the civilization needs to build for the city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
+| **int** | GetXQuestBuildingRemaining(**PlayerID** iMajor, **[MinorCivQuestType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivQuestType)** iMinorCivQuestType) iMinorCivQuestType, **BuildingType** iBuilding) | Returns number of buildings remaining that the civilization needs to build for the city state quest. |
 | **int** | GetYieldPerTurnFromMinors(**YieldType** iYield) | Returns the amount of the specified yields per turn the player gets due to city state friendships and alliances. |
 | **int** | GetYieldPerTurnFromReligion(**YieldType** iYield) | What is the amount of the specified yield per turn due to religion? |
 | **int** | GetYieldPerTurnFromVassals(**YieldType** iYield) | Returns the amount of the specified yields per turn the player gets due to vassals. |
@@ -292,7 +292,7 @@
 ## I
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** | InitContractUnits(**ContractType** iContract) | Method for JFDLC. |
+| **void** | InitContractUnits(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **void** | InitNamedUnit(**UnitType** iUnitType, **string** sName, **int** iPlotX, **int** iPlotY, _opt_ **UnitAIType** iUnitAI = NO_UNITAI, **DirectionType** iDirection = NO_DIRECTION) | Similar to InitUnit, except a name can be specified. If the name and unit type exactly matches an entry in Unit_UniqueNames, and a unit with the name hasn't been created yet, the game will consider that as a great person name which has already been used. The game will also set the appropriate great work, if applicable. |
 | **bool** | IsAtPeace() | Excludes Barbarians. |
 | **bool** | IsAtPeaceAllMajors() |
@@ -335,11 +335,11 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **bool** | PlayerHasAnyContract() | Method for JFDLC. |
-| **bool** | PlayerHasContract(**ContractType** iContract) | Method for JFDLC. |
+| **bool** | PlayerHasContract(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 ## Q
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **int** | QuestSpyActionsRemaining(**PlayerID** iMajor, **int** iMinorCivQuestType, **PlayerID** iTarget) | Returns the number of spy actions on the target remaining for the civilization for the city state quest. For minor civ quest type, 0 = build route, 1 = kill barbarian camp, 2 = connect resource, 3 = construct wonder, 4 = great person, 5 = kill city state, 6 = find player, 7 = find natural wonder, 8 = give gold, 9 = pledge to protect, 10 = culture contest, 11 = faith contest, 12 = technology contest, 13 = invest, 14 = bully city state, 15 = denounce, 16 = spread religion, 17 = trade route, 18 = declare war, 19 = contruct national wonder, 20 = find city state, 21 = bonus influence, 22 = tourism contest, 23 = archeology, 24 = circumnavigation, 25 = liberation, 26 = horde, 27 = rebellion, 28 = discover plot, 29 = build number of buildings, 30 = intelligience action, 31 = coup, 32 = acquire city. |
+| **int** | QuestSpyActionsRemaining(**PlayerID** iMajor, **[MinorCivQuestType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivQuestType)** iMinorCivQuestType) iMinorCivQuestType, **PlayerID** iTarget) | Returns the number of spy actions on the target remaining for the civilization for the city state quest. |
 ## R
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -361,7 +361,7 @@
 | **void** | SetLegislatureName(**string** sValue) | Method for JFDLC. |
 | **void** | SetOriginalCapitalXY(**City** pCity) | Sets the location of the specified city to be the location of the player's original capital. |
 | **void** | SetOverflowResearch(**int** iOverflow) | Sets the overflow research, which is the leftover science after completing a technology. |
-| **void** | SetPersonality(**int** iPersonality) | Set the city state player's personality. 0 = friendly, 1 = neutral, 2 = hostile, 3 = irrational. |
+| **void** | SetPersonality(**[MinorCivPersonalityType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivPersonalityType)** iPersonality) | Set the city state player's personality. |
 | **void** | SetPiety(**int** iValue) | Method for JFDLC. |
 | **void** | SetPietyRate(**int** iValue) | Method for JFDLC. |
 | **void** | SetPoliticLeader(**int** iValue) | Method for JFDLC. |
@@ -374,7 +374,7 @@
 | **void** | SetTurnsSinceConversion(**int** iValue) | Method for JFDLC. |
 | **void** | SetWarWeariness(**int** iValue) | Sets the war weariness for the player. Should be a number between 0 and 75. |
 | **void** | SetYieldPerTurnFromMinors(**YieldType** iYield, **int** iValue) | Sets the amount of the specified yields per turn the player gets due to city state friendships and alliances. |
-| **void** | StartContract(**ContractType** iContract) | Method for JFDLC. |
+| **void** | StartContract(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **bool** | SwapPolicy(**PolicyType** iOldPolicy, **PolicyType** iNewPolicy) | Swaps a player's specified policy for another. Carries over the free policy status. Returns true if successful. |
 ## U
 | Return | Method (arguments) | Description |

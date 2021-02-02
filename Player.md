@@ -39,7 +39,7 @@
 | --- | --- | --- |
 | **void** | DisbandContractUnits(**ContractType** iContract) | Method for JFDLC. |
 | **void** | DismissNotification(**int** iIndex, **bool** bUserInvoked) |
-| **void** | DoAdvancedAction(**City** pCity, **int** iSpyIndex, **int** iAdvancedAction, **int** iRank, **BuildingType** iBuilding, **UnitType** iUnit, **SpecialistType** iSpecialist) | The specified spy performs an advanced action of the specified type, with the effectiveness of the specified rank. The advanced action will target the specified building type, unit type, or great person, if valid. For advanced action, 0 = none, 1 = unit, 2 = great person, 3 = building, 4 = world wonder, 5 = gold theft, 6 = science theft, 7 = unrest, 8 = rebellion, 9 = failure. |
+| **void** | DoAdvancedAction(**City** pCity, **int** iSpyIndex, **[AdvancedActionType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/AdvancedActionType)** iAdvancedAction, **int** iRank, **BuildingType** iBuilding, **UnitType** iUnit, **SpecialistType** iSpecialist) | The specified spy performs an advanced action of the specified type, with the effectiveness of the specified rank. The advanced action will target the specified building type, unit type, or great person, if valid. |
 | **void** | DoCancelEventChoice(**EventChoiceType** iEventChoice) | Deactivates the specified event choice. |
 | **void** | DoEventChoice(**EventChoiceType** iEventChoice) | Activates the specified event choice, whether or not the parent event is currently active. |
 | **void** | DoForceDefPact(**PlayerID** iOtherPlayer) |

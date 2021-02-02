@@ -8,6 +8,7 @@
 - [Player](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Player)
 - [Plot](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Plot)
 - [Team](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Team)
+- [TeamTech](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/TeamTech)
 - [Unit](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Unit)
 ### [Static](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Static)
 - [Game](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Game)

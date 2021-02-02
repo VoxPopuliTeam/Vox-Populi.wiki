@@ -30,16 +30,20 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **table** | GetActivePath() | Returns a Lua table with information on the unit's current movement path. Columns are 'X', 'Y', 'RemainingMovement', 'Turn', 'Flags', 'Invisible', AdjVisible'. |
+| **string** | GetAIOperationInfo() | Returns a string describing the AI's operation with this unit. |
+| **int** | GetAllianceCSStrength() | Returns this unit's combat bonus due to the owner's traits which grant a bonus based on city state alliances, or if the unit owner is a city state, checks if the ally has such a trait, then grants a combat bonus. |
 | **int** | GetAuraEffect() | How much combat bonus do other units within range of this unit get? Sum of the normal Great General bonus with this unit's extra bonus.
 | **int** | GetAuraRange() | How far from this unit do other units still get combat bonuses? Sum of the default Great General range with this unit's extra range. |
 | **ImprovementType** | GetCombatBonusImprovement() | What is the improvement type which gives this unit a combat bonus? |
 | **int** | GetCombatVersusOtherReligionOwnLands(**Unit** pOtherUnit) | Returns the combat bonus against the other unit in this unit's lands due to religious difference. Method will use the other unit's plot, and check if the other unit's owner is actually of a different religion. |
 | **int** | GetCombatVersusOtherReligionTheirLands(**Unit** pOtherUnit) | Returns the combat bonus against the other unit in foreign lands due to religious difference. Method will use the other unit's plot, and check if the other unit's owner is actually of a different religion. |
 | **[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** | GetContractUnit() | Method for JFDLC. Returns the contract this unit is part of. |
+| **int** | GetDanger() | How much danger does the AI think this unit is in? |
 | **int** | GetExperienceTimes100() | Returns the total amount of experience this unit has, multiplied by 100. Reduces rounding error compared to GetExperience. |
 | **int** | GetExtraReconRange() | What is the extra range we can see invisible units? Usually due to promotions. |
 | **int** | GetGiveCombatModToUnit() | Returns the combat bonus due to other units around this unit. |
 | **int** | GetMaxHitPointsBase() | Returns the maximum hit points of this unit as defined in the Units table, before any other modifiers such as promotions. |
+| **string** | GetMissionInfo() | Returns a string describing the AI's mission for this unit. |
 | **int** | GetMonopolyAttackBonus() | What is the attack bonus due to the player having resource monopolies? |
 | **int** | GetMonopolyDefenseBonus() | What is the defence bonus due to the player having resource monopolies? |
 | **string** | GetMovementRules(**Unit** pOtherUnit) | Method for JFDLC, related to the plague mechanic. |
@@ -52,6 +56,7 @@
 | **int** | GetNearbyUnitClassModifierFromUnitClass() | Does this unit get a combat bonus from being near to units which have a certain unit class? |
 | **int** | GetNumResourceTotalNeededToUpgrade(**ResourceType** iResource , _opt_ **UnitType** iUnitType) | What is the gross number of resources required before the unit can be upgraded to the specified unit type? If no unit type is specified, the method will determine based on the default upgrade unit type. Related to the database table Unit_ResourceQuantityTotals. |
 | **int** | GetPromotionDuration(**PromotionType** iPromotion) | How many turns after being gained before the specified promotion on this unit expires? This duration is related to the 'PromotionDuration' column in the 'UnitPromotions' database table. |
+| **int** | GetResistancePower(**Unit** pOtherUnit) | Returns the combat bonus towards the other unit due to the other unit's owner's warmongering. |
 | **int** | GetSapperAreaEffectBonus(**City** pCity) | What is this unit's sapper bonus due to being near a city?
 | **int** | GetTradeRouteIndex() | Fetches the trade route index performed by this unit. Returns -1 if no valid value can be found. |
 | **int** | GetTurnPromotionGained(**PromotionType** iPromotion) | At what turn did this unit gain the specified promotion? Returns 0 if not a valid promotion. |
@@ -71,10 +76,18 @@
 | **bool** | IsAdjacentToPlotType(**PlotType** iPlotType) |
 | **bool** | IsAdjacentToResource(**ResourceType** iResourceType) |
 | **bool** | IsAdjacentToTerrain(**TerrainType** iTerrainType) |
+| **bool** | IsAdjacentToUnit(**UnitType** iUnitType, **bool** bFriendly, **bool** bEnemy) |
+| **bool** | IsAdjacentToUnitClass(**UnitClassType** iUnitClass, **bool** bFriendly, **bool** bEnemy) |
+| **bool** | IsAdjacentToUnitCombatType(**UnitCombatType** iUnitCombat, **bool** bFriendly, **bool** bEnemy) |
+| **bool** | IsAdjacentToUnitPromotion(**PromotionType** iPromotion, **bool** bFriendly, **bool** bEnemy) |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) | Is this unit's owner the specified civilization type? |
 | **bool** | IsContractUnit() | Method for JFDLC. Is this unit part of any contract? |
 | **bool** | IsHalfNearSapper(**City** pCity) | Is this unit close enough to the specified city to apply a partial sapper bonus, but not close enough for the full bonus to take effect? |
 | **bool** | IsGGFromBarbarians() | Can this unit generate Great General points from fighting barbarians? Either due to the player's traits, or from promotions. |
+| **bool** | IsHigherPopThan(**Unit** pOtherUnit) | Checks if this unit's owner has more population than the other unit's owner. |
+| **bool** | IsHigherTechThan(**Unit** pOtherUnit) | Checks if this unit's prerequisite technology has a higher science cost than the other unit. |
+| **bool** | IsLargerCivThan(**Unit** pOtherUnit) | Checks if this unit's owner has more cities than the other unit's owner. |
+| **bool** | IsRangedSupportFire() | When attacking, does this unit perform a ranged attack before a melee attack? |
 | **bool** | IsStrongerDamaged() | Does this unit have a promotion that allows it to gain combat bonus when damaged? This method does not check for the player having the stronger damaged trait. |
 | **bool** | IsWithinDistanceOfResource(**ResourceType** iResourceType, **int** iDistance)
 | **bool** | IsFeatureHalfMove(**FeatureType** iFeatureType) |
@@ -96,6 +109,10 @@
 | **bool** | IsWithinDistanceOfImprovement(**ImprovementType** iImprovementType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfPlotType(**PlotType** iPlotType, **int** iDistance) |
 | **bool** | IsWithinDistanceOfTerrain(**TerrainType** iTerrainType, **int** iDistance) |
+| **bool** | IsWithinDistanceOfUnit(**UnitType** iUnitType, **int** iDistance, **bool** bFriendly, **bool** bEnemy) |
+| **bool** | IsWithinDistanceOfUnitClass(**UnitClassType** iUnitClass, **int** iDistance, **bool** bFriendly, **bool** bEnemy) |
+| **bool** | IsWithinDistanceOfUnitCombatType(**UnitCombatType** iUnitCombat, **int** iDistance, **bool** bFriendly, **bool** bEnemy) |
+| **bool** | IsWithinDistanceOfUnitPromotion(**PromotionType** iPromotion, **int** iDistance, **bool** bFriendly, **bool** bEnemy) |
 ## P
 | Return | Method (arguments) | Description |
 | --- | --- | --- |

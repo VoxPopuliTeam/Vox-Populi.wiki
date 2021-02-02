@@ -2,9 +2,14 @@
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
 | **void** | AddMessage(**string** sMessage, _opt_ **PlayerID** iNotifyPlayer) | If no player ID is specified, defaults to the owner of the unit. |
+## B
+| Return | Method (arguments) | Description |
+| --- | --- | --- |
+| **int** | BarbarianCombatBonus() | Returns this unit's combat bonus against barbarians. |
 ## C
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **int** | CanChangePort(**Plot** pPlot) | Can this unit teleport to another coastal city if the specified plot is a coastal city? Note that in Community Patch, units other than the Great Admiral can be given this ability. |
 | **bool** | CanCreateGreatWork(**Plot** pPlot) | Can this unit create a Great Work at the specified plot? |
 | **bool** | CanCrossIce() |
 | **bool** | CanCrossMountains() |
@@ -12,6 +17,8 @@
 | **bool** | CanPlunderTradeRoute(**Plot** pPlot) | Can this unit plunder a trade route while at the specified plot? |
 | **bool** | CanUpgradeTo(**UnitType** iUpgradeUnitType, _opt_ **bool** bTestVisible = false) | If bTestVisible is set to true, then it only checks if the upgrade can show up in the UI. |
 | **bool** | CanUpgradeInTerritory(_opt_ **bool** bTestVisible) | Can this unit upgrade to anything right now? If bTestVisible is set to true, then it only checks if the upgrade can show up in the UI. |
+| **void** | ChangeExperienceTimes100(**int** iChange, _opt_ **int** iMax = -1, _opt_ **bool** bFromCombat = false, _opt_ **bool** bInBorders = false, _opt_ **bool** bUpdateGlobal) | Changes the total amount of experience multiplied by 100 this unit has. Reduces rounding error compared to ChangeExperience. iMax is to prevent from exceeding a certain value; bFromCombat affects game speed scaling, triggering post combat promotions, experience gain modifiers, etc; bInBorders affect certain policies which increase experience gained in borders; bUpdateGlobal affects great general and great admiral generation. |
+| **void** | ChangeMaxHitPointsBase(**int** iValue) | Changes the maximum hit points of this unit, before any other modifiers such as promotions. |
 | **bool** | CreateGreatWork() |
 ## E
 | Return | Method (arguments) | Description |
@@ -22,15 +29,34 @@
 ## G
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **table** | GetActivePath() | Returns a Lua table with information on the unit's current movement path. Columns are 'X', 'Y', 'RemainingMovement', 'Turn', 'Flags', 'Invisible', AdjVisible'. |
+| **int** | GetAuraEffect() | How much combat bonus do other units within range of this unit get? Sum of the normal Great General bonus with this unit's extra bonus.
+| **int** | GetAuraRange() | How far from this unit do other units still get combat bonuses? Sum of the default Great General range with this unit's extra range. |
 | **ImprovementType** | GetCombatBonusImprovement() | What is the improvement type which gives this unit a combat bonus? |
+| **int** | GetCombatVersusOtherReligionOwnLands(**Unit** pOtherUnit) | Returns the combat bonus against the other unit in this unit's lands due to religious difference. Method will use the other unit's plot, and check if the other unit's owner is actually of a different religion. |
+| **int** | GetCombatVersusOtherReligionTheirLands(**Unit** pOtherUnit) | Returns the combat bonus against the other unit in foreign lands due to religious difference. Method will use the other unit's plot, and check if the other unit's owner is actually of a different religion. |
+| **[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** | GetContractUnit() | Method for JFDLC. Returns the contract this unit is part of. |
+| **int** | GetExperienceTimes100() | Returns the total amount of experience this unit has, multiplied by 100. Reduces rounding error compared to GetExperience. |
 | **int** | GetExtraReconRange() | What is the extra range we can see invisible units? Usually due to promotions. |
+| **int** | GetGiveCombatModToUnit() | Returns the combat bonus due to other units around this unit. |
+| **int** | GetMaxHitPointsBase() | Returns the maximum hit points of this unit as defined in the Units table, before any other modifiers such as promotions. |
 | **int** | GetMonopolyAttackBonus() | What is the attack bonus due to the player having resource monopolies? |
 | **int** | GetMonopolyDefenseBonus() | What is the defence bonus due to the player having resource monopolies? |
+| **string** | GetMovementRules(**Unit** pOtherUnit) | Method for JFDLC, related to the plague mechanic. |
+| **int** | GetMultiAttackBonus(**Unit** pOtherUnit) | Checks the number of times the other unit has been attacked this turn, then returns this unit's combat bonus against it due to having certain promotions and player traits. |
+| **int** | GetMultiAttackBonusCity(**City** pCity) | Checks the number of times the city has been attacked this turn, then returns this unit's combat bonus against it due to having certain promotions and player traits. |
+| **int** | GetNearbyCityBonusCombatMod() | Returns this unit's combat bonus due to being near to cities. |
 | **int** | GetNearbyImprovementBonusRange() | What is the maximum distance from the improvement where the unit still has a combat bonus? |
 | **int** | GetNearbyImprovementCombatBonus() | How much combat bonus does this unit get when near a certain improvement? |
-| **UnitCombatType** | GetUnitPromotionType() | Which combat class's promotion tree does this unit use? This can be different than the unit's actual combat class in CPDLL. |
+| **UnitCombatType** | GetUnitPromotionType() | Which combat class's promotion tree does this unit use? This can be different than the unit's actual combat class in the Community Patch. |
+| **int** | GetNearbyUnitClassModifierFromUnitClass() | Does this unit get a combat bonus from being near to units which have a certain unit class? |
 | **int** | GetNumResourceTotalNeededToUpgrade(**ResourceType** iResource , _opt_ **UnitType** iUnitType) | What is the gross number of resources required before the unit can be upgraded to the specified unit type? If no unit type is specified, the method will determine based on the default upgrade unit type. Related to the database table Unit_ResourceQuantityTotals. |
+| **int** | GetPromotionDuration(**PromotionType** iPromotion) | How many turns after being gained before the specified promotion on this unit expires? This duration is related to the 'PromotionDuration' column in the 'UnitPromotions' database table. |
+| **int** | GetSapperAreaEffectBonus(**City** pCity) | What is this unit's sapper bonus due to being near a city?
 | **int** | GetTradeRouteIndex() | Fetches the trade route index performed by this unit. Returns -1 if no valid value can be found. |
+| **int** | GetTurnPromotionGained(**PromotionType** iPromotion) | At what turn did this unit gain the specified promotion? Returns 0 if not a valid promotion. |
+| **bool** | greatperson() | Expends the unit if it is a great person. Returns true if successful. Note the full lower case and non-descriptive method name. |
+| **string** | GetZOCStatus() | Returns a tooltip if this unit ignores zones of control. |
 ## H
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
@@ -46,16 +72,22 @@
 | **bool** | IsAdjacentToResource(**ResourceType** iResourceType) |
 | **bool** | IsAdjacentToTerrain(**TerrainType** iTerrainType) |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) | Is this unit's owner the specified civilization type? |
+| **bool** | IsContractUnit() | Method for JFDLC. Is this unit part of any contract? |
+| **bool** | IsHalfNearSapper(**City** pCity) | Is this unit close enough to the specified city to apply a partial sapper bonus, but not close enough for the full bonus to take effect? |
+| **bool** | IsGGFromBarbarians() | Can this unit generate Great General points from fighting barbarians? Either due to the player's traits, or from promotions. |
+| **bool** | IsStrongerDamaged() | Does this unit have a promotion that allows it to gain combat bonus when damaged? This method does not check for the player having the stronger damaged trait. |
 | **bool** | IsWithinDistanceOfResource(**ResourceType** iResourceType, **int** iDistance)
 | **bool** | IsFeatureHalfMove(**FeatureType** iFeatureType) |
 | **bool** | IsFoundAbroad() | Can this unit start a city on a continent other than one with capital? |
 | **bool** | IsHoveringUnit() |
+| **bool** | IsMounted() | Is the 'IsMounted' column in the Units database table set to 1? Not related to UNITCOMBAT_MOUNTED. |
 | **bool** | IsOnFeature(**FeatureType** iFeatureType) |
 | **bool** | IsOnImprovement(**ImprovementType** iImprovementType) |
 | **bool** | IsOnPlotType(**PlotType** iPlotType) |
 | **bool** | IsOnResource(**ResourceType** iResourceType) |
 | **bool** | IsOnTerrain(**TerrainType** iTerrainType) |
 | **bool** | IsRecalledTrader() |
+| **bool** | IsSpecificContractUnit(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. Is this unit part of the specific contract? |
 | **bool** | IsTerrainHalfMove(**TerrainType** iTerrainType) |
 | **bool** | IsUnit(**UnitType** iUnitType) |
 | **bool** | IsUnitClass(**UnitClassType** iUnitClassType) |
@@ -82,8 +114,11 @@
 ## S
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **void** | SetActivityType(**int** iActivityType) | 0 = awake, 1 = hold, 2 = sleep, 3 = heal, 4 = guard, 5 = intercept, 6 = mission. |
+| **void** | SetActivityType(**[ActivityType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ActivityType)** iActivityType) | Sets the current activity of this unit. |
+| **void** | SetBaseRangedCombatStrength(**int** iValue) | Sets this unit's base ranged combat strength, before any other modifiers such as promotions. |
 | **void** | SetConversionStrength(**int** iStrength) | Set this unit's religious conversion strength. |
+| **void** | SetExperienceTimes100(**int** iValue, _opt_ **int** iMax = -1) | Sets the total amount of experience multiplied by 100 this unit has. Use the optional argument to prevent from exceeding the specified value. Reduces rounding error compared to SetExperience. |
+| **void** | SetMaxHitPointsBase(**int** iValue) | Sets the maximum hit points of this unit, before any other modifiers such as promotions. |
 | **void** | SetReligion(**ReligionType** iReligion) | Set this unit's religion. |
 | **void** | SetSpreadsLeft(**int** iSpreads) | Set the number of times this unit can spread religion. |
 ## U

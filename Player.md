@@ -101,6 +101,7 @@
 | **int** | GetGoldenAgeGreatEngineerRateModifier() | What is the player's modifier to great engineer rates during golden ages? |
 | **int** | GetGoldenAgeGreatMerchantRateModifier() | What is the player's modifier to great merchant rates during golden ages? |
 | **int** | GetGoldenAgeGreatScientistRateModifier() | What is the player's modifier to great scientist rates during golden ages? |
+| **int** | GetGoldenAgeModifier() | Returns the player's modifier to the golden age duration. This method was in the unmodded game, however in Commuunity Patch it now includes modifiers due to sources other than buildings and policies as well. |
 | **int** | GetGoldPerTurnFromMinorCivs() | Returns the total amount of gold per turn obtained from city states. |
 | **int** | GetGovernment() | Method for JFDLC. |
 | **int** | GetGovernmentCooldown() | Method for JFDLC. |

@@ -168,7 +168,7 @@
 | **bool** | HasDiplomat(**PlayerID** iPlayer) |
 | **bool** | HasFeature(**FeatureType** iFeatureType) |
 | **bool** | HasImprovement(**ImprovementType** iImprovementType) |
-| **bool** | HasLoyaltyState(**LoyaltyStateType** iValue) | Method for JFDLC. 0 = neutral, 1 = patriotic, 2 = allegiant, 3 = rebellious, 4 = separatist. |
+| **bool** | HasLoyaltyState(**[LoyaltyStateType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/LoyaltyStateType)** iValue) | Method for JFDLC. |
 | **bool** | HasNaturalWonder(**FeatureType** iFeatureType) | Functionally the same as HasFeature. |
 | **bool** | HasOffice() | Does the city have the owner's corporate office? |
 | **bool** | HasOrganizedCrime(**int** iValue) | Method for JFDLC. |
@@ -243,7 +243,7 @@
 | **void** | SetCityEventCooldown(**int** iCooldown) | Sets the number of turns before the city event can activate again. |
 | **void** | SetColony(**bool** bValue) | Method for JFDLC. Sets the colony status of the city. |
 | **void** | SetDisloyaltyCounter(**int** iValue) | Method for JFDLC. |
-| **void** | SetLoyaltyState(**LoyaltyStateType** iValue) | Method for JFDLC. 0 = neutral, 1 = patriotic, 2 = allegiant, 3 = rebellious, 4 = separatist. |
+| **void** | SetLoyaltyState(**[LoyaltyStateType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/LoyaltyStateType)** iValue) | Method for JFDLC. |
 | **void** | SetNumFreeBuilding(**BuildingType** iBuildingType, **int** iCount) | The city will have a number of the specified free building. Free buildings cost no maintenance and resources. Note that this method will not change any real buildings if they already exist, you'll need to take care of that in your code. |
 | **void** | SetLoyaltyCounter(**int** iValue) | Method for JFDLC. |
 | **void** | SetOrganizedCrime(**int** iValue) | Method for JFDLC. |

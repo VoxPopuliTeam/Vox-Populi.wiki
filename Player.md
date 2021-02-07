@@ -43,6 +43,7 @@
 | **void** | DoCancelEventChoice(**EventChoiceType** iEventChoice) | Deactivates the specified event choice. |
 | **void** | DoEventChoice(**EventChoiceType** iEventChoice) | Activates the specified event choice, whether or not the parent event is currently active. |
 | **void** | DoForceDefPact(**PlayerID** iOtherPlayer) |
+| **void** | DoInstantYield(**YieldType** iYieldType, **int** iYield, _opt_ **bool** bSuppress = false, _opt_ **CityID** iCity = -1) | Grants an instant yield to all of the player's cities. Yield amount scales with game speed, but not with era. Can be toggled to suppress the notification. A city can be specified so that only that city gets the yield. |
 | **void** | DoMarriage(**PlayerID** iMajor) | Performs a diplomatic marriage between the specified civilization and this city state. Game will attempt to subtract the marriage cost from the civilization's treasury. |
 | **void** | DoStartEvent(**EventType** iEvent) | Activates the specified player event without checking for its prerequisites. |
 | **void** | DoSwapGreatWorks(**YieldType** iFocusYield) | Triggers the AI routine to decide what Great Work swapping should take place (including placing Great Works up for swap from another player). |

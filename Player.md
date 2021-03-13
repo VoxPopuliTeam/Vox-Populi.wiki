@@ -323,7 +323,7 @@
 | **bool** | IsMarried(**PlayerID** iMajor) | Is this city state diplomatically married to the specified civilization? |
 | **bool** | IsNoAlly() | Is this city state currently under an open doors resolution? |
 | **bool** | IsPagan() | Method for JFDLC. |
-| **bool** | IsPlotConnectedToPlot(**Plot** pFromPlot, **Plot** pToPlot) | Connected via road, rail, or sea. |
+| **bool** | IsPlotConnectedToPlot(**Plot** pFromPlot, **Plot** pToPlot, _opt_ **RouteType** eRestrictRoute, _opt_ **bool** bAllowHarbors, _opt_ **bool** bAssumeOpenBorders) | Checks if the two plots are connected, by default uses any route and must have open borders to connect. |
 | **bool** | IsProphetValid() | Checks if the Great Prophet a valid choice for the Maya's free great person. |
 | **bool** | IsShowImports() | Does the game include some form of imports when considering monopolies for the player? |
 | **bool** | IsTraitAnyBelief() | Does the player's civilization have a trait that allows it to pick beliefs, even if they are already in another religion? |

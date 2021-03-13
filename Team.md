@@ -15,7 +15,7 @@
 | **void** | DoApplyVassalTax(**PlayerID** iPlayer, **int** iPercent) | This team applies vassal taxes on the specified player, if it is valid and not too soon since the last time. |
 | **void** | DoBecomeVassal(**TeamID** iTeam, _opt_ **bool** bVoluntary = false) | This team becomes the specified team's vassal, given that it is valid. |
 | **void** | DoEndVassal(**TeamID** iTeam, **bool** bPeaceful, **bool** bSuppressNotification) | This team stops being the specified team's vassal, no matter if this is valid or not. |
-| **void** | DoLiberateVassal(**TeamID** iOtherTeam) This team liberates their vassal, the specified other team, if possible. |
+| **void** | DoLiberateVassal(**TeamID** iOtherTeam)|This team liberates their vassal, the specified other team, if possible.|
 ## G
 | Return | Method (arguments) | Description |
 | --- | --- | --- |

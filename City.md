@@ -5,6 +5,7 @@
 ## C
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
+| **void** | ChangeBaseYieldRateFromMisc(**YieldType** iYield, **int** iChange) | Change the yields you get from "Traits and Other Sources" (as said in the UI) |
 | **void** | ChangeCityAutomatonWorkersChange(**int** iChange) | Change the change in the number of automaton workers in the city. |
 | **void** | ChangeCityWorkingChange(**int** iChange) | Changes the change in plot working range due to local buildings in the city. |
 | **void** | ChangeDisloyaltyCounter(**int** iChange) | Method for JFDLC. |

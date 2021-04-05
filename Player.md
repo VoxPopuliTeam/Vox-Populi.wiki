@@ -162,6 +162,7 @@
 | **int** | GetNumUnitsOfType(**UnitType** iUnitType, _opt_ **bool** bIncludeBeingTrained = false) | Calculates the number of units of a certain type for the player. Set bIncludeBeingTrained to include units being trained in cities. |
 | **int** | GetNumUnitPromotions(**PromotionType** iPromotion) | How many of the player's units have the specified promotion? |
 | **int** | GetNumWonders() | How many world wonders does this player currently have? |
+| **Plot** | GetOriginalCapitalPlot() | Gets the plot of the player's original capital. |
 | **PlayerID** | GetPermanentAlly() | Who is the permanent ally of this city state (due to a sphere of influence), if any? |
 | **int** | GetPiety() | Method for JFDLC. |
 | **int** | GetPietyRate() | Method for JFDLC. |

@@ -32,6 +32,7 @@
 | **int** | CountWorkedPlotType(**PlotType** iPlotType) | Returns the number of worked plots in the city which are of the specified type. |
 | **int** | CountWorkedResource(**ResourceType** iResource) | Returns the number of worked plots in the city which have the specified resource. |
 | **int** | CountWorkedTerrain(**TerrainType** iTerrain) | Returns the number of worked plots in the city which have the specified terrain. |
+| **void** | ChangeYieldFromTraits(**YieldType** iYield, **int** iChange) | Changes the Yield of the city by that amount, shows up in the UI as coming from a Civ Trait |
 ## D
 | Return | Method (arguments) | Description |
 | --- | --- | --- |

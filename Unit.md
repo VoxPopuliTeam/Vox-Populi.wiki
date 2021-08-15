@@ -81,10 +81,12 @@
 | **bool** | IsAdjacentToUnitCombatType(**UnitCombatType** iUnitCombat, **bool** bFriendly, **bool** bEnemy) |
 | **bool** | IsAdjacentToUnitPromotion(**PromotionType** iPromotion, **bool** bFriendly, **bool** bEnemy) |
 | **bool** | IsCivilization(**CivilizationType** iCivilizationType) | Is this unit's owner the specified civilization type? |
+| **bool** | IsCoastalUpgradePrereq() | Checks if the unit has a coastal prerequisite defined in Unit_UpgradePrereqs. |
 | **bool** | IsContractUnit() | Method for JFDLC. Is this unit part of any contract? |
 | **bool** | IsHalfNearSapper(**City** pCity) | Is this unit close enough to the specified city to apply a partial sapper bonus, but not close enough for the full bonus to take effect? |
 | **bool** | IsGGFromBarbarians() | Can this unit generate Great General points from fighting barbarians? Either due to the player's traits, or from promotions. |
 | **bool** | IsHigherPopThan(**Unit** pOtherUnit) | Checks if this unit's owner has more population than the other unit's owner. |
+| **bool** | IsHillsUpgradePrereq() | Checks if the unit has a hills prerequisite defined in Unit_UpgradePrereqs. |
 | **bool** | IsHigherTechThan(**Unit** pOtherUnit) | Checks if this unit's prerequisite technology has a higher science cost than the other unit. |
 | **bool** | IsLargerCivThan(**Unit** pOtherUnit) | Checks if this unit's owner has more cities than the other unit's owner. |
 | **bool** | IsRangedSupportFire() | When attacking, does this unit perform a ranged attack before a melee attack? |

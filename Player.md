@@ -297,6 +297,7 @@
 | --- | --- | --- |
 | **void** | InitContractUnits(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **void** | InitNamedUnit(**UnitType** iUnitType, **string** sName, **int** iPlotX, **int** iPlotY, _opt_ **UnitAIType** iUnitAI = NO_UNITAI, **DirectionType** iDirection = NO_DIRECTION) | Similar to InitUnit, except a name can be specified. If the name and unit type exactly matches an entry in Unit_UniqueNames, and a unit with the name hasn't been created yet, the game will consider that as a great person name which has already been used. The game will also set the appropriate great work, if applicable. |
+| **bool** | IsActHostileTowardsHuman(**PlayerID** iPlayer) |
 | **bool** | IsAtPeace() | Excludes Barbarians. |
 | **bool** | IsAtPeaceAllMajors() |
 | **bool** | IsAtPeaceAllMinors() | Excludes Barbarians. |

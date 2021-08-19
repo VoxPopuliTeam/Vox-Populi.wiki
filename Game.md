@@ -102,6 +102,7 @@
 | **bool** | IsContractAvailable(**[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Method for JFDLC. |
 | **bool** | IsCorporationFounded(**CorporationType** iCorporation) | Has the corporation been founded already? |
 | **bool** | IsCustomModOption(**string** sOption) | Is specific option in the database table CustomModOptions activated (Value = 1)? |
+| **bool** | IsHideOpinionTable() | Is DIPLOAI_HIDE_OPINION_TABLE enabled (Value = 1) in DiploAIOptions.sql?
 | **bool** | IsHost() | Is the machine this game is running on the host? |
 | **bool** | IsInSomeReligion(_opt_ **BeliefType** iBelief = -1, _opt_ *PlayerID* iPlayer = -1) | Has some religion already claimed this belief? |
 | **bool** | IsPitbossHost() | Is the machine this game is running on the pitboss host? |

@@ -90,6 +90,7 @@
 | **int** | GetNumBuildingClass(**BuildingClassType** iBuildingClassType) | How many buildings belonging to building class type does the city have? |
 | **int** | GetNumGreatWorksFilled(**GreatWorkSlotType** iSlot) | How many great work slots of the specified type have been filled? |
 | **int** | GetNumPoliciesNeeded(**BuildingTypes** iBuilding) | How many policies does the player need to have for the building to be unlocked? |
+| **int** | GetNumTimesOwned(**PlayerID** iPlayer) | How many times has this player owned this city? |
 | **int** | GetNumTotalBuildings(_opt_ **bool** bSkipDummy = true, _opt_ **bool** bSkipWorldWonder = true, _opt_ **bool** bSkipNationalWonder = true) | Counts the total number of buildings in the city. Can be toggled to include dummy buildings, world wonders, and national wonders. |
 | **int** | GetOrganizedCrime() | Method for JFDLC. |
 | **int** | GetPlagueCounter() | Method for JFDLC. |

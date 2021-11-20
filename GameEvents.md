@@ -95,6 +95,7 @@
 ## G
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
+| Hook | | GameSave() | Event when the game is saved, though doesn't work on first autosave made on turn 0. Use to save/load tables. Needs EVENTS_GAME_SAVE set to 1. |
 | Value | **int** | GetDiploModifier(**int** iEvent, **PlayerID** iFromPlayer, **PlayerID** iToPlayer) | Event when trying to fetch the diplomatic modifier of the AI. Returning a value will add this to the modifier. |
 | Value | **int** | GetBombardRange(**PlayerID** iCityOwner, **CityID** iCity) | Checking for the city bombard range. Return a number to alter the range. Cannot be greater than MAX_CITY_ATTACK_RANGE as defined in Defines. Put a minus sign before the value to indicate indirect fire not allowed. | 
 | Value | **int** | GetBeliefToFound(**PlayerID** iPlayer, **ReligionType** iReligion) | AI player has founded a religion. Return a religion type to pick a bonus belief for the AI (4th belief, normally only allowed for Byzantium). |

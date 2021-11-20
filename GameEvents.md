@@ -224,7 +224,7 @@
 | Hook | | TileFeatureChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iPlotOwner, **FeatureType** iOldFeature, **FeatureType** iNewFeature) | The feature of a plot has been changed. |
 | Hook | | TileImprovementChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iPlotOwner, **ImprovementType** iOldImprovement, **ImprovementType** iNewImprovement, **bool** bPillaged) | There has been a change to the improvement on a plot. Triggered for a change of improvement types, pillaging, and repairing. |
 | Hook | | TileOwnershipChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iNewOwner, **PlayerID** iOldOwner) | A plot has changed owners. Note that this includes when the plot has no owner. |
-| Hook | | TileRevealed(**int** iPlotX, **int** iPlotY, **TeamID** iTeam, **TeamID** iFromTeam, **bool** bFirst) | A team has revealed a plot. bFirst is true if the team is the first major civilization to reveal the plot. iFromTeam does not appear to mean anything. |
+| Hook | | TileRevealed(**int** iPlotX, **int** iPlotY, **TeamID** iTeam, **TeamID** iFromTeam, **bool** bFirst, **PlayerID** iUnitOwner, **UnitID** iUnit) | A team has revealed a plot. bFirst is true if the team is the first major civilization to reveal the plot. iFromTeam is the team that owns the plot revealed. |
 | Hook | | TileRouteChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iPlotOwner, **RouteType** iOldRoute, **RouteType** iNewRoute, **bool** bPillaged) | The route on a plot has changed. Includes building, removing, pillaging, and reparing. |
 ## U
 | Category | Return | Event (parameters) | Description |

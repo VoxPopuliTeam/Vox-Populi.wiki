@@ -2,6 +2,8 @@
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
 | Value | **TechType** | AiOverrideChooseNextTech(**PlayerID** iPlayer, **bool** bFreeTech) | Sent to allow Lua to override the AI's choice of tech. bFreeTech = true to override the choice of free tech. |
+| Value | **int** | AiFlatApproachChange(**PlayerID** iPlayer, **ApproachType** iApproach) | Sent to allow lua to add to the AI's approach by a flat amount. For iApproach, WAR=0, HOSTILE, DECEPTIVE, GUARDED, AFRAID, NEUTRAL, FRIENDLY=6 |
+| Value | **int** | AiPercentApproachMod(**PlayerID** iPlayer, **ApproachType** iApproach) | Sent to allow lua to modify the AI's approach by a percent modifier. Return 0 for no modifier, 100 for +100% (double), etc. For iApproach, WAR=0, HOSTILE, DECEPTIVE, GUARDED, AFRAID, NEUTRAL, FRIENDLY=6. |
 | TestAll | **bool** | AreaCanHaveAnyResource(**PlayerID** iPlayer, **AreaID** iArea) | Sent to ascertain if an area can have civ specific resources. Return false to prevent the area from having civ specific resources. |
 ## B
 | Category | Return | Event (parameters) | Description |

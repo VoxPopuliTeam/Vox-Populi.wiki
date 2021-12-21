@@ -6,7 +6,7 @@ As of December 2021, almost all VP textures follow standards for compression, in
 * Use DXT5 when there are alpha gradients or transparency with rounded edges (e.g., UI elements)
 
 A bit more detail:
-* Large textures, such as leader backgrounds and splashscreens (wonders, projects, great works, etc.): These rarely have an alpha channel, and the game & VP use DXT1 for them. No mipmaps.
-* Model textures (units, improvements): DXT3 or DXT5, with mipmaps. You can follow Nutty when deciding between them, if in doubt, DXT5 is the safe option, this applies to all textures.
-* Icons on map (strategic view icons, unit flags, resource icons): DXT5 with mipmaps.
-* Icon atlases and static UI elements (action icons, fonticons): The game uses mostly 32-bit A8R8B8G8, but there are instances where DXT5 is used. Currently, VP uses A8R8B8G8, this may change if further testing with DXT5 reveals noticeable improvements on memory usage, as the loss in quality due to compression is not significant for small textures. No mipmaps in either case.
+* Large textures, such as leader backgrounds and splashscreens (wonders, projects, great works, etc.): These rarely have an alpha channel, and the game & VP use **DXT1 **for them. **No mipmaps**.
+* Model textures (units, improvements): **DXT3 or DXT5**, **with mipmaps**. You can follow Nutty when deciding between them, if in doubt, DXT5 is the safe option, this applies to all textures.
+* Icons on map (strategic view icons, unit flags, resource icons): **DXT5 with mipmaps**.
+* Icon atlases and static UI elements (action icons, fonticons): The game uses mostly 32-bit A8R8B8G8, but there are instances where DXT5 is used. Currently, VP uses **A8R8B8G8**, this may change if further testing with DXT5 reveals noticeable improvements on memory usage, as the loss in quality due to compression is not significant for small textures. **No mipmaps **in either case.

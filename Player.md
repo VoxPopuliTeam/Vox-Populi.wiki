@@ -24,6 +24,7 @@
 | **void** | ChangeReformCooldown(**int** iValue) | Method for JFDLC. |
 | **void** | ChangeReformCooldownRate(**int** iValue) | Method for JFDLC. |
 | **void** | ChangeSovereignty(**int** iValue) | Method for JFDLC. |
+| **int** | ChangeUnitSupplyFromExpendedGreatPeople() | Changes how much unit supply has been obtained by expending Great People |
 | **int** | CountAllFeature(**FeatureType** iFeature) | Counts the number of plots with the specified feature within the player's territory. |
 | **int** | CountAllImprovement(**ImprovementType** iImprovement, **bool** bOnlyCreated) | Counts the number of plots with the specified improvement within the player's territory. Can be toggled to count only the improvements created by this player. |
 | **int** | CountAllPlotType(**PlotType** iPlot) | Counts the number of plots with the specified type within the player's territory. |
@@ -228,6 +229,7 @@
 | **int** | GetUnhappinessFromCityScience() | Returns the sum of unhappiness due to science needs from all of the player's cities. |
 | **int** | GetUnhappinessFromCityStarving() | Returns the sum of unhappiness due starvation from all of the player's cities. |
 | **int** | GetUnhappinessFromWarWeariness() | What is the total unhappiness due to war weariness? |
+| **int** | GetUnitSupplyFromExpendedGreatPeople() | How much unit supply has been obtained by expending Great People? |
 | **int** | GetVassalDemandScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to demands made by the master. |
 | **int** | GetVassalFailedProtectScore(**PlayerID** iMaster) | Returns the opinion weight of this player towards the specified player due to failure of protection by the master. |
 | **int** | GetVassalGoldMaintenance() |

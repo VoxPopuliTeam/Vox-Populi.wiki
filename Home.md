@@ -39,7 +39,7 @@ Gazebo
 
 </details>
 
-### [Texture Guidelines](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/TextureGuidelines)
+### [Texture Guidelines](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Texture-Guidelines)
 
 ### Outdated
  - [Full Changelog](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Full-Changelog)

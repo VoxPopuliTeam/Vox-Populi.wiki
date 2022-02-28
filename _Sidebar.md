@@ -14,8 +14,10 @@
 - [Game](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Game)
 ### [Events](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Events)
 - [GameEvents](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/GameEvents)
+
 ## Types
- <details>
+<details>
+
  - [ActivityType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ActivityType)
  - [AdvancedActionType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/AdvancedActionType)
  - [AggressivePostureType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/AggressivePostureType)
@@ -23,9 +25,12 @@
  - [GreatWorkArtifactType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/GreatWorkArtifactType)
  - [LoyaltyStateType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/LoyaltyStateType)
  - [MajorCivOpinionType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MajorCivOpinionType)
- - [MinorCivPersonalityType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivPersonality Type)
+ - [MinorCivPersonalityType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/MinorCivPersonalityType)
  - [SpyResultType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/SpyResultType)
  - [StrengthType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/StrengthType)
  - [VassalTreatmentType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/VassalTreatmentType)
  - [WarDamageLevelType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/WarDamageLevelType)
- </details>
+
+</details>
+
+## [Texture Guidelines](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/TextureGuidelines)

@@ -4,10 +4,9 @@ If reporting a bug, please use the 'Issues' tab.
 Thanks!
 Gazebo
 
-## [Home](https://github.com/LoneGazebo/Community-Patch-DLL/wiki)
 - [Making meaningful reports](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Making-meaningful-reports)
-## [Lua API](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Lua-API)
-### [Instance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Instance)
+### [Lua API](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Lua-API)
+#### [Instance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Instance)
 - [City](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/City)
 - [Deal](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Deal)
 - [League](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/League)
@@ -16,12 +15,12 @@ Gazebo
 - [Team](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Team)
 - [TeamTech](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/TeamTech)
 - [Unit](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Unit)
-### [Static](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Static)
+#### [Static](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Static)
 - [Game](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Game)
-### [Events](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Events)
+#### [Events](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Events)
 - [GameEvents](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/GameEvents)
 
-## Types
+### Types
 <details>
 
  - [ActivityType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ActivityType)

@@ -1,7 +1,0 @@
-[ActivityType]()
-[AdvancedActionType]()
-[AggressivePostureType]()
-[Type]()
-[Type]()
-[Type]()
-[Type]()

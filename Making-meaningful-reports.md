@@ -1,25 +1,48 @@
-### Steps in brief.
+Bug reports go to the [Issues](https://github.com/LoneGazebo/Community-Patch-DLL/issues) tab, using the bug report form. The form asks for everything below; this page explains why each part matters and how to collect it. Balance ideas belong on the [forum](https://forums.civfanatics.com/forums/community-patch-project.497/), not in an issue.
 
-1. Make the title as succinct as possible.
-1. Describe in detail the exact settings that generated the error including ALL mods that you have active, beyond those of the project itself.
-1. If the error is of a graphical nature, stating whether you have EUI active or not will assist.
-1. Any screenshots supplied should clearly highlight the error and have no extraneous details to obscure the true culprit.
+### Steps in brief
+
+1. Use the latest version, and say which one you use (the Mods menu shows it in front of each mod's description, e.g. "(5.5.0)", and the installer's file name has it too).
+1. Say which components you installed: Vox Populi with or without EUI, Community Patch only, and whether it is the 43 civ version.
+1. Attach (or link) every other mod you use, not only their names. If you play a modpack, attach or link the modpack.
+1. Describe the steps that lead to the problem, what you expected and what happened instead.
+1. Attach a save from one turn before the problem.
+1. Attach the `Logs` folder, with logging turned on before the problem happened.
+1. For a crash to desktop, attach the `crashlogs` folder of the game installation.
+1. Screenshots should show the problem clearly. If an error message appeared, a screenshot of it helps too.
 
 ## Specifics to keep in mind
 
-### The Problem
-Simply stating you experienced a bug doesn't really help a great deal. The goal of reporting a bug is to get the bug fixed. The goal in creating an issue report should be to make it as easy as possible for the error to be found and eliminated. Since you're the one creating the report the onus is on you to provide as much detail as possible. Perhaps the setup you have is the difference, maybe the steps you took to get to that position were different to most users?
+### The problem
+Simply stating you experienced a bug doesn't really help a great deal. The goal of reporting a bug is to get the bug fixed, and a report should make it as easy as possible to find and remove the error. Perhaps your setup is the difference, or the steps you took to get to that position were different to most players'.
 
-### The Solution
-1. Include steps to reproduce the problem as reliably as possible
-1. Include what you expected to happen
-1. Include what actually happened
+### Steps to reproduce
+1. Include steps to reproduce the problem as reliably as possible.
+1. Include what you expected to happen.
+1. Include what actually happened.
 
-It is best to have a setup that matches the development setup as closely as possible, but since we want to __**play the game**__, that may not always be possible, so to ensure ALL details about the game are revealed, outline any other mods on top of the CBP package that you are running.
+When describing the steps, don't assume the reader knows what you are thinking. If there is more than one way to do what you did, describe the way YOU did it. Screenshots help, but a single shot may not show everything, so be generous with descriptions.
 
-When describing the problem and your steps to see this issue, try to avoid the assumption that the reader knows what you are thinking. By that I mean if there are more than one way to do what you are doing, outline the steps YOU took to get there. Sometimes this is where screenshots are used, because everyone has heard the adage about "a thousand words...". However, a single shot may not provide ALL the detail so please be liberal in your descriptions.
-> Remember, it costs nothing to write a report except your time and the time you spend may save the developers time in fixing it.
+### Save game
+Saves are in `Documents\My Games\Sid Meier's Civilization 5\Saves`. A save from one turn before the problem lets a developer watch it happen. To always have one, set Max Autosaves to 0 (keep all) and Turns Between Autosaves to 1 in the game options.
+
+### Logs
+The logs are in `Documents\My Games\Sid Meier's Civilization 5\Logs`. They are only useful if logging was turned on **before** the problem happened: see [how to enable logging](https://github.com/LoneGazebo/Community-Patch-DLL/blob/master/DEVELOPMENT.md#to-enable-logging-for-bug-reports). Zip the whole `Logs` folder.
+
+Logging makes turns slower, so you can turn it off again when you are not collecting logs for a report (see [Settings and performance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Settings-and-performance)).
+
+For a multiplayer problem such as a desync, attach the `Logs` folder of every player's computer if you can.
+
+### Crashes and error messages
+When the game crashes, or when a "An error in the code has occurred" message appears, the game writes these files to the `crashlogs` folder in the Civilization V installation folder (next to `CivilizationV.exe`):
+* `crashes.log`: what happened, with the version of the mod
+* `CvAssert.log` (if present): the error messages of this session
+* `CvMiniDump_<date>_<time>_<version>_<build>.dmp`: the crash dump
+
+Zip the `crashlogs` folder and attach it. More about crash dumps, including where they go and how to turn them off: [Minidump Guide](https://github.com/LoneGazebo/Community-Patch-DLL/blob/master/docs/minidumps.md).
+
+> Remember, it costs nothing to write a report except your time, and the time you spend may save the developers time in fixing it.
 
 ### Conclusion
-Writing reports about issues is a collaborative action. The steps you have taken are because you appreciate the work put forward in creating this package and want to help. So after posting your report be sure to return to see all instructions about the progress and possible solution.
+Writing reports about issues is a collaborative effort. After posting your report, check back for questions and progress on the fix.
 We all enjoy this mod and we all can share in its development.

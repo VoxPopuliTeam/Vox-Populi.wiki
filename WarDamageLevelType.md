@@ -1,3 +1,5 @@
+**This type is no longer used:** the methods that used it were removed together with the war damage levels (use Player:GetWarDamageValue instead). The table below is kept for older mods.
+
 The WarDamageLevelType pseudo-type is actually a regular integer. Pseudo-types do not exist in Lua, they only serve a documentation purpose on the wiki.
 
 | Value | Type |

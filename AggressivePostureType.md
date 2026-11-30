@@ -2,7 +2,6 @@ The AggressivePostureType pseudo-type is actually a regular integer. Pseudo-type
 
 | Value | Type |
 | --- | --- |
-| -1 | NO_AGGRESSIVE_POSTURE_TYPE |
 | 0 | AGGRESSIVE_POSTURE_NONE |
 | 1 | AGGRESSIVE_POSTURE_LOW |
 | 2 | AGGRESSIVE_POSTURE_MEDIUM |

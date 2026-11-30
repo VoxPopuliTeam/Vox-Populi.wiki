@@ -9,11 +9,11 @@ In the test game at turn 160 to 165 (higher is safer):
 | settings | DirectX 9 | DirectX 11 |
 |---|---|---|
 | low settings | 1.35 GB free | 1.3 GB free |
-| high settings | not measured | 1.3 GB free |
+| high settings | 1.3 GB free | 1.3 GB free |
 | everything at maximum | 1.1 GB free | 0.9 GB free |
-| everything at maximum, with the leader settings below | not measured | 1.05 GB free |
+| everything at maximum, with the leader settings below | 1.2 GB free | 1.05 GB free |
 
-* **Leader scenes:** at maximum settings, setting `LeaderTextureReduction = 1` and `MaxResidentScenes = 1` (in `GraphicsSettingsDX11.ini` or `GraphicsSettingsDX9.ini`, section `[LeaderheadSettings]`) left 120 to 160 MB more free memory. `MaxResidentScenes` is how many leader scenes the game keeps loaded; the maximum preset keeps all of them.
+* **Leader scenes:** at maximum settings, setting `LeaderTextureReduction = 1` and `MaxResidentScenes = 1` (in `GraphicsSettingsDX11.ini` or `GraphicsSettingsDX9.ini`, section `[LeaderheadSettings]`) left 90 to 160 MB more free memory. `MaxResidentScenes` is how many leader scenes the game keeps loaded; the maximum preset keeps all of them.
 * **DirectX 9 or 11:** at maximum settings, DirectX 9 left 0.15 to 0.2 GB more free memory than DirectX 11 (also in the 43 civ version). At lower settings the difference is small.
 * **No measurable effect** on free memory on a Huge map: GPU texture decompression, minimizing gray tiles, terrain page-in speed, terrain chunk caches and bicubic terrain tessellation.
 * **Maps larger than Huge** (from map scripts or mods): leave `TerrainUseAdvancedGPU` at 0. With it on, a test game on a 252 x 130 map had almost no free memory left after 10 turns (under 50 MB, twice), where the same game without it kept about 340 MB.

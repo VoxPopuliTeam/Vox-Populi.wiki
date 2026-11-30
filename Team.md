@@ -1,7 +1,7 @@
 ## C
 | Return | Method (arguments) | Description |
 | --- | --- | --- |
-| **bool** | CanBecomeVassal(**TeamID** iTeam) | Can this team become the specified team's vassal? |
+| **bool** | CanBecomeVassal(**TeamID** iTeam, _opt_ **bool** bIgnoreAlreadyVassal = false) | Can this team become the specified team's vassal? |
 | **bool** | CanEndVassal(**TeamID** iTeam) | Can this team stop being the specified team's vassal? |
 | **bool** | CanEndAllVassal() | Can this team stop being the vassal of someone? |
 | **bool** | CanLiberateVassal(**TeamID** iOtherTeam) | Can this team liberate their vassal, the other team? |
@@ -29,6 +29,7 @@
 | **int** | GetNumTurnsSinceVassalEnded(**TeamID** iTeam) | How many turns has it been since this team ended being the specified team's vassal? |
 | **int** | GetNumTurnsSinceVassalTaxSet(**PlayerID** iPlayer) | How many turns has it been since this team set the current vassal tax rate on the specified vassal player? |
 | **int** | GetNumVassals() | Returns the number of vassal of this team. |
+| **int** | GetRemainingDisengagementTurns(**TeamID** iIndex) |  |
 | **int** | GetTotalPopulationWhenVassalMade() | Returns this team's total population when it started becoming someone's vassal. |
 | **int** | GetTurnsSinceMeetingTeam(**TeamID** iOtherTeam) | How many turns have passed since this team met the other team?
 | **int** | GetVassalTax(**PlayerID** iPlayer) | Returns this team's vassal tax on the specified vassal player. |

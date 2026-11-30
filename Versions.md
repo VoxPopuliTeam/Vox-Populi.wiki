@@ -1,3 +1,5 @@
+> **Archive:** this page covers July 2014 and is kept for history. It does not describe the current version. Current releases and their notes are on the [Releases page](https://github.com/LoneGazebo/Community-Patch-DLL/releases).
+
 # Table of Contents
 * [18/7/2014 (Operation Dullness 3)](#1872014-operation-dullness-3)
 * [17/7/2014 (Operation Dullness 2)](#1772014-operation-dullness-2)

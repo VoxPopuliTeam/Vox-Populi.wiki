@@ -6,4 +6,4 @@ The SpyResultType pseudo-type is actually a regular integer. Pseudo-types do not
 | 1 | SPY_RESULT_DETECTED | A spy was detected in the city, but the defensive player can't tell which player. |
 | 2 | SPY_RESULT_IDENTIFIED | A spy was detected and identified in the city. |
 | 3 | SPY_RESULT_KILLED | A spy was detected, identified, and killed in the city. |
-| 4 | SPY_RESULT_ELIMINATED| A spy was detected, identified, and killed in the city, in such an embarrassing way that another spy won't be recruited. |
+| 4 | SPY_RESULT_KILLED_NOT_IDENTIFIED | A spy was detected and killed in the city, but the defensive player can't tell which player it belonged to. |

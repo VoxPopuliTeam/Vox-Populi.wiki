@@ -1,5 +1,6 @@
 ## [Home](https://github.com/LoneGazebo/Community-Patch-DLL/wiki)
 - [Making meaningful reports](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Making-meaningful-reports)
+- [Settings and performance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Settings-and-performance)
 ## [Lua API](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Lua-API)
 ### [Instance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Instance)
 - [City](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/City)
@@ -34,3 +35,11 @@
 </details>
 
 ### [Texture Guidelines](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Texture-Guidelines)
+
+### Design notes
+ - [Linked and group movement](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Linked-and-Group-Movement---How-it-works) (2022; now a separate mod)
+
+### Outdated
+ - [Full Changelog](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Full-Changelog)
+ - [Versions](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Versions)
+ - [Leader Balance Wiki](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Leader-Balance-Wiki)

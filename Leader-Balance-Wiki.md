@@ -1,3 +1,5 @@
+> **Archive:** this page covers 2015 and is kept for history. It does not describe the current version. Current releases and their notes are on the [Releases page](https://github.com/LoneGazebo/Community-Patch-DLL/releases).
+
 Leader Balance Wiki - Used by the community to hash out ideas on the future of Civ 5's leaders.
 
 # **IMPORTANT: PLEASE DO NOT REMOVE SUGGESTIONS! ADD YOURS AFTER THE EXISTING ONES.**

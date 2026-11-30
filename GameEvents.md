@@ -10,9 +10,9 @@
 | --- | --- | --- | --- |
 | TestAll | **bool** | BarbariansCanFoundCamp(**int** iPlotX, **int** iPlotY) | Sent when checking if a plot is a valid location to create a barbarian camp. Return false to make the check invalid. |
 | Hook | | BarbariansCampFounded(**int** iPlotX, **int** iPlotY) | A barbarian camp has been founded. |
-| Hook | | BarbariansCampCleared(**int** iPlotX, **int** iPlotY) | A barbarian camp has been cleared. |
+| Hook | | BarbariansCampCleared(**int** iPlotX, **int** iPlotY, **PlayerID** iPlayer) | A barbarian camp has been cleared. iPlayer is the player who cleared it. |
 | TestAll | **bool** | BarbariansCampCanSpawnUnit(**int** iPlotX, **int** iPlotY) | Sent when checking if a barbarian camp can spawn units. Return false to prevent the camp at the plot from spawning units. |
-| Value | **UnitType** | BarbariansCampGetSpawnUnit(**int** iPlotX, **int** iPlotY) | Called when determining what unit to spawn for a barbarian camp. Return a unit type ID to force a unit type to be spawned. |
+| Value | **UnitType** | BarbariansCampGetSpawnUnit(**int** iPlotX, **int** iPlotY, **UnitType** iPrefUnitType) | Called when determining what unit to spawn for a barbarian camp. iPrefUnitType is the unit the game has chosen. Return a unit type ID to force a unit type to be spawned. |
 | Hook | | BarbariansSpawnedUnit(**int** iPlotX, **int** iPlotY, **UnitType** iUnitType) | A barbarian camp has spawned a unit. |
 | Value | **int** | BattleDamageDelta(**int** iRole, **int** iBaseDamage) | Sent when battle damage is being calculated. Allows the modder to increase or decrease the amount of damage dealt. For iRole, 0 = attacker, 1 = defender, 2 = interceptor. |
 | Hook | | BattleFinished() |
@@ -28,21 +28,27 @@
 | TestAll | **bool** | CanHavePromotion(**PlayerID** iUnitOwner, **UnitID** iUnit, **PromotionType** iPromotion) | Checking if a unit can have a specific promotion. Return false to disable the promotion for the unit. Deprecated, use UnitCanHavePromotion. |
 | TestAll | **bool** | CanHaveUpgrade(**PlayerID** iUnitOwner, **UnitID** iUnit, **UnitClassType** iUnitClassType, **UnitType** iUnitType) | Checking if the unit can be upgraded to the specified unit class type and unit type. Return false to disable. Deprecated, use UnitCanHaveUpgrade. |
 | TestAny | **bool** | CanLoadAt(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Sent to ascertain if a unit can be loaded at a certain plot. Load is a discontinued logic for loading units into transports, that may be enabled by mods in the future. Use CanRebaseTo instead. |
+| TestAll | **bool** | CanMakeVassal(**TeamID** iToTeam, **TeamID** iFromTeam) | Checking if a vassalage deal between the two teams is possible. Return false to forbid. |
 | TestAll | **bool** | CanMoveInto(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bAttack, **bool** bDeclareWar) | Sent to ascertain if a player's unit can move into a given plot. Return false to stop the unit from moving into the plot. VERY, VERY CPU INTENSIVE!!! |
 | TestAll | **bool** | CannotParadropFrom(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Return true to prevent a unit from paradropping from a plot which is normally allowed. |
 | TestAny | **bool** | CanParadropFrom(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Return true to allow a unit to paradrop from a plot which is normally not allowed. |
 | TestAll | **bool** | CanRazeOverride(**PlayerID** iPlayer, **CityID** iCity) | Checking if a player is allowed to raze a city. Return true to force allow. |
 | TestAny | **bool** | CanRebaseInCity(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Event when checking if a unit can rebase to a city. Return true to allow a unit to rebase to a city it normally cannot. |
 | TestAny | **bool** | CanRebaseTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bIsCity) | Event when checking if a unit can rebase to a plot. A more general version of CanRebaseInCity. Return true to allow a unit to rebase to a plot it normally cannot. |
+| TestAny | **bool** | CanSealiftFrom(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Sent when checking if a unit can sealift from a certain plot. Return true to enable sealifting from the plot. Requires EVENTS_SEALIFT. |
+| TestAny | **bool** | CanSealiftTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Sent when checking if a unit can sealift to a certain plot. Return true to enable sealifting to the plot. Requires EVENTS_SEALIFT. |
 | Hook | | CapitalChanged(**PlayerID** iPlayer, **CityID** iNewCapital, **CityID** iOldCapital) |
+| Hook | | ChangeGoldenAgeProgressMeter(**PlayerID** iPlayer, **int** iChangeTimes100) | The golden age progress meter of a player has grown by iChangeTimes100 (in hundredths of a point). Only sent for increases. Requires ISKA_GOLDENAGEPOINTS_TO_PRESTIGE. |
 | Hook | | CircumnavigatedGlobe(**TeamID** iTeam) | Called when someone first circumnavigates the globe. |
 | Hook | | CityBeginsWLTKD(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY, **int** iChange) | A city has began celebrating 'We Love The King Day'. iChange is the change in number of turns. |
 | Hook | | CityBoughtPlot(**PlayerID** iCityOwner, **CityID** iCity, **int** iPlotX, **int** iPlotY, **bool** bGold,  **bool** bCulture) | Event sent when a city acquires a plot. Contrary to what the name suggests, includes both bought plots and plots acquired due to culture. |
 | TestAll | **bool** | CityCanAcquirePlot(**PlayerID** iCityOwner, **CityID** iCity, **int** iPlotX, **int** iPlotY) | Event for checking if a city can acquire a plot, whether using gold or culture. Return false to make this plot unobtainable by the city. |
 | TestAny | **bool** | CityCanAirlift(**PlayerID** iCityOnwer, **CityID** iCity) | Event when checking if a city can be used to airlift to or from. Return true to force allow cities for airlift. |
+| TestAny | **bool** | CityCanSealift(**PlayerID** iCityOwner, **CityID** iCity) | Event when checking if a city can be used to sealift to or from. Return true to force allow. Requires EVENTS_CITY_SEALIFT. |
 | TestAny | **bool** | CityConnected(**PlayerID** iCityOwner, **int** iCityX, **int** iCityY, **int** iToCityX, **int** iToCityY, **bool** bDomestic) | Event to determine if city is connected by an alternate (Lua based) route. bDomestric is true for direct (land connection), false for indirect (sea connection). Return true to connect the two cities (requires the CityConnections event with return true to work). |
 | TestAny | **bool** | CityConnections(**PlayerID** iCityOwner, **bool** bDomestic) | Event to determine if we support alternative (Lua based) route types. bDomestric is true for direct (land connection), false for indirect (sea connection). Return true to enable the CityConnected event. |
 | Hook | | CityConstructed(**PlayerID** iCityOwner, **CityID** iCity, **BuildingType** iBuilding, **bool** bGold, **bool** bFaith) | Event when a city has constructed a building. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
+| Hook | | CityConvertsPantheon(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY) | The pantheon of its owner has spread to a city. |
 | Hook | | CityCreated(**PlayerID** iCityOwner, **CityID** iCity, **ProjectType** iProject, **bool** bGold, **bool** bFaith) | Event when a city has created a project. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
 | Hook | | CityEndsWLTKD(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY, 0) | A city has stopped celebrating 'We Love The King Day'. the last parameter is always a 0.
 | Hook | | CityEventActivated(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | A city event has been activated. |
@@ -51,16 +57,20 @@
 | Hook | | CityEventChoiceActivated(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | A player has selected a city event choice. |
 | TestAll | **bool** | CityEventChoiceCanTake(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | Checking if a player can choose a city event choice. Return false to forbid. |
 | Hook | | CityEventChoiceEnded(**PlayerID** iCityOwner, **CityID** iCity, **CityEventChoiceType** iEventChoice) | A city event choice has ended. |
-| Value | **int** | CityFlipChance(**CityID** iCity, **PlayerID** iPlayer) | Determining which city is the next to revolt for the player. Return a value to modify the likelihood for a city. |
-| Hook | | CityFlipped(**City** pCity, **PlayerID** iRecipientPlayer, **PlayerID** iPreviousOwner) | A city has revolted and changed owners. |
-| Value | **int** | CityFlipRecipientChance(**CityID** iCity, **PlayerID** iCityOwner, **PlayerID** iRecipientPlayer) | Calculating the chance of each player receiving a revolting city. Return a value to modify the chance for a player. |
+| Hook | | CityExtendsWLTKD(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY, **int** iChange) | A city already celebrating 'We Love The King Day' has had its celebration extended by iChange turns. |
+| Value | **int** | CityFlipChance(**CityID** iCity, **PlayerID** iPlayer, _opt_ **PlayerID** iRecipientPlayer) | Determining which city is the next to revolt for the player. Return a value to modify the likelihood for a city. The game also sends this event with a third argument, iRecipientPlayer, when calculating the chance of each player receiving the revolting city (see CityFlipRecipientChance); a handler can tell the two apart by whether iRecipientPlayer is nil. |
+| Hook | | CityFlipped(**City** pCity, **PlayerID** iRecipientPlayer, **PlayerID** iPreviousOwner) | A city has revolted and changed owners. The first argument is currently an internal value, not a City object. |
+| Value | **int** | CityFlipRecipientChance(**CityID** iCity, **PlayerID** iCityOwner, **PlayerID** iRecipientPlayer) | Calculating the chance of each player receiving a revolting city. Return a value to modify the chance for a player. Currently sent under the name CityFlipChance (with three arguments), not under this name. |
 | Hook | | CityInvestedBuilding(**PlayerID** iCityOwner, **CityID** iCity, **BuildingClassType** iBuildingClass, true) | A city has invested in a building. The last parameter is always true. |
 | Hook | | CityInvestedUnit(**PlayerID** iCityOwner, **CityID** iCity, **UnitClassType** iUnitClass, true) | A city has invested in a unit. The last parameter is always true.
 | Hook | | CityPrepared(**PlayerID** iCityOwner, **CityID** iCity, **SpecialistType** iSpecialist, **int** iChange, **int** iThreshold) | Event when a city gains great person points each turn (so does not include points from external sources). iChange is the amount gained that turn, iThreshold is the total amount of points needed for the next great person to spawn. |
+| Hook | | CityPuppeted(**PlayerID** iCityOwner, **CityID** iCity) | A city has been made a puppet. |
 | Hook | | CityRazed(**PlayerID** iCityOwner, **int** iPlotX, **int** iPlotY) | A city has been completely razed. |
 | Hook | | CitySoldBuilding(**PlayerID** iCityOwner, **CityID** iCity, **BuildingType** iBuilding) | Event when a city sells a building. |
 | Hook | | CityTrained(**PlayerID** iCityOwner, **CityID** iCity, **UnitType** iUnit, **bool** bGold, **bool** bFaith) | Event when a city has trained a unit. bGold for gold purchased (gold invest does not count), bFaith for faith purchase. |
 | Hook | | CityProjectComplete(**PlayerID** iCityOwner, **CityID** iCity, **ProjectType** iProject) | Event when a project is created. Essentially the same as the CityCreated event but with less options (this event happens immediately before CityCreated). Use that one instead. |
+| Hook | | CombatEnded(**PlayerID** iAttackingPlayer, **UnitID** iAttackingUnit, **int** iAttackerDamage, **int** iAttackerFinalDamage, **int** iAttackerMaxHP, **PlayerID** iDefendingPlayer, **UnitID** iDefendingUnit, **int** iDefenderDamage, **int** iDefenderFinalDamage, **int** iDefenderMaxHP, **PlayerID** iInterceptingPlayer, **UnitID** iInterceptingUnit, **int** iInterceptorDamage, **int** iPlotX, **int** iPlotY) | A combat has been resolved. Requires EVENTS_RED_COMBAT and EVENTS_RED_COMBAT_ENDED. |
+| Hook | | CombatResult(**PlayerID** iAttackingPlayer, **UnitID** iAttackingUnit, **int** iAttackerDamage, **int** iAttackerFinalDamage, **int** iAttackerMaxHP, **PlayerID** iDefendingPlayer, **UnitID** iDefendingUnit, **int** iDefenderDamage, **int** iDefenderFinalDamage, **int** iDefenderMaxHP, **PlayerID** iInterceptingPlayer, **UnitID** iInterceptingUnit, **int** iInterceptorDamage, **int** iPlotX, **int** iPlotY) | The result of a combat is known, before it is applied. Requires EVENTS_RED_COMBAT and EVENTS_RED_COMBAT_RESULT. |
 | TestAll | **bool** | ConquerorValidBuilding(**PlayerID** iCityOwner, **CityID** iCity, **PlayerID** iPlayer, **BuildingType** iBuilding) | Checking if a building is valid to be kept after iPlayer conquers a city. Return false to forbid. |
 | Hook | | ContractEnded(**PlayerID** iPlayer, **[ContractType](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/ContractType)** iContract) | Event for JFDLC. A contract has ended. |
 | Hook | | ContractsRefreshed() | Event for JFDLC. Game has updated all contracts in the current game. |
@@ -68,7 +78,7 @@
 | TestAny | **bool** | CustomMissionCompleted(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) |
 | Value | **int** | CustomMissionCameraTime(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) | Return 0, 1, 5, or 10. |
 | Value | **int** | CustomMissionDoStep(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) | Return 0 = no action, 1 = action, 2 = done, 3 = action and done. |
-| TestAny | **bool** | CustomMissionPossible(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags = 0, **int** iTurn = -1) | Return true to enable the custom mission. |
+| TestAny | **bool** | CustomMissionPossible(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn, **int** iPlotX, **int** iPlotY, **bool** bTestVisible) | Return true to enable the custom mission. |
 | Value | **int** | CustomMissionStart(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) | Return 1 to start the custom mission. |
 | Value | **int** | CustomMissionSetActivity(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) | Return 0 = no action, 1 = action, 2 = done, 3 = action and done. |
 | Value | **int** | CustomMissionTargetPlot(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iMission, **int** iData1, **int** iData2, **int** iFlags, **int** iTurn) | Return the plot index. |
@@ -85,7 +95,7 @@
 | Hook | | EspionageResult(**PlayerID** iSpyOwner, **int** iSpyIndex, **int** iSpyResult, **int** iCityX, **int** iCityY) | Hook for the result of a spy action. For spy result, 0 = undetected, 1 = detected, 2 = identified, 3 = killed, 4 = eliminated. |
 | Hook | | ElectionResultSuccess(**PlayerID** iSpyOwner, **int** iSpyIndex, **int** iInfluenceGained, **int** iCityX, **int** iCityY) | Event when an election is successfully rigged by a player. City coordinates are of the city state's capital. |
 | Hook | | ElectionResultFailure(**PlayerID** iPlayer, **int** iSpyIndex, **int** iInfluenceLost, **int** iCityX, **int** iCityY) | Event when another player rigged an election. iSpyIndex is -1 if the player does not have a spy in the city state. |
-| Hook | | EspionageNotificationData(**int** iCityX, **int** iCityY, **PlayerID** iAttackingPlayer, **int** iDefendingPlayer, **int** iSpyResult, **TechType** iStolenTech, **BuildingType** iSabotagedBuilding, **UnitType** iSabotagedUnit, **bool** bUnrest, **int** iStolenGold, **int** iStolenScience, **bool** bRebel, **int** iStolenGreatWork) | Event after another player's spy action. For spy result, 0 = undetected, 1 = detected, 2 = identified, 3 = killed, 4 = eliminated. |
+| Hook | | EspionageNotificationData(**int** iCityX, **int** iCityY, **PlayerID** iAttackingPlayer, **int** iDefendingPlayer, **int** iSpyResult, **TechType** iStolenTech, **BuildingType** iSabotagedBuilding, **UnitType** iSabotagedUnit, **bool** bUnrest, **int** iStolenGold, **int** iStolenScience, **bool** bRebel, **int** iStolenGreatWork) | Event after another player's spy action. For spy result, 0 = undetected, 1 = detected, 2 = identified, 3 = killed, 4 = eliminated. Currently only the first seven arguments carry data. |
 | Hook | | EspionageState(**PlayerID** iSpyOwner, **int** iSpyIndex, **int** iSpyResult, **int** iCityX, **int** iCityY) | Event when a spy's state is set. For spy state, 0 = unassigned, 1 = travelling, 2 = surveillance, 3 = gathering intel, 4 = preparing heist, 5 = rigging election, 6 = counter intelligience, 7 = making introductions, 8 = schmoozing, 9 = dead, 10 = terminated. |
 | Hook | | EventActivated(**PlayerID** iPlayer, **EventType** iEvent) | An event has been activated. |
 | TestAll | **bool** | EventCanActivate(**PlayerID** iPlayer, **EventType** iEvent) | Checking if an event is valid. Return false to prevent the event from activating. |
@@ -93,7 +103,7 @@
 | Hook | | EventChoiceActivated(**PlayerID** iPlayer, **EventChoiceType** iEventChoice) | A player has selected an event choice. |
 | TestAll | **bool** | EventChoiceCanTake(**PlayerID** iPlayer, **EventType** iEvent) | Checking if a player can choose an event choice. Return false to forbid. |
 | Hook | | EventChoiceEnded(**PlayerID** iPlayer, **EventChoiceType** iEventChoice) | An event choice has ended. |
-| Hook | | EventUnitCreated(**PlayerID** iPlayer, **EventChoiceType** or **CityEventChoiceType** iEventChoice | A unit has been created due to selecting a certain event choice. |
+| Hook | | EventUnitCreated(**PlayerID** iPlayer, **EventChoiceType** or **CityEventChoiceType** iEventChoice, **int** iUnit) | A unit has been created due to selecting a certain event choice. The third argument is currently an internal value, not the unit's ID. |
 ## G
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -128,10 +138,11 @@
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
 | Hook | | MakePeace(**PlayerID** iOriginatingPlayer, **TeamID** iTeam, **bool** bPacifier) | Player has made peace with a team. bPacifier seems to always be true. |
-| Hook | | MinorAlliesChanged(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer **bool** bIsAlly, **int** iOldFriendship, **int** iNewFriendship) | The ally of a city state has changed. |
-| Hook | | MinorFriendsChanged(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer **bool** bIsAlly, **int** iOldFriendship, **int** iNewFriendship) | The friends of a city state have changed. |
+| Hook | | MinorAlliesChanged(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer, **bool** bIsAlly, **int** iOldFriendship, **int** iNewFriendship) | The ally of a city state has changed. |
+| Hook | | MinorFriendsChanged(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer, **bool** bIsFriend, **int** iOldFriendship, **int** iNewFriendship) | The friends of a city state have changed. |
 | Hook | | MinorGift(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer, **int** iGift, **int** iFriendshipBoost, 0, **bool** bFirstMajorCiv, false, **string** szTxtKeySuffix | A city state has gifted a player something due to first meeting. szTxtKeySuffix will indicate the type of gift. iGift can be 0. |
 | Hook | | MinorGiftUnit(**PlayerID** iMinorPlayer, **PlayerID** iMajorPlayer, **UnitType** iUnitType) | A city state has gited a civilization a unit. |
+| TestAll | **bool** | MustAbortAttack(**PlayerID** iAttackingPlayer, **UnitID** iAttackingUnit, **int** iAttackerDamage, **int** iAttackerFinalDamage, **int** iAttackerMaxHP, **PlayerID** iDefendingPlayer, **UnitID** iDefendingUnit, **int** iDefenderDamage, **int** iDefenderFinalDamage, **int** iDefenderMaxHP, **PlayerID** iInterceptingPlayer, **UnitID** iInterceptingUnit, **int** iInterceptorDamage, **int** iPlotX, **int** iPlotY) | Sent before a combat result is applied. Return true to abort the attack. Requires EVENTS_RED_COMBAT and EVENTS_RED_COMBAT_ABORT. |
 ## N
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -140,10 +151,10 @@
 ## O
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
-| TestAny | **bool** | OverrideAIEvent(**PlayerID** iPlayer, **EventType** iEvent) | An event has started for the AI. Return true to prevent the AI from making a choice. |
+| TestAll | **bool** | OverrideAIEvent(**PlayerID** iPlayer, **EventType** iEvent) | An event has started for the AI. Return true to prevent the AI from making a choice. |
 | TestAny | **bool** | OverrideAIEventChoice(**PlayerID** iPlayer, **EventType** iEvent) | Determining the best choice for the event type. Return true to prevent the AI from making a choice. |
-| TestAny| **bool** | OverrideAICityEvent(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | A city event has started for the AI. Return true to prevent the AI from making a choice. |
-| TestAny| **bool** | OverrideAICityEventChoice(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | Determining the best choice for the city event type. Return true to prevent the AI from making a choice. |
+| TestAll | **bool** | OverrideAICityEvent(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | A city event has started for the AI. Return true to prevent the AI from making a choice. |
+| TestAll | **bool** | OverrideAICityEventChoice(**PlayerID** iCityOwner, **CityID** iCity, **CityEventType** iCityEvent) | Determining the best choice for the city event type. Return true to prevent the AI from making a choice. |
 ## P
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -154,7 +165,7 @@
 | Hook | | PlaceResource(**PlayerID** iPlayer, **ResourceType** iResource, **int** iCount, **int** iCityX, **int** iCityY) | A player's civilization's unique luxuries have been place. In the unmodded game, this will be triggered by Indonesia. |
 | Hook | | PlayerAdoptsCurrency(**PlayerID** iPlayer, **int** iNewCurrency, **int** iOldCurrency) | Hook for JFDLC. |
 | Hook | | PlayerAdoptsGovernment(**PlayerID** iPlayer, **int** iGovernment) | Hook for JFDLC. |
-| Hook | | PlayerAnarchyBegins(**PlayerID** iPlayer, **bool** bBegin, **int** iTurn) | Anarchy has began or ended (contrary to the name) for a player. bBegin is true for beginning, false for ending. iTurn is the number of anarchy turns if beginning, or 0 if ending. |
+| Hook | | PlayerAnarchyBegins(**PlayerID** iPlayer, **int** iBegin, **int** iTurn) | Anarchy has began or ended (contrary to the name) for a player. iBegin is 1 for beginning and 0 for ending (a number, not a boolean: Lua treats 0 as true, so compare with 1). iTurn is the number of anarchy turns if beginning, or 0 if ending. |
 | Hook | | PlayerBoughtOut(**PlayerID** iMajor, **PlayerID** iMinor) | A player has bought the city state. In the unmodded game, this is triggered by Austria's trait and Merchants of Venice. |
 | Hook | | PlayerBuilding(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild, **bool** bStarting) | Player is building an improvement, route, etc. Triggers every turn the build is happening. |
 | Hook | | PlayerBuilt(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **BuildType** iBuild) | Player has finished a build. |
@@ -168,13 +179,15 @@
 | TestAll | **bool** | PlayerCanBullyUnit(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can demand a unit from a city state. Return false to forbid. 
 | TestAll | **bool** | PlayerCanBuyOut(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player can buy a city state. Applicable for Austria and Venice in the unmodded game. Return false to forbid. |
 | TestAll | **bool** | PlayerCanCreateTradeRoute(**PlayerID**  iFromPlayer, **CityID** iFromCity, **PlayerID** iToPlayer, **CityID** iToCity, **DomainType** iDomain, **int** iConnectionType)  | Checking if a player can create a trade route between two cities. For iConnectionType, 0 = international, 1 = food, 2 = production, 3 = wonder bonus from resource, 4 = domestic gold.  Return false to forbid. |
+| Hook | | PlayerEndTurnCompleted(**PlayerID** iPlayer) | A player has completed ending their turn. Requires EVENTS_RED_TURN. |
+| Hook | | PlayerEndTurnInitiated(**PlayerID** iPlayer) | A player has started ending their turn. Requires EVENTS_RED_TURN. |
 | Hook | | PlayerTradeRouteCompleted(**PlayerID**  iFromPlayer, **CityID** iFromCity, **PlayerID** iToPlayer, **CityID** iToCity, **DomainType** iDomain, **int** iConnectionType) | A trade route has completed. |
 | TestAll | **bool** | PlayerCanDeclareWar(**PlayerID** iOriginatingPlayer, **TeamID** iTeam) | Checking if a player can declare war on a team. Return false to forbid. |
 | TestAll | **bool** | PlayerCanFoundCity(**PlayerID** iPlayer, **int** iPlotX, **int** iPlotY) | Checking if a player can found a city at a plot. Return false to forbid. |
 | TestAny | **bool** | PlayerCanFoundCityRegardless(**PlayerID** iPlayer, **int** iPlotX, **int** iPlotY) | Checking if a player can found a city at a plot. Return true to force allow. |
 | TestAll | **bool** | PlayerCanFoundPantheon(**PlayerID** iPlayer) | Checking if a player can found a pantheon. Return false to forbid. |
 | TestAll | **bool** | PlayerCanFoundReligion(**PlayerID** iPlayer, **CityID** iCity) | Checking if a player can found a religion with iCity as the holy city. Return false to forbid. |
-| TestAll | **bool** | PlayerCanGiftGold(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a civilization can gift gold to a city state. Return false to forbid. |
+| TestAll | **bool** | PlayerCanGiftGold(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a civilization can gift gold to a city state. Return false to forbid. Not sent by the game at present. |
 | TestAll | **bool** | PlayerCanGiftImprovement(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a civilization is allowed to gift an improvement to a city state. Gifting here refers to when done through the diplomacy window, rather than using a unit to build in the city state's territory directly. Return false to forbid. |
 | TestAll | **bool** | PlayerCanGiftUnit(**PlayerID** iMajor, **PlayerID** iMinor, **UnitID** iUnit) | Checking if a civilization is allowed to gift a unit to a city state. Return false to forbid. |
 | TestAll | **bool** | PlayerCanHaveBelief(**PlayerID** iPlayer, **BeliefType** iBelief) | Checking if a player is allowed to have a certain belief as a pantheon. Use event ReligionCanHaveBelief instead to for beliefs other than pantheons. Return false to forbid. |
@@ -186,7 +199,7 @@
 | TestAll | **bool** | PlayerCanRemoveHeresy(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Checking if a player is allowed to use an inquisitor. Return false to forbid. |
 | TestAll | **bool** | PlayerCanRevoke(**PlayerID** iMajor, **PlayerID** iMinor) | Checking if a player is allowed to revoke its pledge of protection towards a city state. Return false to forbid. |
 | TestAll | **bool** | PlayerCanSpreadReligion(**PlayerID** iPlayer, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Checking if a player is allowed to spread religion. Return false to forbid. |
-| TestAll | **bool** | PlayerCanTransitMinorCity(**PlayerID** iPlayer, **PlayerID** iMinor, **CityID** iCity, **int** iPlotX, **int** iPlotY) | Checking if a player is allowed to pass through a city state's city. This event is called rather than UnitCanTransitMinorCity when the game does not check for a specific unit (which is most of the time). Return false to forbid. |
+| TestAll | **bool** | PlayerCanTransitMinorCity(**PlayerID** iPlayer, **PlayerID** iMinor, **CityID** iCity, **int** iPlotX, **int** iPlotY) | Checking if a player is allowed to pass through a city state's city. This event is called rather than UnitCanTransitMinorCity when the game does not check for a specific unit (which is most of the time). Return false to forbid. Not sent by the game at present. |
 | Hook | | PlayerDoneTurn(**PlayerID** iPlayer) | A player has finished its turn. Unlike PlayerDoTurn, which is called at the start of a turn. |
 | Hook | | PlayerGifted(**PlayerID** iMajor, **PlayerID** iMinor, **int** iGold, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY) | A civilization has gifted something to a city state. Parameters which are not applicable will have a value of -1. Plot coordinates refer to gifted improvements only. |
 | Hook | | PlayerGoldenAge(**PlayerID** iPlayer,  **bool** bStart, **int** iTurns) | Golden age related hook. If a player has started a golden age, or has its golden age turns increased, bStart = true and iTurns = the increase in golden age turns. If a player has ende a golden age, bStart = false and iTurns = 0. |
@@ -200,6 +213,7 @@
 | Hook | | PlayerStateReligionChanged(**PlayerID** iPlayer, **ReligionType** iNewStateReligion, -1) | Event for JFDLC. Player has changed state religion. |
 | TestAll | **bool** | PlotCanImprove(**int** iPlotX, **int** iPlotY, **ImprovementType** iImprovement) | Checking if a plot is allowed to have an improvement. Return false to forbid. |
 | Hook | | ProvinceLevelChanged(**PlayerID** iPlayer, **CityID** iCity, **int** iOldLevel, **int** iNewLevel) | Event for JFDLC. A city's province level has changed. |
+| Hook | | PushingMissionTo(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **int** iData2) | The selected unit is being given a mission to a plot. Requires EVENTS_RED_COMBAT and EVENTS_RED_COMBAT_MISSION. |
 ## R
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -228,6 +242,7 @@
 | Hook | | TileOwnershipChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iNewOwner, **PlayerID** iOldOwner) | A plot has changed owners. Note that this includes when the plot has no owner. |
 | Hook | | TileRevealed(**int** iPlotX, **int** iPlotY, **TeamID** iTeam, **TeamID** iFromTeam, **bool** bFirst, **PlayerID** iUnitOwner, **UnitID** iUnit) | A team has revealed a plot. bFirst is true if the team is the first major civilization to reveal the plot. iFromTeam is the team that owns the plot revealed. |
 | Hook | | TileRouteChanged(**int** iPlotX, **int** iPlotY, **PlayerID** iPlotOwner, **RouteType** iOldRoute, **RouteType** iNewRoute, **bool** bPillaged) | The route on a plot has changed. Includes building, removing, pillaging, and reparing. |
+| Hook | | TurnComplete(**PlayerID** iActivePlayer) | The active player's turn has been completed. Requires EVENTS_RED_TURN. |
 ## U
 | Category | Return | Event (parameters) | Description |
 | --- | --- | --- | --- |
@@ -239,13 +254,13 @@
 | TestAll | **bool** | UnitCanHaveUpgrade(**PlayerID** iUnitOwner, **UnitID** iUnit, **UnitClassType** iUnitClassType, **UnitType** iUnitType) | Checking if the unit can be upgraded to the specified unit class type and unit type. Return false to forbid. |
 | TestAll | **bool** | UnitCanPillage(**PlayerID** iUnitOwner, **UnitID** iUnit, **ImprovementType** iImprovement, **RouteType** iRoute) | Checking if a unit is allowed to pillage an improvement or route (or a combination of both). Return false to forbid. |
 | TestAny | **bool** | UnitCanRangeAttackAt(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bNeedWar) | Checking if a unit (including air units) is allowed to perform a range attack, with a specific plot as the target. Return true to force allow. Use in conjunction with UnitRangeAttackAt to allow range attacking at normally forbidden plots. |
-| TestAll | **bool** | UnitCanTransitMinorCity(**Player** iUnitOwner, **UnitID** iUnit, **PlayerID** iMinor, **CityID** iCity, **int** iPlotX, **int** iPlotY) | Checking if a unit is allowed to pass through a city state's city. This event is called rather than PlayerCanTransitMinorCity when the game is checking for a specific unit. This event does not appear to get triggered compared to PlayerCanTransitMinorCity. Return false to forbid. |
+| TestAll | **bool** | UnitCanTransitMinorCity(**Player** iUnitOwner, **UnitID** iUnit, **PlayerID** iMinor, **CityID** iCity, **int** iPlotX, **int** iPlotY) | Checking if a unit is allowed to pass through a city state's city. This event is called rather than PlayerCanTransitMinorCity when the game is checking for a specific unit. This event does not appear to get triggered compared to PlayerCanTransitMinorCity. Return false to forbid. Not sent by the game at present. |
 | Hook | | UnitCaptured(**PlayerID** iByPlayer, **UnitID** iByUnit, **PlayerID** iCapturedPlayer, **UnitID** iCapturedUnit, **bool** bWillBeKilled, **int** iReason) | A unit has captured another unit. bWillBeKilled is true for cases when the captured unit is killed instead, such as units which cannot capture civilians, or attempting to capture embarked units. For iReason, 0 = move (civilians), 1 = combat, 2 = trait (barbarian land), 3 = trait (barbarian naval), 4 = belief.
 | Value | **int** | UnitCaptureType(**PlayerID** iByPlayer, **UnitID** iByUnit, **UnitType** iByUnitType, **CivilizationType** iByCivilization) | Determining what unit type should be spawned after the capture. Return a UnitType to override the normal behaviour. |
 | Hook | | UnitCityFounded(**PlayerID** iUnitOwner, **UnitID** iUnit, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY) | A unit has founded a city at a plot. |
 | Hook | | UnitCreated(**PlayerID** iUnitOwner, **UnitID** iUnit, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY) | A unit has been created due to any reason at a plot. |
 | Value | **int** | UnitPillageGold(**PlayerID** iUnitOwner, **UnitID** iUnit, **ImprovementType** iImprovement, **int** iGold) | Game is checking what is the gold from pillaging improvements. iGold is the normal value before modifiers. Return a value to increment (before modifiers). |
-| Hook | | UnitPrekill(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY, **bool** bDelay, **PlayerID** iKillerPlayer) | A unit has been killed, but the game has not deleted the unit yet. bDelay is true for delayed deaths, where the unit will be partially cleaned up, but its final removal will happen at the end of the frame. |
+| Hook | | UnitPrekill(**PlayerID** iUnitOwner, **UnitID** iUnit, **UnitType** iUnitType, **int** iPlotX, **int** iPlotY, **bool** bDelay, **PlayerID** iKillerPlayer) | A unit has been killed, but the game has not deleted the unit yet. bDelay is true for delayed deaths, where the unit will be partially cleaned up, but its final removal will happen at the end of the frame. |
 | Hook | | UnitPromoted(**PlayerID** iUnitOwner, **UnitID** iUnit, **PromotionType** iPromotion) | A unit has gained a new promotion. |
 | Value | **int** | UnitRangeAttackAt(**PlayerID** iUnitOwner, **UnitID** iUnit, **int** iPlotX, **int** iPlotY) | Checking the result of a range attack (including air units) targeting a certain plot. Return a value larger than 0 to force the attack to be successful (eg against no targets on the plot). Use in conjunction with UnitCanRangeAttackAt to allow range attacking at normally forbidden plots. |
 | Hook | | UnitUpgraded(**PlayerID** iUnitOwner, **UnitID** iOldUnit, **UnitID** iNewUnit, **bool** bGoodyHut) | A unit has been upgraded. bGoodyHut is true if the upgrade is due to picking up ancient ruins. |

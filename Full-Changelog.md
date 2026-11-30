@@ -1,3 +1,5 @@
+> **Archive:** this page covers 2014 and 2015 and is kept for history. It does not describe the current version. Current releases and their notes are on the [Releases page](https://github.com/LoneGazebo/Community-Patch-DLL/releases).
+
 Community Patch:
 AI
 - AI logic regarding Deals made variable - value and demand for resources based on supply, proximity of player, relative strength and happiness.

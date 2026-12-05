@@ -29,7 +29,7 @@ Saves are in `Documents\My Games\Sid Meier's Civilization 5\Saves`. A save from 
 ### Logs
 The logs are in `Documents\My Games\Sid Meier's Civilization 5\Logs`. They are only useful if logging was turned on **before** the problem happened: see [how to enable logging](https://github.com/LoneGazebo/Community-Patch-DLL/blob/master/DEVELOPMENT.md#to-enable-logging-for-bug-reports). Zip the whole `Logs` folder.
 
-Logging makes turns slower, so you can turn it off again when you are not collecting logs for a report (see [Settings and performance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Settings-and-performance)).
+Logging makes turns slower, so you can turn it off again when you are not collecting logs for a report (see [Settings and performance](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Settings-and-performance)). `ValidateGameDatabase` checks the game data for broken references every time the mods load and writes them to Database.log. It adds several seconds to each load, so you can set it back to 0 once you no longer need logs for a report.
 
 For a multiplayer problem such as a desync, attach the `Logs` folder of every player's computer if you can.
 

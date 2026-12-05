@@ -30,7 +30,7 @@ If a late game crashes on a big map, set Leader quality to Low first, then other
 
 Most of a late turn is the AI players taking their turns one after another, and between two AI players the game waits for the next frame to be drawn.
 
-* **VSync:** turning VSync off (Video Options) made late turns 19 to 24 % shorter in the test games, because the waits between AI players get shorter. The game's results are the same; the cost is possible screen tearing. This was the same with DirectX 9, DirectX 11 and the Tablet version. If the menus and the map run at about 30 frames per second with VSync on (seen on a laptop with a high-refresh screen, in windowed mode), turning VSync off also fixes that.
+* **VSync:** with VSync working normally it costs little turn time (about 3 % of a late turn at 60 Hz in test games, nothing measurable at 144 Hz). On some high-refresh laptops the game runs near 30 frames per second with VSync on in windowed mode; there, turning VSync off (Video Options) made late turns about a quarter shorter. In windowed mode, VSync off does not tear.
 * **Logging:** turning on the logs for bug reports (the AI, message and builder logs) made late turns 20 to 24 % longer, and wrote about 130 MB of log files in 10 turns. Logging is needed for bug reports (see [Making meaningful reports](https://github.com/LoneGazebo/Community-Patch-DLL/wiki/Making-meaningful-reports)); turn it off again when you are not collecting logs.
 * **Graphics quality:** low or high settings changed turn time by only a few percent in the test games.
 * **DirectX 9, DirectX 11 or the Tablet version:** no measurable difference in late-turn time; in six paired test rounds the three were never more than 7 % apart.
